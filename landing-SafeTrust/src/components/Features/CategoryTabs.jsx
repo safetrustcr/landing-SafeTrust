@@ -26,6 +26,7 @@ const FEATURES_DATA = [
     title: "Secure escrow, held by code.",
     desc: "Rent and deposits are locked in Soroban smart contracts on Stellar — verifiable, and no single party can take them.",
     valueSecured: "Stellar testnet",
+    valueLabel: "NETWORK",
     category: "security",
   },
   {
@@ -138,7 +139,7 @@ export default function InteractiveFeatures() {
               <div className="card-footer">
                 <div className="divider-line" />
                 <div className="footer-metrics">
-                  <span className="metrics-label">VALUE SECURED</span>
+                  <span className="metrics-label">{feature.valueLabel}</span>
                   <span className="metrics-value">{feature.valueSecured}</span>
                 </div>
               </div>
