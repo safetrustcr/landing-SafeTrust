@@ -28,6 +28,13 @@ export default function EscrowCard() {
   }, []);
 
   useEffect(() => {
+    // Respect the user's reduced-motion preference: show the completed state
+    // instead of looping the progress bar forever.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setProgress(100);
+      return;
+    }
+
     const interval = setInterval(() => {
       if (!visibleRef.current) return;
       setProgress((p) => (p >= 100 ? 38 : p + 1));

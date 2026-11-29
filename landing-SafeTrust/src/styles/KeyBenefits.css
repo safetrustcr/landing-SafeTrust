@@ -101,6 +101,17 @@ html.dark .kb-eyebrow-pill {
   box-shadow: inset 0 -2px 0 #f97316, 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
+.tab-btn:focus-visible {
+  outline: 2px solid #1e3a8a;
+  outline-offset: 2px;
+}
+
+.benefits-grid:focus-visible {
+  outline: 2px solid #1e3a8a;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
 /* Grid Layout System */
 .kb-grid {
   display: grid;
