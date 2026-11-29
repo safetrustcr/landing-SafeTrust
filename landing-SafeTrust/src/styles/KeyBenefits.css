@@ -95,13 +95,13 @@
   box-shadow: inset 0 -2px 0 var(--orange-vivid), 0 1px 3px var(--shadow-card);
 }
 
-.tab-btn:focus-visible {
-  outline: 2px solid #1e3a8a;
+.kb-tab-btn:focus-visible {
+  outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
 }
 
-.benefits-grid:focus-visible {
-  outline: 2px solid #1e3a8a;
+.kb-grid:focus-visible {
+  outline: 2px solid var(--brand-primary);
   outline-offset: 4px;
   border-radius: 12px;
 }
