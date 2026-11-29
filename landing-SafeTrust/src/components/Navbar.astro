@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+import ConnectWalletButton from "./ConnectWalletButton";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -16,28 +17,91 @@ const navLinks = [
     <span>SafeTrust</span>
   </a>
 
-  <input type="checkbox" id="nav-toggle" class="navbar-checkbox" aria-label="Toggle navigation" />
-  <label for="nav-toggle" class="navbar-toggle" aria-hidden="true">
+  <button
+    type="button"
+    class="navbar-toggle"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="navbar-links"
+  >
     <span></span>
     <span></span>
     <span></span>
-  </label>
+  </button>
 
-  <div class="navbar-links">
+  <div class="navbar-links" id="navbar-links" data-open="false">
     {navLinks.map((link) => (
       <a href={link.href}>{link.label}</a>
     ))}
 
-    <a href="/register" class="navbar-cta mobile-cta">
-      Connect Wallet
-    </a>
+    <ConnectWalletButton
+      client:load
+      buttonClassName="navbar-cta mobile-cta"
+      controlClassName="navbar-wallet-control mobile-wallet-control"
+      installClassName="navbar-install"
+      errorClassName="navbar-wallet-error"
+      icon="none"
+    />
   </div>
 
   <div class="navbar-actions">
     <ThemeToggle />
-    <a href="/register" class="navbar-cta">Connect Wallet</a>
+    <ConnectWalletButton
+      client:load
+      buttonClassName="navbar-cta desktop-cta"
+      controlClassName="navbar-wallet-control desktop-wallet-control"
+      installClassName="navbar-install"
+      errorClassName="navbar-wallet-error"
+      icon="none"
+    />
   </div>
 </nav>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".navbar").forEach((navbar) => {
+    const toggle = navbar.querySelector<HTMLButtonElement>(".navbar-toggle");
+    const links = navbar.querySelector<HTMLElement>(".navbar-links");
+    if (!toggle || !links) return;
+    const mobileMenu = window.matchMedia("(max-width: 1023px)");
+
+    const setMenuOpen = (isOpen: boolean) => {
+      links.dataset.open = String(isOpen);
+      links.inert = mobileMenu.matches && !isOpen;
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu",
+      );
+    };
+
+    setMenuOpen(links.dataset.open === "true");
+    mobileMenu.addEventListener("change", () => {
+      links.inert = mobileMenu.matches && links.dataset.open !== "true";
+    });
+
+    toggle.addEventListener("click", () => {
+      setMenuOpen(links.dataset.open !== "true");
+    });
+
+    links.addEventListener("click", (event) => {
+      if (mobileMenu.matches && (event.target as HTMLElement).closest("a")) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+
+    navbar.addEventListener("keydown", (event) => {
+      if (
+        mobileMenu.matches &&
+        event.key === "Escape" &&
+        links.dataset.open === "true"
+      ) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+  });
+</script>
 
 <style>
   .navbar {
@@ -130,44 +194,69 @@ const navLinks = [
     }
   }
 
-  .navbar-cta {
-    display: inline-block;
+  :global(.navbar-cta) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: var(--surface-white);
     color: var(--on-light-cta);
     padding: 0.6rem 1.25rem;
     border: 1px solid var(--border-on-light-subtle);
     border-radius: 10px;
     font-weight: 600;
+    font: inherit;
     text-decoration: none;
     box-shadow: 0 1px 4px var(--shadow-card);
     transition: all 0.2s ease;
+    cursor: pointer;
   }
 
-  .navbar-cta:hover {
+  :global(.navbar-cta:hover) {
     color: var(--on-light-cta);
     transform: scale(1.03);
     box-shadow: 0 4px 12px var(--shadow-md);
   }
 
-  :global(html.dark) .navbar-cta {
+  :global(.navbar-cta:disabled) {
+    cursor: wait;
+    opacity: 0.75;
+  }
+
+  :global(html.dark) .navbar :global(.navbar-cta) {
     background: var(--surface-white);
     color: var(--on-light-cta);
     border-color: var(--border-on-dark-subtle);
   }
 
-  :global(html.dark) .navbar-cta:hover {
+  :global(html.dark) .navbar :global(.navbar-cta:hover) {
     background: transparent;
     color: var(--on-dark);
     transform: scale(1.03);
     box-shadow: 0 0 15px var(--glass-hi-soft);
   }
 
-  .navbar-checkbox {
+  :global(.navbar-wallet-control) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  :global(.navbar-install),
+  :global(.navbar-wallet-error) {
+    color: var(--brand-primary);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  :global(.navbar-wallet-error) {
+    color: var(--danger-text);
+  }
+
+  :global(.mobile-wallet-control) {
     display: none;
   }
 
-  /* CAMBIO: flex-direction column para que los spans se apilen como hamburguesa real,
-     gap en vez de margin para un espaciado más predecible */
   .navbar-toggle {
     display: none;
     flex-direction: column;
@@ -178,6 +267,12 @@ const navLinks = [
     background: transparent;
     border: none;
     padding: 0.5rem;
+  }
+
+  .navbar-toggle:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   .navbar-toggle span {
@@ -196,20 +291,20 @@ const navLinks = [
 
     .navbar-toggle {
       display: flex;
-      /* CAMBIO: se ubica después de navbar-actions para quedar a la derecha del ThemeToggle */
       order: 3;
     }
 
-    /* CAMBIO: en vez de ocultar navbar-actions completo, se muestra solo el ThemeToggle
-       y se reordena para que aparezca a la izquierda del botón hamburguesa */
     .navbar-actions {
       display: flex;
       order: 2;
       margin-left: auto;
     }
 
-    .navbar-actions .navbar-cta {
+    :global(.desktop-wallet-control) {
       display: none;
+    }
+    :global(.mobile-wallet-control) {
+      display: flex;
     }
 
     .navbar-links {
@@ -227,12 +322,13 @@ const navLinks = [
       max-height: 0;
       overflow: hidden;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
       transition: max-height 0.25s ease, opacity 0.25s ease;
       text-align: center;
     }
 
-    .navbar-links .navbar-cta {
+    :global(.navbar-links .navbar-cta) {
       color: var(--on-light-cta);
       box-sizing: border-box;
       padding: 0.85rem 1.75rem;
@@ -244,19 +340,16 @@ const navLinks = [
       display: block;
     }
 
-    .navbar-cta {
+    :global(.navbar-links .navbar-cta) {
       width: 100%;
     }
 
-    .navbar-checkbox:checked + .navbar-toggle + .navbar-links {
+    .navbar-links[data-open="true"] {
       max-height: 420px;
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
-  }
-
-  .mobile-cta {
-    display: none;
   }
 
   :global(html.dark) .navbar-links a {
@@ -271,12 +364,7 @@ const navLinks = [
     background: var(--foreground-secondary);
   }
 
-  :global(html.dark) .navbar-links .navbar-cta {
+  :global(html.dark) .navbar-links :global(.navbar-cta) {
     color: var(--on-light-cta);
-  }
-  @media (max-width: 1023px) {
-    .mobile-cta {
-      display: block;
-    }
   }
 </style>
