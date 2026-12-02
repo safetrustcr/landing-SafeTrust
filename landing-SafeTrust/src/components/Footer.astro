@@ -32,7 +32,7 @@ const resourceLinks: FooterLink[] = [
   <div class="footer-container">
     <div class="footer-top">
       <a href="/" class="footer-brand">
-        <img src="/landing-logo.jpeg" alt="SafeTrust" width="32" height="32" />
+        <img src="/logo-64.png" alt="SafeTrust" width="32" height="32" />
         <span>SafeTrust</span>
       </a>
     </div>
@@ -100,16 +100,14 @@ const resourceLinks: FooterLink[] = [
   .footer {
     position: relative;
     overflow: hidden;
-    border-top: 1px solid #e2e8f0;
-    background: #f8faff;
-    color: #0f172a;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--surface-alt);
+    color: var(--foreground);
     padding: 3rem 0 0;
   }
 
   :global(html.dark) .footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    background: #0a0f1e;
-    color: #e2e8f0;
+    color: var(--foreground-secondary);
   }
 
   .footer-glow {
@@ -123,20 +121,20 @@ const resourceLinks: FooterLink[] = [
     transition: opacity 0.2s ease;
   }
 
-  :global(.dark) .footer-glow {
+  :global(html.dark) .footer-glow {
     opacity: 0.15;
   }
 
   .footer-glow--bottom-left {
     bottom: 0;
     left: 25%;
-    background: var(--brand-accent, #1D4ED8);
+    background: var(--brand-accent);
   }
 
   .footer-glow--top-right {
     top: 33%;
     right: 25%;
-    background: var(--brand-accent, #1D4ED8);
+    background: var(--brand-accent);
   }
 
   .footer-overlay {
@@ -147,8 +145,8 @@ const resourceLinks: FooterLink[] = [
     transition: background 0.2s ease;
   }
 
-  :global(.dark) .footer-overlay {
-    background: linear-gradient(to bottom, transparent, rgba(16, 25, 63, 0.3));
+  :global(html.dark) .footer-overlay {
+    background: linear-gradient(to bottom, transparent, var(--brand-deep-alpha));
   }
 
   .footer-container {
@@ -178,11 +176,7 @@ const resourceLinks: FooterLink[] = [
   .footer-brand span {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #2857b8;
-  }
-
-  :global(html.dark) .footer-brand span {
-    color: #60a5fa;
+    color: var(--brand-primary);
   }
 
   .footer-grid {
@@ -211,17 +205,13 @@ const resourceLinks: FooterLink[] = [
   .footer-col-title {
     font-size: 0.9375rem;
     font-weight: 600;
-    color: #0f172a;
+    color: var(--foreground);
     margin: 0 0 1rem;
     transition: color 0.2s ease;
   }
 
-  :global(.dark) .footer-col-title {
-    color: #f1f5f9;
-  }
-
   :global(html.dark) .footer-col-title {
-    color: #f1f5f9;
+    color: var(--foreground-strong);
     font-weight: 700;
   }
 
@@ -235,38 +225,22 @@ const resourceLinks: FooterLink[] = [
   }
 
   .footer-links a {
-    color: #475569;
+    color: var(--foreground-body);
     text-decoration: none;
     font-size: 0.9375rem;
     transition: color 0.2s ease;
   }
 
   .footer-links a:hover {
-    color: #2857b8;
-  }
-
-  :global(html.dark) .footer-links a {
-    color: #94a3b8;
-  }
-
-  :global(html.dark) .footer-links a:hover {
-    color: #60a5fa;
+    color: var(--brand-primary);
   }
 
   .footer-newsletter-desc {
     font-size: 0.875rem;
-    color: #475569;
+    color: var(--foreground-body);
     margin: 0 0 1rem;
     line-height: 1.5;
     transition: color 0.2s ease;
-  }
-
-  :global(.dark) .footer-newsletter-desc {
-    color: #94a3b8;
-  }
-
-  :global(html.dark) .footer-newsletter-desc {
-    color: #94a3b8;
   }
 
   .footer-form {
@@ -284,9 +258,9 @@ const resourceLinks: FooterLink[] = [
     flex: 1;
     padding: 0.5rem 0.75rem;
     border-radius: 6px;
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--border-input);
+    background: var(--surface-input);
+    color: var(--foreground-strong);
     font-size: 0.875rem;
     outline: none;
     transition: border-color 0.2s, background-color 0.2s, color 0.2s;
@@ -294,47 +268,23 @@ const resourceLinks: FooterLink[] = [
   }
 
   .footer-input::placeholder {
-    color: #94a3b8;
+    color: var(--muted-foreground);
   }
 
   .footer-input:focus {
-    border-color: #2857b8;
-  }
-
-  :global(html.dark) .footer-input {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #f1f5f9;
+    border-color: var(--brand-primary);
   }
 
   :global(html.dark) .footer-input::placeholder {
-    color: rgba(255, 255, 255, 0.35);
-  }
-
-  :global(html.dark) .footer-input:focus {
-    border-color: #60a5fa;
-  }
-
-  :global(.dark) .footer-input {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #f1f5f9;
-  }
-
-  :global(.dark) .footer-input::placeholder {
-    color: rgba(255, 255, 255, 0.35);
-  }
-
-  :global(.dark) .footer-input:focus {
-    border-color: #60a5fa;
+    color: var(--on-dark-faint);
   }
 
   .footer-subscribe-btn {
     padding: 0.5rem 1rem;
     border-radius: 6px;
     border: none;
-    background: var(--brand-primary, #1E3A8A);
-    color: #fff;
+    background: var(--brand-solid);
+    color: var(--on-brand);
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
@@ -343,7 +293,7 @@ const resourceLinks: FooterLink[] = [
   }
 
   .footer-subscribe-btn:hover {
-    background: var(--brand-accent, #1D4ED8);
+    background: var(--brand-solid-hover);
   }
 
   .footer-consent {
@@ -351,60 +301,32 @@ const resourceLinks: FooterLink[] = [
     align-items: flex-start;
     gap: 0.5rem;
     font-size: 0.75rem;
-    color: #64748b;
+    color: var(--muted-foreground);
     cursor: pointer;
     line-height: 1.4;
     transition: color 0.2s ease;
   }
 
-  :global(.dark) .footer-consent {
-    color: #94a3b8;
-  }
-
-  :global(html.dark) .footer-consent {
-    color: #94a3b8;
-  }
-
   .footer-consent input[type="checkbox"] {
     margin-top: 0.125rem;
     flex-shrink: 0;
-    accent-color: #2857b8;
-  }
-
-  :global(html.dark) .footer-consent input[type="checkbox"] {
-    accent-color: #60a5fa;
-  }
-
-  :global(.dark) .footer-consent input[type="checkbox"] {
-    accent-color: #60a5fa;
+    accent-color: var(--brand-primary);
   }
 
   .footer-bottom {
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--border-subtle);
     padding-top: 1.5rem;
     transition: border-color 0.2s ease;
   }
 
-  :global(.dark) .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  :global(html.dark) .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
   .footer-bottom p {
     font-size: 0.875rem;
-    color: #64748b;
+    color: var(--muted-foreground);
     margin: 0;
     transition: color 0.2s ease;
   }
 
-  :global(.dark) .footer-bottom p {
-    color: rgba(255, 255, 255, 0.35);
-  }
-
   :global(html.dark) .footer-bottom p {
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--on-dark-faint);
   }
 </style>
