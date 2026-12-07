@@ -345,3 +345,38 @@ html.dark .security-rings {
     animation: none;
   }
 }
+
+/* ---------- Round background (no square edges) ---------- */
+/* The drifting lights are clipped by the section box; fade them into a
+   circle so the background reads as round, and add a soft round tint. */
+
+.security-section .glass-backdrop {
+  -webkit-mask-image: radial-gradient(circle closest-side at 50% 45%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side at 50% 45%, #000 55%, transparent 100%);
+}
+
+.security-rings::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: min(62rem, 100%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--brand-accent) 7%, transparent) 0%,
+    color-mix(in srgb, var(--brand-accent) 4%, transparent) 45%,
+    transparent 70%
+  );
+}
+
+html.dark .security-rings::after {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, #3b82f6 12%, transparent) 0%,
+    color-mix(in srgb, #3b82f6 6%, transparent) 45%,
+    transparent 70%
+  );
+}
