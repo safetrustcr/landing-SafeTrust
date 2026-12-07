@@ -27,7 +27,7 @@ const FEATURES_DATA = [
     icon: <Lock className="kb-icon-element" />,
     title: "Secure escrow, held by code.",
     desc: "Rent and deposits are locked in Soroban smart contracts on Stellar — verifiable, and no single party can take them.",
-    valueSecured: "$50.2M+",
+    metric: { label: "RELEASE RULE", value: "2-of-2 signatures" },
     category: "security",
   },
   {
@@ -144,6 +144,7 @@ export default function InteractiveFeatures() {
             id={tabId(cat)}
             role="tab"
             aria-selected={activeTab === cat}
+            aria-controls={PANEL_ID}
             className={`kb-tab-btn ${activeTab === cat ? "kb-tab-active" : ""}`}
             onClick={() => setActiveTab(cat)}
             onKeyDown={(event) => handleTabKeyDown(event, index)}
@@ -154,34 +155,40 @@ export default function InteractiveFeatures() {
       </div>
 
       {/* Grid Mechanic Display */}
-      <div className="kb-grid" role="list">
-        {filteredFeatures.map((feature) => (
-          <article
-            key={feature.id}
-            className={`kb-card glass-card ${feature.id === "secure-escrow" ? "kb-lead-card" : ""}`}
-            role="listitem"
-          >
-            <div className="kb-card-top-bar">
-              <div className="kb-icon-box">{feature.icon}</div>
-              <span className="kb-card-number">{feature.num}</span>
-            </div>
-
-            <div className="card-body">
-              <h3 className="kb-card-title">{feature.title}</h3>
-              <p className="kb-card-desc">{feature.desc}</p>
-            </div>
-
-            {feature.valueSecured && (
-              <div className="kb-card-footer">
-                <div className="kb-divider-line" />
-                <div className="kb-footer-metrics">
-                  <span className="kb-metrics-label">VALUE SECURED</span>
-                  <span className="kb-metrics-value">{feature.valueSecured}</span>
-                </div>
+      <div id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(activeTab)}>
+        <div className="kb-grid" role="list">
+          {filteredFeatures.map((feature) => (
+            <article
+              key={feature.id}
+              className={`kb-card glass-card ${feature.id === "secure-escrow" ? "kb-lead-card" : ""}`}
+              role="listitem"
+            >
+              <div className="kb-card-top-bar">
+                <div className="kb-icon-box">{feature.icon}</div>
+                <span className="kb-card-number">{feature.num}</span>
               </div>
-            )}
-          </article>
-        ))}
+
+              <div className="card-body">
+                <h3 className="kb-card-title">{feature.title}</h3>
+                <p className="kb-card-desc">{feature.desc}</p>
+              </div>
+
+              {feature.metric && (
+                <div className="kb-card-footer">
+                  <div className="kb-divider-line" />
+                  <div className="kb-footer-metrics">
+                    <span className="kb-metrics-label">
+                      {feature.metric.label}
+                    </span>
+                    <span className="kb-metrics-value">
+                      {feature.metric.value}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   );

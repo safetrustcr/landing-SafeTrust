@@ -24,6 +24,20 @@ module.exports = {
         parser: "@typescript-eslint/parser",
         extraFileExtensions: [".astro"],
       },
+      // Lint <script> tags as TypeScript (Astro scripts are TS by default)
+      processor: "astro/client-side-ts",
+    },
+    {
+      // Virtual files that the processor extracts from <script> tags
+      files: ["**/*.astro/*.ts", "*.astro/*.ts"],
+      parser: "@typescript-eslint/parser",
+      parserOptions: {
+        sourceType: "module",
+      },
+      rules: {
+        // TS handles undefined identifiers (DOM types, globals)
+        "no-undef": "off",
+      },
     },
     {
       files: ["**/*.jsx"],

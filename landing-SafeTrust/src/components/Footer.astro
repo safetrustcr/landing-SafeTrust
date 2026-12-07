@@ -1,34 +1,42 @@
 ---
-const productLinks = [
-  { label: "About", href: "/about" },
-  { label: "Features", href: "/features" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Integrations", href: "/integrations" },
-  { label: "FAQs", href: "/faqs" },
+// Only real destinations: sections on this page or public external pages.
+// External links open in a new tab.
+type FooterLink = { label: string; href: string };
+
+const productLinks: FooterLink[] = [
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Rentals & stays", href: "#book-with-escrow" },
+  { label: "Features", href: "#features" },
+  { label: "Security", href: "#security" },
+  { label: "Contributors", href: "#contributors" },
 ];
 
-const companyLinks = [
-  { label: "Our Story", href: "/our-story" },
-  { label: "Team", href: "/team" },
-  { label: "Careers", href: "/careers" },
-  { label: "Press", href: "/press" },
-  { label: "Contact Us", href: "/contact-us" },
+const openSourceLinks: FooterLink[] = [
+  { label: "GitHub", href: "https://github.com/safetrustcr" },
+  { label: "Smart contracts", href: "https://github.com/safetrustcr/dApp-SafeTrust" },
+  { label: "Web app", href: "https://github.com/safetrustcr/frontend-SafeTrust" },
+  { label: "Backend", href: "https://github.com/safetrustcr/backend-SafeTrust" },
+  { label: "Report an issue", href: "https://github.com/safetrustcr/landing-SafeTrust/issues" },
 ];
 
-const resourceLinks = [
-  { label: "Blog", href: "/blog" },
-  { label: "Documentation", href: "/documentation" },
-  { label: "Help Center", href: "/help-center" },
-  { label: "Security", href: "/security" },
-  { label: "API", href: "/api" },
+const communityLinks: FooterLink[] = [
+  { label: "X (Twitter)", href: "https://x.com/SafeTrustCR" },
+  { label: "Contact us", href: "mailto:safetrustcr@gmail.com" },
 ];
 
-const legalLinks = [
-  { label: "Terms of Service", href: "/terms" },
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Cookie Policy", href: "/cookie" },
-  { label: "Acceptable Use", href: "/acceptable-use" },
-  { label: "Refund Policy", href: "/refund" },
+const builtWithLinks: FooterLink[] = [
+  { label: "Stellar", href: "https://stellar.org" },
+  { label: "Soroban", href: "https://developers.stellar.org/docs/build/smart-contracts/overview" },
+  { label: "Freighter wallet", href: "https://www.freighter.app/" },
+  { label: "Stellar Community Fund", href: "https://communityfund.stellar.org" },
+];
+
+const isExternal = (href: string) => href.startsWith("http");
+const columns = [
+  { title: "Product", links: productLinks },
+  { title: "Open source", links: openSourceLinks },
+  { title: "Community", links: communityLinks },
+  { title: "Built with", links: builtWithLinks },
 ];
 ---
 
@@ -48,60 +56,45 @@ const legalLinks = [
     <div class="footer-grid">
       <div class="footer-newsletter">
         <h3 class="footer-col-title">Stay Updated</h3>
-        <p class="footer-newsletter-desc">Subscribe to get the latest news and updates from SafeTrust.</p>
-        <form class="footer-form" action="#" method="post">
-          <div class="footer-input-row">
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              required
-              class="footer-input"
-            />
-            <button type="submit" class="footer-subscribe-btn">Subscribe</button>
-          </div>
-          <label class="footer-consent">
-            <input type="checkbox" name="consent" required />
-            <span>I agree to receive marketing emails from SafeTrust.</span>
-          </label>
-        </form>
+        <p class="footer-newsletter-desc">Follow SafeTrust for testnet releases and launch news.</p>
+        <div class="footer-follow">
+          <a
+            class="footer-follow-btn"
+            href="https://x.com/SafeTrustCR"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Follow on X
+          </a>
+          <a
+            class="footer-follow-btn footer-follow-btn--ghost"
+            href="https://github.com/safetrustcr"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Star on GitHub
+          </a>
+        </div>
       </div>
 
-      <div class="footer-col">
-        <h3 class="footer-col-title">Product</h3>
-        <ul class="footer-links">
-          {productLinks.map((link) => (
-            <li><a href={link.href}>{link.label}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-col-title">Company</h3>
-        <ul class="footer-links">
-          {companyLinks.map((link) => (
-            <li><a href={link.href}>{link.label}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-col-title">Resources</h3>
-        <ul class="footer-links">
-          {resourceLinks.map((link) => (
-            <li><a href={link.href}>{link.label}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-col-title">Legal</h3>
-        <ul class="footer-links">
-          {legalLinks.map((link) => (
-            <li><a href={link.href}>{link.label}</a></li>
-          ))}
-        </ul>
-      </div>
+      {columns.map((col) => (
+        <div class="footer-col">
+          <h3 class="footer-col-title">{col.title}</h3>
+          <ul class="footer-links">
+            {col.links.map((link) => (
+              <li>
+                {isExternal(link.href) ? (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                ) : (
+                  <a href={link.href}>{link.label}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
 
     <div class="footer-bottom">
@@ -257,74 +250,42 @@ const legalLinks = [
     transition: color 0.2s ease;
   }
 
-  .footer-form {
+  .footer-follow {
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .footer-input-row {
-    display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
   }
 
-  .footer-input {
-    flex: 1;
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
-    border: 1px solid var(--border-input);
-    background: var(--surface-input);
-    color: var(--foreground-strong);
-    font-size: 0.875rem;
-    outline: none;
-    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
-    min-width: 0;
-  }
-
-  .footer-input::placeholder {
-    color: var(--muted-foreground);
-  }
-
-  .footer-input:focus {
-    border-color: var(--brand-primary);
-  }
-
-  :global(html.dark) .footer-input::placeholder {
-    color: var(--on-dark-faint);
-  }
-
-  .footer-subscribe-btn {
+  .footer-follow-btn {
+    display: inline-flex;
+    align-items: center;
     padding: 0.5rem 1rem;
     border-radius: 6px;
-    border: none;
+    border: 1px solid var(--brand-solid);
     background: var(--brand-solid);
     color: var(--on-brand);
     font-size: 0.875rem;
     font-weight: 600;
-    cursor: pointer;
+    text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
-  .footer-subscribe-btn:hover {
+  .footer-follow-btn:hover {
     background: var(--brand-solid-hover);
+    border-color: var(--brand-solid-hover);
   }
 
-  .footer-consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-    color: var(--muted-foreground);
-    cursor: pointer;
-    line-height: 1.4;
-    transition: color 0.2s ease;
+  .footer-follow-btn--ghost {
+    background: transparent;
+    color: var(--foreground);
+    border-color: var(--border-input);
   }
 
-  .footer-consent input[type="checkbox"] {
-    margin-top: 0.125rem;
-    flex-shrink: 0;
-    accent-color: var(--brand-primary);
+  .footer-follow-btn--ghost:hover {
+    background: transparent;
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
   }
 
   .footer-bottom {
