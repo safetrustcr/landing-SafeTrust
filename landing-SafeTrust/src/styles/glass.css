@@ -57,9 +57,14 @@ body > section {
 :root .scale-card.glass-card {
   background: linear-gradient(
     160deg,
-    color-mix(in srgb, var(--brand-deep) 82%, transparent),
-    color-mix(in srgb, var(--brand-solid) 72%, transparent)
+    color-mix(in srgb, var(--brand-deep) 97%, transparent),
+    color-mix(in srgb, var(--brand-solid) 93%, transparent)
   );
+}
+
+/* Keep the dark scale card crisp: a lighter sheen so it doesn't wash grey */
+:root .scale-card.glass-card::after {
+  opacity: 0.3;
 }
 
 :root .kb-lead-card.glass-card {

@@ -40,12 +40,13 @@ const features = t.discover.features.map((f, i) => ({ ...f, num: String(i + 1).p
   .discover { padding: 4rem 2rem; max-width: 1280px; margin: 0 auto; text-align: center; background: var(--background); color: var(--foreground); }
   .discover-eyebrow-pill {
     display: inline-block; font-size: 0.75rem; font-weight: 700;
-    background: var(--brand-tint); color: var(--brand-accent);
+    background: var(--brand-tint); color: var(--brand-primary);
+    border: 1px solid var(--brand-tint-border);
     padding: 0.3rem 1rem; margin-bottom: 1rem;
   }
   h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; color: var(--foreground); }
   h2 em { font-style: italic; background: var(--accent-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { color: var(--muted-foreground); max-width: 40rem; margin: 1rem auto 2.5rem; }
+  .lead { color: var(--foreground-body); font-size: 1.0625rem; line-height: 1.6; max-width: 40rem; margin: 1rem auto 2.5rem; }
   .discover-grid {
     display: grid; gap: 1.5rem; text-align: left;
     grid-template-columns: 1fr;
@@ -58,24 +59,33 @@ const features = t.discover.features.map((f, i) => ({ ...f, num: String(i + 1).p
     border-radius: 1rem; padding: 1.5rem;
     grid-row: span 2;
   }
-  .live-badge { font-size: 0.75rem; color: var(--emerald-light); font-weight: 600; }
-  .scale-card h3 { margin-top: 1rem; font-size: 1.5rem; }
-  .muted { color: var(--brand-light); font-size: 0.875rem; }
+  /* Text on the dark scale card: white and near-white for contrast */
+  .live-badge {
+    display: inline-flex; align-items: center;
+    padding: 0.25rem 0.7rem; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 700;
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(110, 231, 183, 0.35);
+  }
+  .scale-card h3 { margin-top: 1rem; font-size: 1.625rem; font-weight: 800; color: #fff; }
+  .muted { color: rgba(255, 255, 255, 0.86); font-size: 0.9375rem; font-weight: 500; }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
-  .stat-label { display: block; font-size: 0.7rem; color: var(--brand-light); margin-bottom: 0.25rem; }
-  .stats strong { font-size: 1.5rem; }
+  .stat-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.78); margin-bottom: 0.25rem; }
+  .stats strong { font-size: 1.75rem; font-weight: 800; color: #fff; }
   .feature-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 1rem; padding: 1.5rem; position: relative;
   }
-  .feature-card .num { position: absolute; top: 1rem; right: 1.25rem; color: var(--muted-foreground); font-size: 0.875rem; }
-  .feature-card h3 { margin-top: 1rem; font-size: 1.125rem; color: var(--foreground); }
-  .feature-card p { color: var(--muted-foreground); font-size: 0.875rem; margin-top: 0.5rem; }
+  .feature-card .num { position: absolute; top: 1rem; right: 1.25rem; color: var(--foreground-body); font-size: 0.875rem; font-weight: 600; }
+  .feature-card h3 { margin-top: 1rem; font-size: 1.1875rem; font-weight: 700; color: var(--foreground-strong); }
+  .feature-card p { color: var(--foreground-body); font-size: 0.9375rem; line-height: 1.55; margin-top: 0.5rem; }
   .feature-card .tag {
     display: inline-block; margin-top: 0.75rem;
     font-size: 0.7rem; font-weight: 600;
-    background: var(--brand-tint); color: var(--brand-accent);
-    padding: 0.1rem 0.5rem; border-radius: 999px;
+    background: var(--brand-tint); color: var(--brand-primary);
+    border: 1px solid var(--brand-tint-border);
+    padding: 0.15rem 0.55rem; border-radius: 999px;
   }
 </style>
