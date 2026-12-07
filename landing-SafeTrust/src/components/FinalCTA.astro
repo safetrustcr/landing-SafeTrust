@@ -1,340 +1,507 @@
 ---
-import GlassPanel from "./GlassPanel.tsx";
 import ConnectWalletButton from "./ConnectWalletButton";
+import Object3D from "./Object3D.astro";
 import { useTranslations } from "../i18n";
 
 const t = useTranslations(Astro.currentLocale);
+const statDots = ["green", "blue", "orange"];
 ---
-<section class="final-cta-section">
-  <div class="cta-bg-gradient"></div>
-  <div class="cta-bg-overlay"></div>
-  
-  <div class="cta-glass-wrap">
-  <GlassPanel client:visible className="cta-glass">
-  <div class="cta-content">
-    <div class="eyebrow-container">
-      <span class="eyebrow-pill final-cta-eyebrow">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+
+<section class="final-cta" aria-labelledby="final-cta-heading">
+  <div class="final-cta__stage" data-cta-stage>
+    <!-- Floating 3D objects (depth drives the pointer parallax) -->
+    <div class="final-cta__objects" aria-hidden="true">
+      <span class="final-cta__obj obj-key-top" data-depth="0.5"><Object3D kind="key" tone="green" /></span>
+      <span class="final-cta__obj obj-lock-top" data-depth="0.9"><Object3D kind="lock" tone="navy" /></span>
+      <span class="final-cta__obj obj-lock-left" data-depth="0.8"><Object3D kind="lock" tone="green" /></span>
+      <span class="final-cta__obj obj-key-left" data-depth="0.4"><Object3D kind="key" tone="blue" /></span>
+      <span class="final-cta__obj obj-key-left-sm" data-depth="0.3"><Object3D kind="key" tone="blue" /></span>
+      <span class="final-cta__obj obj-badge" data-depth="0.7"><Object3D kind="badge" /></span>
+      <span class="final-cta__obj obj-lock-bottom" data-depth="1"><Object3D kind="lock" tone="navy" /></span>
+      <span class="final-cta__obj obj-bubble" data-depth="0.9"><Object3D kind="bubble" /></span>
+      <span class="final-cta__obj obj-key-right" data-depth="0.4"><Object3D kind="key" tone="blue" /></span>
+      <span class="final-cta__spark spark-1"></span>
+      <span class="final-cta__spark spark-2"></span>
+      <span class="final-cta__spark spark-3"></span>
+    </div>
+
+    <div class="final-cta__panel">
+      <p class="final-cta__eyebrow">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M12 2.5c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7Z" fill="currentColor" />
+        </svg>
         {t.finalCta.eyebrow}
-      </span>
-    </div>
+      </p>
 
-    <h2 class="cta-heading">
-      {t.finalCta.headline}<br/>
-      <span class="italic text-purple-accent">{t.finalCta.headlineAccent}</span>
-    </h2>
+      <h2 id="final-cta-heading" class="final-cta__heading">
+        {t.finalCta.headline}
+        <em>{t.finalCta.headlineAccent}</em>
+      </h2>
 
-    <p class="cta-description">
-      {t.finalCta.description}
-    </p>
+      <p class="final-cta__description">{t.finalCta.description}</p>
 
-    <div class="cta-actions">
-      <ConnectWalletButton
-        client:load
-        buttonClassName="btn-primary"
-        controlClassName="final-wallet-control"
-        installClassName="final-wallet-install"
-        errorClassName="final-wallet-error"
-        copy={t.wallet}
-      />
-      <a
-        class="btn-secondary"
-        href="https://github.com/safetrustcr"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        {t.finalCta.readCode} &rarr;
-      </a>
-    </div>
-
-    <div class="cta-stats">
-      <div class="stat-item">
-        <span class="dot dot-green"></span>
-        {t.finalCta.stats[0]}
+      <div class="final-cta__actions">
+        <ConnectWalletButton
+          client:visible
+          buttonClassName="final-cta__btn final-cta__btn--primary"
+          controlClassName="final-cta__wallet"
+          installClassName="final-cta__install"
+          errorClassName="final-cta__error"
+          icon="none"
+          copy={t.wallet}
+        />
+        <a
+          class="final-cta__btn final-cta__btn--ghost"
+          href="https://github.com/safetrustcr"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.finalCta.readCode}
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="dot dot-blue"></span>
-        {t.finalCta.stats[1]}
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="dot dot-purple"></span>
-        {t.finalCta.stats[2]}
-      </div>
+
+      <ul class="final-cta__stats">
+        {t.finalCta.stats.map((stat, i) => (
+          <li class="final-cta__stat">
+            <span class={`final-cta__dot final-cta__dot--${statDots[i]}`} aria-hidden="true"></span>
+            {stat}
+          </li>
+        ))}
+      </ul>
     </div>
-  </div>
-  </GlassPanel>
   </div>
 </section>
 
+<script>
+  // Gentle pointer parallax: objects with a higher data-depth move more.
+  const stage = document.querySelector<HTMLElement>("[data-cta-stage]");
+  const finePointer = matchMedia("(pointer: fine)").matches;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (stage && finePointer && !reduced) {
+    const items = Array.from(stage.querySelectorAll<HTMLElement>("[data-depth]"));
+    let frame = 0;
+
+    stage.addEventListener("pointermove", (event) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = stage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        items.forEach((el) => {
+          const depth = Number(el.dataset.depth) || 0.5;
+          el.style.setProperty("--px", `${(-x * 28 * depth).toFixed(1)}px`);
+          el.style.setProperty("--py", `${(-y * 22 * depth).toFixed(1)}px`);
+        });
+      });
+    });
+
+    stage.addEventListener("pointerleave", () => {
+      items.forEach((el) => {
+        el.style.setProperty("--px", "0px");
+        el.style.setProperty("--py", "0px");
+      });
+    });
+  }
+</script>
+
 <style>
-  .final-cta-section {
+  /* ---------- Section ---------- */
+
+  .final-cta {
     position: relative;
-    padding: 5rem 1rem;
     overflow: hidden;
-    text-align: center;
-    background: var(--background);
-  }
-  @media (min-width: 768px) {
-    .final-cta-section {
-      padding: 7rem 2rem;
-    }
-  }
-
-  .final-cta-section {
-    border-radius: 1.5rem;
     margin: 0 1.5rem;
+    padding: 6.5rem 1rem;
+    border-radius: 1.5rem;
+    text-align: center;
+    color: #fff;
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 45%, rgba(56, 189, 248, 0.16), transparent 70%),
+      radial-gradient(ellipse 40% 50% at 15% 90%, rgba(34, 197, 94, 0.1), transparent 70%),
+      radial-gradient(ellipse 45% 50% at 90% 10%, rgba(249, 115, 22, 0.08), transparent 70%),
+      linear-gradient(160deg, #18275f 0%, #0f1c4a 45%, #0a1335 100%);
   }
+
   @media (min-width: 768px) {
-    .final-cta-section {
+    .final-cta {
       margin: 0 2rem;
+      padding: 8rem 2rem;
     }
   }
 
-  :global(html.dark) .final-cta-section {
-    border-radius: 0;
+  :global(html.dark) .final-cta {
     margin: 0;
-    box-shadow: 0 0 80px var(--orange-glow-soft);
+    border-radius: 0;
   }
 
-  .cta-bg-gradient {
-    position: absolute;
-    inset: 0;
-    background: var(--cta-section-bg);
-    z-index: 1;
-    border-radius: inherit;
-  }
-
-  :global(html.dark) .cta-bg-gradient {
-    opacity: 0.85;
-  }
-
-  .cta-bg-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, var(--brand-deep-alpha), transparent);
-    z-index: 2;
-    border-radius: inherit;
-  }
-
-  .cta-glass-wrap {
+  .final-cta__stage {
     position: relative;
-    z-index: 10;
-    max-width: 56rem;
+    max-width: 46rem;
     margin: 0 auto;
   }
 
-  /* Deep-blue tint inside the glass keeps the white text readable in both themes */
-  .cta-glass-wrap :global(.glass-surface.cta-glass) {
-    background-color: var(--brand-deep-glass);
-    box-shadow:
-      inset 0 1px 0 var(--on-dark-faint),
-      inset 0 0 0 1px var(--border-on-dark-subtle),
-      0 30px 80px -30px var(--shadow-lg);
-  }
+  /* ---------- Frosted glass panel ---------- */
 
-  .cta-content {
+  .final-cta__panel {
     position: relative;
-    z-index: 10;
-    padding: 3rem 2.5rem;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: 3rem 2.75rem 2.25rem;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.07));
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 0 40px rgba(255, 255, 255, 0.04),
+      0 40px 90px -40px rgba(0, 0, 0, 0.7);
   }
 
-  .eyebrow-container {
-    margin-bottom: 1.5rem;
-  }
-
-  .final-cta-eyebrow {
+  .final-cta__eyebrow {
+    display: inline-flex;
+    align-items: center;
     gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    background: var(--brand-glow-medium);
-    border: 1px solid var(--brand-glow-strong);
-    color: var(--brand-light);
-    font-weight: 600;
-    font-size: 0.875rem;
+    margin: 0 0 1.5rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    background: rgba(30, 41, 110, 0.65);
+    color: #dbeafe;
+    font-size: 0.9375rem;
+    font-weight: 500;
   }
 
-  @media (max-width: 640px) {
-    .cta-content {
-      padding: 2.25rem 1.25rem;
-    }
+  .final-cta__eyebrow svg {
+    color: #fdba74;
   }
 
-  .cta-heading::after {
-    content: "";
-    display: block;
-    width: 3.5rem;
-    height: 3px;
-    margin: 1rem auto 0;
-    border-radius: 3px;
-    background: linear-gradient(90deg, var(--brand-soft), var(--orange-vivid));
-  }
-
-  .cta-heading {
-    font-size: 2.25rem;
-    line-height: 1.2;
+  .final-cta__heading {
+    margin: 0;
+    font-size: clamp(2.1rem, 5vw, 3.5rem);
     font-weight: 700;
-    color: var(--on-dark);
-    text-shadow: 0 2px 8px color-mix(in srgb, var(--brand-deep) 55%, transparent);
-    margin: 0 0 1.5rem 0;
-  }
-  @media (min-width: 768px) {
-    .cta-heading {
-      font-size: 3.75rem;
-    }
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #fff;
+    text-wrap: balance;
   }
 
-  .text-purple-accent {
+  .final-cta__heading em {
+    display: block;
     font-style: italic;
     background: var(--accent-text-on-dark);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.06em;
   }
 
-  .cta-description {
-    font-size: 1.125rem;
-    color: var(--on-dark-muted);
-    text-shadow: 0 1px 2px color-mix(in srgb, var(--brand-deep) 70%, transparent);
-    max-width: 42rem;
-    margin: 0 0 2.5rem 0;
+  .final-cta__heading::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin: 1.1rem auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #60a5fa, var(--orange-vivid));
+  }
+
+  .final-cta__description {
+    max-width: 36rem;
+    margin: 1.25rem 0 2rem;
+    font-size: 1.0625rem;
     line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
   }
 
-  .cta-actions {
+  /* ---------- Buttons ---------- */
+
+  .final-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .final-cta__actions :global(.final-cta__wallet) {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    width: 100%;
-    justify-content: center;
-  }
-  @media (min-width: 640px) {
-    .cta-actions {
-      flex-direction: row;
-      width: auto;
-    }
+    align-items: center;
+    gap: 0.6rem;
   }
 
-  :global(.btn-primary), .btn-secondary {
+  .final-cta__actions :global(.final-cta__btn),
+  .final-cta__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 0.75rem;
+    min-height: 3.1rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 1.0625rem;
     font-weight: 600;
-    font-size: 1.125rem;
+    text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
   }
 
-  :global(.btn-primary) {
-    background: linear-gradient(to right, var(--brand-solid), var(--brand-solid-hover));
-    color: var(--on-brand);
-    border: none;
-    box-shadow: 0 4px 14px 0 color-mix(in srgb, var(--brand-accent) 39%, transparent);
+  .final-cta__actions :global(.final-cta__btn--primary) {
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    background: linear-gradient(180deg, #2f5fe0, #1e3aa8);
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 14px 30px -12px rgba(37, 99, 235, 0.75);
   }
-  :global(.btn-primary:disabled) {
+
+  .final-cta__actions :global(.final-cta__btn--primary:hover) {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 18px 34px -12px rgba(37, 99, 235, 0.85),
+      0 6px 18px -8px var(--orange-glow);
+  }
+
+  .final-cta__actions :global(.final-cta__btn--primary:disabled) {
     cursor: wait;
     opacity: 0.8;
+    transform: none;
   }
 
-  .cta-actions :global(.final-wallet-control) {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
+  .final-cta__btn--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
   }
 
-  .cta-actions :global(.final-wallet-error) {
-    color: var(--on-dark);
+  .final-cta__btn--ghost:hover {
+    transform: translateY(-2px);
+    border-color: var(--orange-light);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .final-cta__actions :global(.final-cta__btn:focus-visible),
+  .final-cta__btn:focus-visible {
+    outline: 2px solid var(--orange-vivid);
+    outline-offset: 3px;
+  }
+
+  /* Plain "Install Freighter ↗" text under the button, like the mockup */
+  .final-cta__actions :global(.final-cta__install) {
+    padding: 0;
+    border: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.875rem;
+    font-weight: 500;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .final-cta__actions :global(.final-cta__install .wallet-install__icon) {
+    display: none;
+  }
+
+  .final-cta__actions :global(.final-cta__install:hover) {
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .final-cta__actions :global(.final-cta__error) {
+    color: var(--danger-on-dark);
     font-size: 0.875rem;
   }
 
-  /* Frosted pill on the dark blue CTA */
-  .cta-actions :global(.final-wallet-install) {
-    color: var(--on-dark);
-    border-color: color-mix(in srgb, white 24%, transparent);
-    background: color-mix(in srgb, white 8%, transparent);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
-  }
+  /* ---------- Stats pills ---------- */
 
-  .cta-actions :global(.final-wallet-install:hover) {
-    border-color: var(--orange-light);
-    background: color-mix(in srgb, white 14%, transparent);
-  }
-
-  .cta-actions :global(.final-wallet-error) {
-    color: var(--danger-on-dark);
-  }
-
-  @media (min-width: 640px) {
-    .cta-actions :global(.final-wallet-control) {
-      width: auto;
-    }
-  }
-  :global(.btn-primary:hover) {
-    transform: scale(1.02);
-  }
-
-  .btn-secondary {
-    text-decoration: none;
-    background: transparent;
-    color: var(--on-dark);
-    border: 2px solid var(--on-dark-border);
-  }
-  .btn-secondary:hover {
-    border-color: var(--brand-accent);
-    background: color-mix(in srgb, var(--brand-accent) 8%, transparent);
-    transform: scale(1.02);
-  }
-
-  .cta-stats {
+  .final-cta__stats {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: center;
-    gap: 1.5rem;
-    margin-top: 3rem;
-    color: var(--on-dark-subtle);
+    gap: 0.6rem 1.4rem;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .final-cta__stat {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 0.875rem;
   }
 
-  .stat-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  /* Thin divider between pills */
+  .final-cta__stat + .final-cta__stat::before {
+    content: "";
+    position: absolute;
+    left: -0.75rem;
+    top: 50%;
+    width: 1px;
+    height: 1.1rem;
+    translate: 0 -50%;
+    background: rgba(255, 255, 255, 0.28);
   }
 
-  .stat-divider {
-    display: none;
-    width: 1px;
-    height: 1rem;
-    background: var(--card-border);
+  .final-cta__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    animation: cta-pulse 2.4s ease-in-out infinite;
   }
-  @media (min-width: 640px) {
-    .stat-divider {
-      display: block;
+
+  .final-cta__dot--green { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+  .final-cta__dot--blue { background: #60a5fa; box-shadow: 0 0 8px #60a5fa; animation-delay: -0.8s; }
+  .final-cta__dot--orange { background: var(--orange-vivid); box-shadow: 0 0 8px var(--orange-vivid); animation-delay: -1.6s; }
+
+  /* ---------- 3D objects ---------- */
+
+  .final-cta__objects {
+    position: absolute;
+    inset: -4rem -9rem;
+    pointer-events: none;
+  }
+
+  /* Outer span: position + parallax. Inner Object3D: float + tilt. */
+  .final-cta__obj {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    translate: var(--px, 0px) var(--py, 0px);
+    transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .final-cta__obj :global(.o3d) {
+    width: 100%;
+    animation: cta-float var(--dur, 7s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    transform-style: preserve-3d;
+  }
+
+  .obj-key-top      { width: 46px;  left: 74%; top: 0;      rotate: -35deg; --dur: 6s; }
+  .obj-lock-top     { width: 74px;  left: 82%; top: 4%;     rotate: 12deg;  --dur: 8s; --delay: -2s; }
+  .obj-lock-left    { width: 62px;  left: 8%;  top: 22%;    rotate: -14deg; --dur: 7s; --delay: -1s; }
+  .obj-key-left     { width: 44px;  left: 1%;  top: 30%;    rotate: 40deg;  --dur: 9s; }
+  .obj-key-left-sm  { width: 32px;  left: 6%;  top: 44%;    rotate: -20deg; --dur: 6.5s; --delay: -3s; opacity: 0.85; }
+  .obj-badge        { width: 64px;  left: 88%; top: 30%;    rotate: 10deg;  --dur: 7.5s; --delay: -4s; }
+  .obj-lock-bottom  { width: 82px;  left: 5%;  top: 68%;    rotate: -10deg; --dur: 8.5s; --delay: -2.5s; }
+  .obj-bubble       { width: 108px; left: 84%; top: 66%;    --dur: 9s; --delay: -1.5s; }
+  .obj-key-right    { width: 40px;  left: 94%; top: 58%;    rotate: -40deg; --dur: 6s; --delay: -0.5s; }
+
+  /* A couple of objects float over the glass edge, like the mockup */
+  .obj-lock-top,
+  .obj-bubble {
+    z-index: 3;
+  }
+
+  /* Locks and the badge also turn a little in 3D */
+  .obj-lock-top :global(.o3d),
+  .obj-lock-left :global(.o3d),
+  .obj-lock-bottom :global(.o3d),
+  .obj-badge :global(.o3d) {
+    animation-name: cta-float-turn;
+  }
+
+  .final-cta__spark {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5eead4;
+    box-shadow: 0 0 10px #5eead4;
+    animation: cta-pulse 3s ease-in-out infinite;
+  }
+
+  .spark-1 { left: 70%; top: 2%; }
+  .spark-2 { left: 10%; top: 50%; animation-delay: -1s; }
+  .spark-3 { left: 92%; top: 48%; background: var(--orange-vivid); box-shadow: 0 0 10px var(--orange-vivid); animation-delay: -2s; }
+
+  @keyframes cta-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(4deg); }
+  }
+
+  @keyframes cta-float-turn {
+    0%, 100% { transform: perspective(400px) translateY(0) rotateY(-18deg) rotateX(6deg); }
+    50% { transform: perspective(400px) translateY(-14px) rotateY(18deg) rotateX(-4deg); }
+  }
+
+  @keyframes cta-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 1100px) {
+    .final-cta__objects {
+      inset: -4rem -4rem;
     }
   }
 
-  .dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-  .dot-green { background-color: var(--success-bright); }
-  .dot-blue { background-color: var(--brand-mid); }
-  .dot-purple { background-color: var(--orange-vivid); }
+  @media (max-width: 767px) {
+    .final-cta {
+      padding: 5rem 0.85rem;
+    }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+    .final-cta__panel {
+      padding: 2.25rem 1.25rem 1.75rem;
+    }
+
+    .final-cta__objects {
+      inset: -3.5rem -0.5rem;
+    }
+
+    /* Keep a few smaller objects around the edges on phones */
+    .obj-key-left,
+    .obj-key-left-sm,
+    .obj-badge,
+    .obj-key-right,
+    .spark-2,
+    .spark-3 {
+      display: none;
+    }
+
+    .obj-lock-top    { width: 52px; left: 78%; top: 0; }
+    .obj-key-top     { width: 36px; left: 62%; top: 1%; }
+    .obj-lock-left   { width: 44px; left: 2%;  top: 2%; }
+    .obj-lock-bottom { width: 50px; left: 2%;  top: auto; bottom: 0; }
+    .obj-bubble      { width: 66px; left: auto; right: 2%; top: auto; bottom: -0.5rem; }
+
+    /* On phones nothing should cover the copy or the buttons */
+    .obj-lock-top,
+    .obj-bubble {
+      z-index: 1;
+    }
+
+    .final-cta__stat + .final-cta__stat::before {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .final-cta__obj :global(.o3d),
+    .final-cta__spark,
+    .final-cta__dot {
+      animation: none;
+    }
+
+    .final-cta__obj {
+      transition: none;
+    }
   }
 </style>

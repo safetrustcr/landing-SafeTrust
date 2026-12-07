@@ -1,0 +1,153 @@
+---
+// Shaded "3D" objects drawn in SVG (padlock, key, shield badge, glass
+// bubble with a padlock). Decorative only.
+interface Props {
+  kind: "lock" | "key" | "badge" | "bubble";
+  tone?: "navy" | "green" | "blue";
+  class?: string;
+  style?: string;
+}
+
+const { kind, tone = "navy", class: className = "", style } = Astro.props;
+const uid = `o3d-${Math.random().toString(36).slice(2, 8)}`;
+
+const palette = {
+  navy: { hi: "#6b7fd6", mid: "#2b3a8f", low: "#141c4f", edge: "#0b1033" },
+  green: { hi: "#86efac", mid: "#22a55a", low: "#11663a", edge: "#0a3d23" },
+  blue: { hi: "#93c5fd", mid: "#3b6fd9", low: "#1f3d8f", edge: "#14275c" },
+}[tone];
+---
+
+<span class={`o3d o3d--${kind} ${className}`} style={style} aria-hidden="true">
+  {kind === "lock" && (
+    <svg viewBox="0 0 64 76">
+      <defs>
+        <linearGradient id={`${uid}-body`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color={palette.hi} />
+          <stop offset="0.45" stop-color={palette.mid} />
+          <stop offset="1" stop-color={palette.low} />
+        </linearGradient>
+        <linearGradient id={`${uid}-shackle`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color={palette.hi} />
+          <stop offset="0.5" stop-color={palette.mid} />
+          <stop offset="1" stop-color={palette.low} />
+        </linearGradient>
+      </defs>
+      <path d="M19 34V22a13 13 0 0 1 26 0v12" fill="none" stroke={palette.edge} stroke-width="8" stroke-linecap="round" transform="translate(0 2)" />
+      <path d="M19 34V22a13 13 0 0 1 26 0v12" fill="none" stroke={`url(#${uid}-shackle)`} stroke-width="7" stroke-linecap="round" />
+      <path d="M22 30V22a10 10 0 0 1 9-10" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+      <rect x="7" y="33" width="50" height="40" rx="11" fill={palette.edge} />
+      <rect x="7" y="30" width="50" height="40" rx="11" fill={`url(#${uid}-body)`} />
+      <rect x="11" y="33" width="42" height="9" rx="4.5" fill="#fff" fill-opacity="0.18" />
+      <circle cx="32" cy="48" r="5.5" fill={palette.edge} />
+      <path d="M29.6 50h4.8l1.6 9h-8z" fill={palette.edge} />
+    </svg>
+  )}
+
+  {kind === "key" && (
+    <svg viewBox="0 0 72 34">
+      <defs>
+        <linearGradient id={`${uid}-key`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color={palette.hi} />
+          <stop offset="0.55" stop-color={palette.mid} />
+          <stop offset="1" stop-color={palette.low} />
+        </linearGradient>
+      </defs>
+      <g transform="translate(0 2)" fill={palette.edge}>
+        <path fill-rule="evenodd" d="M14 4a12 12 0 1 1 0 24 12 12 0 0 1 0-24Zm0 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z" />
+        <rect x="24" y="12.5" width="44" height="7" rx="3.5" />
+        <rect x="50" y="17" width="6" height="9" rx="2" />
+        <rect x="59" y="17" width="6" height="7" rx="2" />
+      </g>
+      <g fill={`url(#${uid}-key)`}>
+        <path fill-rule="evenodd" d="M14 4a12 12 0 1 1 0 24 12 12 0 0 1 0-24Zm0 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z" />
+        <rect x="24" y="12.5" width="44" height="7" rx="3.5" />
+        <rect x="50" y="17" width="6" height="9" rx="2" />
+        <rect x="59" y="17" width="6" height="7" rx="2" />
+      </g>
+      <path d="M7 12a9 9 0 0 1 9-6" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  )}
+
+  {kind === "badge" && (
+    <svg viewBox="0 0 64 70">
+      <defs>
+        <linearGradient id={`${uid}-hex`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4c5bb8" />
+          <stop offset="0.5" stop-color="#232d78" />
+          <stop offset="1" stop-color="#121848" />
+        </linearGradient>
+        <radialGradient id={`${uid}-coin`} cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stop-color="#5eead4" />
+          <stop offset="0.6" stop-color="#14b8a6" />
+          <stop offset="1" stop-color="#0f766e" />
+        </radialGradient>
+      </defs>
+      <polygon points="32,5 59,20 59,50 32,65 5,50 5,20" fill="#0b1033" transform="translate(0 3)" />
+      <polygon points="32,5 59,20 59,50 32,65 5,50 5,20" fill={`url(#${uid}-hex)`} />
+      <polygon points="32,9 55,22 32,22 9,22" fill="#fff" fill-opacity="0.12" />
+      <circle cx="32" cy="35" r="15" fill={`url(#${uid}-coin)`} />
+      <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+        <path d="M42 28.5a11 11 0 0 0-19.6 9" />
+        <path d="M22 41.5a11 11 0 0 0 19.6-9" />
+        <path d="M19.5 37.5 44.5 26M19.5 44 44.5 32.5" />
+      </g>
+    </svg>
+  )}
+
+  {kind === "bubble" && (
+    <span class="o3d__bubble">
+      <svg viewBox="0 0 64 76" class="o3d__bubble-lock">
+        <defs>
+          <linearGradient id={`${uid}-bbody`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#86efac" />
+            <stop offset="0.45" stop-color="#22a55a" />
+            <stop offset="1" stop-color="#11663a" />
+          </linearGradient>
+        </defs>
+        <path d="M19 34V22a13 13 0 0 1 26 0v12" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round" />
+        <rect x="7" y="33" width="50" height="40" rx="11" fill="#0a3d23" />
+        <rect x="7" y="30" width="50" height="40" rx="11" fill={`url(#${uid}-bbody)`} />
+        <rect x="11" y="33" width="42" height="9" rx="4.5" fill="#fff" fill-opacity="0.2" />
+        <circle cx="32" cy="48" r="5.5" fill="#0a3d23" />
+        <path d="M29.6 50h4.8l1.6 9h-8z" fill="#0a3d23" />
+      </svg>
+    </span>
+  )}
+</span>
+
+<style>
+  .o3d {
+    display: inline-block;
+    line-height: 0;
+    filter: drop-shadow(0 14px 16px rgba(3, 7, 30, 0.45));
+  }
+
+  .o3d svg {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Glass sphere with a lock inside */
+  .o3d__bubble {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45), transparent 28%),
+      radial-gradient(circle at 50% 60%, rgba(34, 197, 94, 0.28), rgba(34, 197, 94, 0.08) 60%, transparent 72%);
+    border: 1.5px solid rgba(134, 239, 172, 0.55);
+    box-shadow:
+      inset 0 0 18px rgba(134, 239, 172, 0.35),
+      0 0 30px rgba(34, 197, 94, 0.35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .o3d__bubble-lock {
+    width: 52% !important;
+  }
+</style>
