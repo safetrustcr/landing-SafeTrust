@@ -1,0 +1,522 @@
+---
+// FAQ: three tabs of questions, native <details> accordion (works without JS;
+// without JS every category is shown). Adds FAQPage structured data for search.
+import GlassBackdrop from "./GlassBackdrop.astro";
+import SafeTrustSlices from "./Hero/SafeTrustSlices.astro";
+import { useTranslations } from "../i18n";
+
+const t = useTranslations(Astro.currentLocale);
+const { categories } = t.faq;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: categories.flatMap((c) =>
+    c.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  ),
+};
+---
+
+<section id="faq" class="faq" aria-labelledby="faq-heading">
+  <GlassBackdrop variant="right" />
+
+  <div class="faq-inner">
+    <header class="faq-side">
+      <p class="eyebrow-pill faq-eyebrow">{t.faq.eyebrow}</p>
+      <h2 id="faq-heading" class="faq-title">
+        {t.faq.title} <em>{t.faq.titleAccent}</em>
+      </h2>
+      <p class="faq-subtitle">{t.faq.subtitle}</p>
+
+      <div class="faq-tabs" role="tablist" aria-label={t.faq.tabsLabel} data-faq-tabs>
+        {categories.map((c, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`faq-tab-${c.id}`}
+            class="faq-tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            aria-controls={`faq-panel-${c.id}`}
+            tabindex={i === 0 ? 0 : -1}
+            data-faq-tab={c.id}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="faq-more glass-card">
+        <SafeTrustSlices class="faq-more__slices" />
+        <p class="faq-more__title">{t.faq.moreTitle}</p>
+        <p class="faq-more__desc">{t.faq.moreDesc}</p>
+        <div class="faq-more__links">
+          <a href="mailto:safetrustcr@gmail.com">{t.faq.contact}</a>
+          <a href="https://x.com/SafeTrustCR" target="_blank" rel="noopener noreferrer">{t.faq.followX}</a>
+          <a href="https://github.com/safetrustcr" target="_blank" rel="noopener noreferrer">{t.faq.github}</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="faq-panels">
+      {categories.map((c, i) => (
+        <div
+          role="tabpanel"
+          id={`faq-panel-${c.id}`}
+          class:list={["faq-panel", { "is-active": i === 0 }]}
+          aria-labelledby={`faq-tab-${c.id}`}
+          data-faq-panel={c.id}
+        >
+          <p class="faq-panel__label">{c.label}</p>
+          {c.items.map((item, j) => (
+            <details class="faq-item glass-card" name={`faq-${c.id}`} open={j === 0}>
+              <summary>
+                <span class="faq-item__q">{item.q}</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <p class="faq-item__a">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-faq-tabs]").forEach((tablist) => {
+    const section = tablist.closest("section");
+    if (!section) return;
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>("[data-faq-tab]"));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>("[data-faq-panel]"));
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i]?.classList.toggle("is-active", active);
+      });
+      if (focus) tabs[index]?.focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i));
+      tab.addEventListener("keydown", (event) => {
+        const last = tabs.length - 1;
+        const keys: Record<string, number> = {
+          ArrowRight: i === last ? 0 : i + 1,
+          ArrowDown: i === last ? 0 : i + 1,
+          ArrowLeft: i === 0 ? last : i - 1,
+          ArrowUp: i === 0 ? last : i - 1,
+          Home: 0,
+          End: last,
+        };
+        if (event.key in keys) {
+          event.preventDefault();
+          select(keys[event.key], true);
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .faq {
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 1.25rem;
+    background: var(--background);
+  }
+
+  .faq-inner {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Mobile/tablet: header, tabs, questions, then the "Still have questions?" card */
+  @media (max-width: 1023px) {
+    .faq-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .faq-side {
+      display: contents;
+    }
+
+    .faq-eyebrow {
+      align-self: flex-start;
+    }
+
+    .faq-panels {
+      order: 1;
+      margin-top: 2rem;
+    }
+
+    .faq-more {
+      order: 2;
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .faq-inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .faq-side {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+
+  /* ---------- Header column ---------- */
+
+  .faq-eyebrow {
+    margin: 0 0 1rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--brand-tint-border);
+    background: color-mix(in srgb, var(--brand-accent) 8%, transparent);
+    color: var(--brand-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .faq-title {
+    margin: 0;
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+
+  .faq-title em {
+    display: block;
+    font-style: normal;
+    background: var(--accent-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .faq-subtitle {
+    margin: 1rem 0 0;
+    max-width: 30rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  /* Tabs: pills in a row on mobile, a vertical list on desktop */
+  .faq-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .faq-tabs {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 22rem;
+    }
+  }
+
+  .faq-tab {
+    position: relative;
+    padding: 0.7rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-control);
+    background: var(--glass-bg);
+    color: var(--foreground-body);
+    font: inherit;
+    font-size: 0.975rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .faq-tab:hover {
+    color: var(--brand-primary);
+    border-color: var(--brand-tint-border);
+  }
+
+  .faq-tab[aria-selected="true"] {
+    color: var(--on-brand);
+    border-color: color-mix(in srgb, var(--brand-solid) 60%, white);
+    background: linear-gradient(180deg, var(--brand-solid), var(--brand-deep));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 20%, transparent),
+      0 10px 22px -12px var(--brand-primary-glow);
+  }
+
+  /* Orange slice marker on the active tab (desktop) */
+  @media (min-width: 1024px) {
+    .faq-tab[aria-selected="true"]::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 50%;
+      width: 3px;
+      height: 55%;
+      translate: 0 -50%;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, var(--orange-light), var(--orange-strong));
+    }
+  }
+
+  .faq-tab:focus-visible {
+    outline: 2px solid var(--orange-vivid);
+    outline-offset: 3px;
+  }
+
+  /* "Still have questions?" card */
+  .faq-more {
+    position: relative;
+    margin-top: 2rem;
+    max-width: 22rem;
+    padding: 1.25rem 1.25rem 1.1rem;
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 16px 36px -24px var(--shadow-md);
+  }
+
+  .faq-more :global(.faq-more__slices) {
+    position: absolute;
+    right: 0.9rem;
+    top: -1rem;
+    width: 42px;
+    rotate: 12deg;
+  }
+
+  .faq-more__title {
+    margin: 0;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+
+  .faq-more__desc {
+    margin: 0.35rem 0 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  .faq-more__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+
+  .faq-more__links a {
+    color: var(--brand-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .faq-more__links a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--orange-vivid);
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- Questions ---------- */
+
+  .faq-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* With JS, show only the active tab; without JS every category is listed */
+  :global(html.js) .faq-panel:not(.is-active) {
+    display: none;
+  }
+
+  .faq-panel + .faq-panel {
+    margin-top: 2rem;
+  }
+
+  :global(html.js) .faq-panel + .faq-panel {
+    margin-top: 0;
+  }
+
+  .faq-panel__label {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  :global(html.js) .faq-panel__label {
+    display: none;
+  }
+
+  .faq-panel.is-active {
+    animation: faq-in 0.35s ease-out both;
+  }
+
+  .faq-item {
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 12px 30px -24px var(--shadow-md);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .faq-item[open] {
+    border-color: var(--brand-tint-border);
+    box-shadow: 0 18px 40px -26px var(--brand-primary-glow);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 16px;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:focus-visible {
+    outline: 2px solid var(--orange-vivid);
+    outline-offset: 2px;
+  }
+
+  .faq-item__q {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+
+  .faq-item summary:hover .faq-item__q {
+    color: var(--brand-primary);
+  }
+
+  /* Plus that turns into a minus, in an orange-rimmed circle */
+  .faq-item__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    border: 1px solid var(--orange-tint-border);
+    background: color-mix(in srgb, var(--orange) 8%, transparent);
+    transition: background-color 0.25s ease, rotate 0.3s ease;
+  }
+
+  .faq-item__icon::before,
+  .faq-item__icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    translate: -50% -50%;
+    border-radius: 2px;
+    background: var(--orange);
+    transition: rotate 0.3s ease, opacity 0.3s ease;
+  }
+
+  .faq-item__icon::after {
+    rotate: 90deg;
+  }
+
+  .faq-item[open] .faq-item__icon {
+    rotate: 180deg;
+    background: var(--orange);
+  }
+
+  .faq-item[open] .faq-item__icon::before,
+  .faq-item[open] .faq-item__icon::after {
+    background: #fff;
+  }
+
+  .faq-item[open] .faq-item__icon::after {
+    rotate: 0deg;
+    opacity: 0;
+  }
+
+  .faq-item__a {
+    margin: 0;
+    padding: 0 1.25rem 1.25rem;
+    max-width: 62ch;
+    font-size: 0.975rem;
+    line-height: 1.7;
+    color: var(--muted-foreground);
+  }
+
+  .faq-item[open] .faq-item__a {
+    animation: faq-in 0.3s ease-out both;
+  }
+
+  @keyframes faq-in {
+    from { opacity: 0; translate: 0 6px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @media (max-width: 767px) {
+    .faq {
+      padding: 4.5rem 1rem;
+    }
+
+    .faq-tab {
+      font-size: 0.9rem;
+      padding: 0.6rem 0.9rem;
+    }
+
+    .faq-item summary {
+      padding: 1rem;
+    }
+
+    .faq-item__q {
+      font-size: 1rem;
+    }
+
+    .faq-item__a {
+      padding: 0 1rem 1.1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-panel.is-active,
+    .faq-item[open] .faq-item__a {
+      animation: none;
+    }
+
+    .faq-item__icon,
+    .faq-item__icon::before,
+    .faq-item__icon::after {
+      transition: none;
+    }
+  }
+</style>

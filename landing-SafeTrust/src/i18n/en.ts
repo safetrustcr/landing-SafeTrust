@@ -11,6 +11,7 @@ const en = {
       features: "Features",
       howItWorks: "How It Works",
       rentals: "Rentals",
+      faq: "FAQ",
     },
     logoAlt: "SafeTrust logo",
     openMenu: "Open navigation menu",
@@ -265,6 +266,88 @@ const en = {
     avatarAlt: "GitHub avatar of {login}",
   },
 
+  faq: {
+    eyebrow: "FAQ",
+    title: "We have every answer",
+    titleAccent: "you need",
+    subtitle:
+      "Common questions about SafeTrust, how escrow protects guests and hosts, and the technology behind it.",
+    tabsLabel: "Question categories",
+    categories: [
+      {
+        id: "about",
+        label: "About SafeTrust",
+        items: [
+          {
+            q: "What is SafeTrust?",
+            a: "SafeTrust is a decentralized escrow platform for renting homes and booking hotel stays. When a guest books, the rent and security deposit are locked in a smart contract on Stellar instead of going straight to the host or to a booking company. The host is paid once check-in is confirmed, and the deposit goes back to the guest after check-out.",
+          },
+          {
+            q: "What problems do today's rental and booking platforms have?",
+            a: "Guests often send money to people they've never met and hope the place is real, so fake listings and scams are common. Deposits can be held for weeks or kept without a clear reason. Hosts face chargebacks and cancellations after they've already handed over the keys. And the big platforms sit in the middle: they hold the money, charge high service fees, and decide disputes behind closed doors.",
+          },
+          {
+            q: "How does SafeTrust solve them?",
+            a: "The money waits in an on-chain escrow that no one can move alone: not the guest, not the host, and not SafeTrust. Releasing it takes both sides (2-of-2 signatures). Hosts can see the full payment is locked before they hand over the keys, and guests know their deposit comes back automatically. Every step is recorded on Stellar, so both sides can check it, and damage claims follow rules and evidence that both can see.",
+          },
+          {
+            q: "Where is SafeTrust built?",
+            a: "On Stellar, using Soroban smart contracts. Stellar settles payments in about 5 seconds for a fraction of a cent and supports stablecoins like USDC. SafeTrust is live on Stellar testnet today, and the code is open source on GitHub.",
+          },
+        ],
+      },
+      {
+        id: "users",
+        label: "For guests & hosts",
+        items: [
+          {
+            q: "How does booking with escrow work for a guest?",
+            a: "Pick a stay, connect your wallet and pay the rent plus the deposit in USDC. The money is locked in the contract, not sent to the host. When you check in, the check-in is confirmed and the host's rent is released. After check-out, the deposit returns to your wallet unless a damage claim is open.",
+          },
+          {
+            q: "When does the host get paid?",
+            a: "Within seconds of check-in being confirmed. Before that, the host can already see that the full amount is locked in escrow, so there's no risk in handing over the keys. Blockchain payments can't be charged back, so once the rent is released it's final.",
+          },
+          {
+            q: "What happens if there's damage or a dispute?",
+            a: "The deposit stays in escrow. The host opens a claim with evidence, such as photos and messages, and the guest can respond. The claim follows rules that both sides can see before booking, and the outcome is recorded on-chain. The deposit isn't released to either side until the claim is resolved.",
+          },
+          {
+            q: "Is my personal and payment information private?",
+            a: "Yes. You pay from your own wallet, so no card or bank details are shared with the host or stored by SafeTrust, and there are no passwords to leak: you approve each step with your wallet. The public ledger shows wallet addresses and amounts, not your name.",
+          },
+        ],
+      },
+      {
+        id: "technical",
+        label: "General & technical",
+        items: [
+          {
+            q: "Do I need a crypto wallet to use SafeTrust?",
+            a: "Yes. SafeTrust works with Freighter, a free Stellar wallet for your browser. Install it, create an account and press Connect Wallet. While SafeTrust is on testnet, you use free test funds, not real money.",
+          },
+          {
+            q: "Which currency do I pay in?",
+            a: "In USDC, a stablecoin backed by the US dollar, so the price you see doesn't swing like other crypto. Stellar network fees are paid in XLM and cost a fraction of a cent.",
+          },
+          {
+            q: "Does SafeTrust charge fees?",
+            a: "On testnet, SafeTrust is free to try: you use test funds and only pay Stellar's tiny network fee in test XLM. Any platform fee for mainnet will be published before launch.",
+          },
+          {
+            q: "Is SafeTrust safe? Has it been audited?",
+            a: "Funds are held by an open-source Soroban smart contract, not by a company, and releasing them needs both signatures. Anyone can review the contracts on GitHub. A professional security audit is planned before the mainnet launch. Keep your wallet's recovery phrase safe: no one, including SafeTrust, can recover it for you.",
+          },
+        ],
+      },
+    ],
+    moreTitle: "Still have questions?",
+    moreDesc: "Talk to the team or follow the project as it moves toward mainnet.",
+    contact: "Contact us",
+    followX: "Follow on X",
+    github: "GitHub",
+  },
+
   finalCta: {
     eyebrow: "Start Your Journey",
     headline: "Ready to book your next stay",
@@ -292,6 +375,7 @@ const en = {
       features: "Features",
       security: "Security",
       contributors: "Contributors",
+      faq: "FAQ",
       github: "GitHub",
       contracts: "Smart contracts",
       webApp: "Web app",

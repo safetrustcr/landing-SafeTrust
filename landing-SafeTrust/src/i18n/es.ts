@@ -13,6 +13,7 @@ const es: typeof en = {
       features: "Funciones",
       howItWorks: "Cómo funciona",
       rentals: "Alquileres",
+      faq: "Preguntas",
     },
     logoAlt: "Logo de SafeTrust",
     openMenu: "Abrir menú de navegación",
@@ -267,6 +268,88 @@ const es: typeof en = {
     avatarAlt: "Avatar de GitHub de {login}",
   },
 
+  faq: {
+    eyebrow: "Preguntas frecuentes",
+    title: "Tenemos todas las respuestas",
+    titleAccent: "que necesitas",
+    subtitle:
+      "Preguntas comunes sobre SafeTrust, cómo el escrow protege a huéspedes y anfitriones, y la tecnología detrás.",
+    tabsLabel: "Categorías de preguntas",
+    categories: [
+      {
+        id: "about",
+        label: "Sobre SafeTrust",
+        items: [
+          {
+            q: "¿Qué es SafeTrust?",
+            a: "SafeTrust es una plataforma de escrow descentralizado para alquilar casas y reservar estadías en hoteles. Cuando un huésped reserva, el alquiler y el depósito de garantía se bloquean en un contrato inteligente en Stellar, en lugar de ir directo al anfitrión o a una empresa de reservas. El anfitrión cobra cuando se confirma el check-in, y el depósito vuelve al huésped después del check-out.",
+          },
+          {
+            q: "¿Qué problemas tienen hoy las plataformas de alquiler y reservas?",
+            a: "Los huéspedes suelen enviar dinero a personas que no conocen y esperar que el lugar sea real, por eso los anuncios falsos y las estafas son comunes. Los depósitos pueden quedar retenidos durante semanas o no devolverse sin una razón clara. Los anfitriones sufren contracargos y cancelaciones después de haber entregado las llaves. Y las grandes plataformas están en el medio: retienen el dinero, cobran comisiones altas y deciden las disputas a puerta cerrada.",
+          },
+          {
+            q: "¿Cómo los resuelve SafeTrust?",
+            a: "El dinero espera en un escrow on-chain que nadie puede mover por sí solo: ni el huésped, ni el anfitrión, ni SafeTrust. Para liberarlo se necesitan ambas partes (2 de 2 firmas). Los anfitriones ven que el pago completo está bloqueado antes de entregar las llaves, y los huéspedes saben que su depósito vuelve automáticamente. Cada paso queda registrado en Stellar para que ambos puedan verificarlo, y los reclamos por daños siguen reglas y evidencia que los dos pueden ver.",
+          },
+          {
+            q: "¿Sobre qué está construido SafeTrust?",
+            a: "Sobre Stellar, con contratos inteligentes Soroban. Stellar liquida pagos en unos 5 segundos por una fracción de centavo y soporta stablecoins como USDC. SafeTrust ya está en vivo en Stellar testnet y su código es abierto en GitHub.",
+          },
+        ],
+      },
+      {
+        id: "users",
+        label: "Para huéspedes y anfitriones",
+        items: [
+          {
+            q: "¿Cómo funciona una reserva con escrow para el huésped?",
+            a: "Elige una estadía, conecta tu billetera y paga el alquiler más el depósito en USDC. El dinero queda bloqueado en el contrato, no se envía al anfitrión. Cuando llegas, se confirma el check-in y se libera el alquiler del anfitrión. Después del check-out, el depósito vuelve a tu billetera, salvo que haya un reclamo por daños abierto.",
+          },
+          {
+            q: "¿Cuándo cobra el anfitrión?",
+            a: "Segundos después de confirmarse el check-in. Antes de eso, el anfitrión ya puede ver que el monto completo está bloqueado en escrow, así que entregar las llaves no tiene riesgo. Los pagos en blockchain no se pueden revertir con contracargos, así que una vez liberado el alquiler, es definitivo.",
+          },
+          {
+            q: "¿Qué pasa si hay daños o una disputa?",
+            a: "El depósito se queda en escrow. El anfitrión abre un reclamo con evidencia, como fotos y mensajes, y el huésped puede responder. El reclamo sigue reglas que ambas partes pueden ver antes de reservar, y el resultado queda registrado on-chain. El depósito no se libera a ninguna de las partes hasta que el reclamo se resuelve.",
+          },
+          {
+            q: "¿Mi información personal y de pago es privada?",
+            a: "Sí. Pagas desde tu propia billetera, así que ni tu tarjeta ni tus datos bancarios se comparten con el anfitrión ni los guarda SafeTrust, y no hay contraseñas que filtrar: apruebas cada paso con tu billetera. El registro público muestra direcciones de billetera y montos, no tu nombre.",
+          },
+        ],
+      },
+      {
+        id: "technical",
+        label: "General y técnico",
+        items: [
+          {
+            q: "¿Necesito una billetera cripto para usar SafeTrust?",
+            a: "Sí. SafeTrust funciona con Freighter, una billetera gratuita de Stellar para tu navegador. Instálala, crea una cuenta y presiona Conectar billetera. Mientras SafeTrust esté en testnet, usas fondos de prueba gratuitos, no dinero real.",
+          },
+          {
+            q: "¿En qué moneda pago?",
+            a: "En USDC, una stablecoin respaldada por el dólar estadounidense, así que el precio que ves no fluctúa como otras criptomonedas. Las comisiones de la red Stellar se pagan en XLM y cuestan una fracción de centavo.",
+          },
+          {
+            q: "¿SafeTrust cobra comisiones?",
+            a: "En testnet, probar SafeTrust es gratis: usas fondos de prueba y solo pagas la mínima comisión de red de Stellar en XLM de prueba. Cualquier comisión de la plataforma para mainnet se publicará antes del lanzamiento.",
+          },
+          {
+            q: "¿Es seguro SafeTrust? ¿Está auditado?",
+            a: "Los fondos los resguarda un contrato inteligente Soroban de código abierto, no una empresa, y liberarlos requiere ambas firmas. Cualquiera puede revisar los contratos en GitHub. Hay una auditoría de seguridad profesional planificada antes del lanzamiento en mainnet. Guarda bien la frase de recuperación de tu billetera: nadie, ni siquiera SafeTrust, puede recuperarla por ti.",
+          },
+        ],
+      },
+    ],
+    moreTitle: "¿Todavía tienes preguntas?",
+    moreDesc: "Habla con el equipo o sigue el proyecto en su camino a mainnet.",
+    contact: "Contáctanos",
+    followX: "Seguir en X",
+    github: "GitHub",
+  },
+
   finalCta: {
     eyebrow: "Empieza hoy",
     headline: "¿Listo para reservar tu próxima estadía",
@@ -294,6 +377,7 @@ const es: typeof en = {
       features: "Funciones",
       security: "Seguridad",
       contributors: "Colaboradores",
+      faq: "Preguntas frecuentes",
       github: "GitHub",
       contracts: "Contratos inteligentes",
       webApp: "App web",
