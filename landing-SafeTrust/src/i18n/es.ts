@@ -12,8 +12,7 @@ const es: typeof en = {
     links: {
       features: "Funciones",
       howItWorks: "Cómo funciona",
-      useCase: "Caso de uso · Alquileres",
-      contributors: "Colaboradores",
+      rentals: "Alquileres",
     },
     logoAlt: "Logo de SafeTrust",
     openMenu: "Abrir menú de navegación",
@@ -43,34 +42,20 @@ const es: typeof en = {
   hero: {
     ariaLabel: "Escrow de SafeTrust para alquilar casas y hoteles",
     badge: "Construido en Stellar",
-    headline: "Alquila casas y hoteles con un escrow en el que",
-    headlineAccent: "de verdad puedes confiar.",
-    subheading:
-      "SafeTrust guarda el alquiler y el depósito de garantía en un contrato inteligente en Stellar. El anfitrión cobra cuando se confirma el check-in, y el huésped recupera su depósito después del check-out. Ambos pueden revisar cada paso, y ningún intermediario retiene el dinero.",
+    headline: "Alquileres con escrow en el que puedes",
+    headlineAccent: "confiar.",
+    subheadingLine1: "Alquiler y depósito protegidos por contrato inteligente.",
+    subheadingLine2: "Pago en el check-in, reembolso en el check-out.",
     tryBooking: "Prueba una reserva",
     howItWorks: "Cómo funciona",
-    trustLabel: "Indicadores de confianza",
-    badges: {
-      deposit: "Depósito protegido",
-      decentralized: "Descentralizado",
-      transparent: "Transparente para huésped y anfitrión",
-      wallet: "Paga desde tu billetera",
-    },
-    scroll: "Desplázate hacia abajo para ver más contenido",
   },
 
   escrowCard: {
     title: "Escrow de reserva",
-    active: "● Activo",
-    label: "Alquiler + depósito · Casa Níspero, 3 noches",
-    progress: "Progreso de la reserva",
-    timeline: "Línea de tiempo",
-    complete: "Completado",
-    inProgress: "En progreso...",
     steps: {
-      deposit: "Huésped pagó",
-      escrow: "Resguardado en escrow",
-      confirmed: "Check-in confirmado",
+      booked: "Reservado",
+      secured: "Asegurado",
+      released: "Liberado",
     },
   },
 

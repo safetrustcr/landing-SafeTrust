@@ -10,8 +10,7 @@ const en = {
     links: {
       features: "Features",
       howItWorks: "How It Works",
-      useCase: "Use case · Rentals & stays",
-      contributors: "Contributors",
+      rentals: "Rentals",
     },
     logoAlt: "SafeTrust logo",
     openMenu: "Open navigation menu",
@@ -41,34 +40,20 @@ const en = {
   hero: {
     ariaLabel: "SafeTrust rental escrow for homes and hotels",
     badge: "Built on Stellar",
-    headline: "Rent homes and hotels with escrow you can",
-    headlineAccent: "actually trust.",
-    subheading:
-      "SafeTrust holds rent and security deposits in a smart contract on Stellar. The host is paid when check-in is confirmed, and the guest gets the deposit back after check-out. Guest and host can both check every step, and no one in the middle holds the money.",
-    tryBooking: "Try a booking",
-    howItWorks: "How it works",
-    trustLabel: "Trust indicators",
-    badges: {
-      deposit: "Deposit protected",
-      decentralized: "Decentralized",
-      transparent: "Transparent for guest & host",
-      wallet: "Pay from your wallet",
-    },
-    scroll: "Scroll down to see more content",
+    headline: "Rentals with escrow you can",
+    headlineAccent: "trust.",
+    subheadingLine1: "Smart-contract rent and deposit protection.",
+    subheadingLine2: "Paid at check-in, refunded at check-out.",
+    tryBooking: "Try a Booking",
+    howItWorks: "How It Works",
   },
 
   escrowCard: {
     title: "Booking Escrow",
-    active: "● Active",
-    label: "Rent + deposit · Casa Níspero, 3 nights",
-    progress: "Booking progress",
-    timeline: "Booking timeline",
-    complete: "Complete",
-    inProgress: "In progress...",
     steps: {
-      deposit: "Guest paid",
-      escrow: "Held in escrow",
-      confirmed: "Check-in confirmed",
+      booked: "Booked",
+      secured: "Secured",
+      released: "Released",
     },
   },
 

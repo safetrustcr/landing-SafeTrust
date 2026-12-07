@@ -45,11 +45,11 @@ const t = useTranslations(Astro.currentLocale);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
     padding: 0;
-    border: 1px solid var(--border-control);
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
     background: transparent;
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease;
@@ -60,8 +60,8 @@ const t = useTranslations(Astro.currentLocale);
   }
 
   .theme-toggle-btn :global(svg) {
-    width: 1.2rem;
-    height: 1.2rem;
+    width: 1.45rem;
+    height: 1.45rem;
     color: var(--foreground-strong);
     transition: color 0.2s ease;
   }

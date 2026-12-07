@@ -1,156 +1,77 @@
 // src/components/Hero/EscrowCard.tsx
-import { useEffect, useRef, useState } from "react";
-import { CheckCircle, Clock } from "lucide-react";
+// Hero card: amount + a 3-step stepper (Booked → Secured → Released)
+// that loops while the card is on screen.
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Check } from "lucide-react";
 import "../../styles/escrow-card.css";
 import GlassSurface from "../GlassSurface/GlassSurface.jsx";
 import en from "../../i18n/en";
 
-type StepState = "done" | "pending" | "idle";
+type Copy = typeof en.escrowCard;
 
-type StepKey = "deposit" | "escrow" | "confirmed";
+/** Number of completed steps: 1 = booked, 2 = secured, 3 = released */
+type Stage = 1 | 2 | 3;
 
-export default function EscrowCard({ copy = en.escrowCard }: { copy?: typeof en.escrowCard }) {
-  const [progress, setProgress] = useState(38);
+const STEP_MS = 1800;
+
+export default function EscrowCard({ copy = en.escrowCard }: { copy?: Copy }) {
+  const [stage, setStage] = useState<Stage>(2);
   const cardRef = useRef<HTMLDivElement>(null);
   const visibleRef = useRef(true);
 
   useEffect(() => {
     const el = cardRef.current;
     if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visibleRef.current = entry.isIntersecting;
-      },
-      { threshold: 0 }
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      visibleRef.current = entry.isIntersecting;
+    });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    // Respect the user's reduced-motion preference: show the completed state
-    // instead of looping the progress bar forever.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setProgress(100);
-      return;
-    }
-
-    const interval = setInterval(() => {
+    // Reduced motion: keep the static "booked + secured" state
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const interval = window.setInterval(() => {
       if (!visibleRef.current) return;
-      setProgress((p) => (p >= 100 ? 38 : p + 1));
-    }, 150);
-    return () => clearInterval(interval);
+      setStage((s) => (s === 3 ? 1 : ((s + 1) as Stage)));
+    }, STEP_MS);
+    return () => window.clearInterval(interval);
   }, []);
 
-  const getStepState = (step: StepKey): StepState => {
-    if (step === "deposit") {
-      return progress <= 33 ? "pending" : "done";
-    }
-    if (step === "escrow") {
-      if (progress <= 33) return "idle";
-      return progress <= 66 ? "pending" : "done";
-    }
-    if (step === "confirmed") {
-      if (progress <= 66) return "idle";
-      return progress <= 99 ? "pending" : "done";
-    }
-    return "idle";
-  };
-
-  const getTimelineMeta = (step: StepKey, state: StepState) => {
-    if (state === "done") {
-      return {
-        icon: <CheckCircle size={18} />,
-        statusClass: "done",
-        subText: copy.complete,
-      };
-    }
-
-    if (state === "pending") {
-      if (step === "confirmed") {
-        return {
-          icon: <CheckCircle size={18} />,
-          statusClass: "idle",
-          subText: copy.inProgress,
-        };
-      }
-
-      return {
-        icon: <Clock size={18} />,
-        statusClass: "pending",
-        subText: copy.inProgress,
-      };
-    }
-
-    return {
-      icon: <CheckCircle size={18} />,
-      statusClass: "idle",
-      subText: "",
-    };
-  };
-
-  const renderTimelineItem = (step: StepKey, title: string) => {
-    const state = getStepState(step);
-    const { icon, statusClass, subText } = getTimelineMeta(step, state);
-
-    return (
-      <div className="timeline-item">
-        <span className={`icon ${statusClass}`}>{icon}</span>
-        <div>
-          <p>{title}</p>
-          {subText && <span className="sub">{subText}</span>}
-        </div>
-      </div>
-    );
-  };
+  const steps = [copy.steps.booked, copy.steps.secured, copy.steps.released];
 
   return (
     <GlassSurface
       className="escrow-glass"
       width="100%"
       height="auto"
-      borderRadius={16}
-      backgroundOpacity={0.4}
-      brightness={55}
-      opacity={0.9}
-      blur={10}
-      displace={0.4}
-      distortionScale={-120}
+      borderRadius={18}
+      backgroundOpacity={0.45}
       saturation={1.4}
+      // Frosted mode: refraction would distort the ghost cards behind it
+      refraction={false}
     >
-    <div className="escrow-card" ref={cardRef}>
-      <div className="escrow-header">
-        <h3>{copy.title}</h3>
-        <span className="status-active">{copy.active}</span>
-      </div>
+      <div className="escrow-card" ref={cardRef} data-stage={stage}>
+        <p className="escrow-title">{copy.title}</p>
+        <p className="escrow-amount">
+          $430 <span>USDC</span>
+        </p>
 
-      <p className="label">{copy.label}</p>
-      <p className="amount">
-        $430 <span className="currency">USDC</span>
-      </p>
-
-      <div className="progress-section">
-        <div className="progress-label">
-          <span>{copy.progress}</span>
-          <span>{progress}%</span>
-        </div>
-        <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${progress}%` }} />
-        </div>
+        <ol className="escrow-steps" style={{ "--fill": (stage - 1) / 2 } as CSSProperties}>
+          {steps.map((label, i) => {
+            const state = i < stage ? "done" : "todo";
+            return (
+              <li key={label} className={`escrow-step is-${state}`}>
+                <span className="escrow-step__dot">
+                  {state === "done" && <Check size={13} strokeWidth={3.2} aria-hidden="true" />}
+                </span>
+                <span className="escrow-step__label">{label}</span>
+              </li>
+            );
+          })}
+        </ol>
       </div>
-
-      <div className="timeline">
-        <p className="timeline-label">{copy.timeline}</p>
-        {renderTimelineItem("deposit", copy.steps.deposit)}
-        {renderTimelineItem("escrow", copy.steps.escrow)}
-        {renderTimelineItem("confirmed", copy.steps.confirmed)}
-      </div>
-
-      <div className="footer">
-        <span>🌐 Stellar</span>
-      </div>
-    </div>
     </GlassSurface>
   );
 }

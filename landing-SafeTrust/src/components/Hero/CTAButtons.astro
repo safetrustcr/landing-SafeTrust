@@ -5,35 +5,83 @@ const t = useTranslations(Astro.currentLocale);
 ---
 
 <div class="cta-buttons">
-  <a href="#book-with-escrow" class="btn-primary">
-    {t.hero.tryBooking}
-    <span class="arrow">→</span>
-  </a>
-  <a href="#how-it-works" class="btn-secondary">
-    {t.hero.howItWorks}
-    <span class="arrow">→</span>
-  </a>
+  <a href="#book-with-escrow" class="btn-primary">{t.hero.tryBooking}</a>
+  <a href="#how-it-works" class="btn-secondary">{t.hero.howItWorks}</a>
 </div>
 
 <style>
-  .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
-  .btn-primary, .btn-secondary {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 1rem 2rem; border-radius: 0.75rem;
-    font-weight: 600; font-size: 1.125rem;
-    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.875rem;
+    margin-top: 1.75rem;
   }
-  .btn-primary {
-    background: linear-gradient(to right, var(--brand-solid), var(--brand-solid-hover));
-    color: var(--on-brand);
-  }
-  .btn-primary:hover { transform: scale(1.03); box-shadow: 0 10px 25px -5px var(--brand-glow-strong); }
+
+  .btn-primary,
   .btn-secondary {
-    background: var(--card-bg);
-    border: 2px solid var(--card-border);
-    color: var(--foreground);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.4rem;
+    border-radius: 10px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
   }
-  .btn-secondary:hover { border-color: var(--brand-accent); background: var(--brand-primary-glow-soft); }
-  .arrow { transition: transform 0.2s; }
-  .btn-primary:hover .arrow, .btn-secondary:hover .arrow { transform: translateX(4px); }
+
+  /* Solid navy with a thin light rim, like the mockup */
+  .btn-primary {
+    color: var(--on-brand);
+    background: linear-gradient(180deg, var(--brand-solid), var(--brand-deep));
+    border: 1px solid color-mix(in srgb, var(--brand-solid) 60%, white);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 22%, transparent),
+      0 10px 22px -10px var(--brand-primary-glow);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 22%, transparent),
+      0 14px 28px -10px var(--brand-primary-glow),
+      0 6px 18px -10px var(--orange-glow);
+  }
+
+  /* Frosted glass outline */
+  .btn-secondary {
+    color: var(--foreground);
+    background: var(--glass-bg);
+    border: 1px solid var(--border-control);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 var(--glass-hi);
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-1px);
+    border-color: var(--brand-accent);
+  }
+
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--orange-vivid);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary,
+    .btn-secondary {
+      transition: none;
+    }
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: none;
+    }
+  }
 </style>

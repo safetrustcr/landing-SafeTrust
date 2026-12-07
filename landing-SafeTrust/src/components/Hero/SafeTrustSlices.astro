@@ -1,0 +1,52 @@
+---
+// The two panels of the SafeTrust lock (left + right half of the box),
+// drawn as orange "slices". Decorative only.
+interface Props {
+  class?: string;
+  /** "fill" = solid orange slices, "outline" = thin orange strokes */
+  variant?: "fill" | "outline";
+}
+
+const { class: className = "", variant = "fill" } = Astro.props;
+const id = `st-slice-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class={`st-slices st-slices--${variant} ${className}`}
+  viewBox="0 0 120 120"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={`${id}-l`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--slice-a, #fdba74)" />
+      <stop offset="1" stop-color="var(--slice-b, #ea580c)" />
+    </linearGradient>
+    <linearGradient id={`${id}-r`} x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--slice-c, #fb923c)" />
+      <stop offset="1" stop-color="var(--slice-d, #c2410c)" />
+    </linearGradient>
+  </defs>
+  {variant === "fill" ? (
+    <>
+      <path d="M8 34 L56 20 L56 112 L8 92 Z" fill={`url(#${id}-l)`} />
+      <path d="M64 20 L112 34 L112 92 L64 112 Z" fill={`url(#${id}-r)`} opacity="0.85" />
+    </>
+  ) : (
+    <>
+      <path d="M8 34 L56 20 L56 112 L8 92 Z" fill="none" stroke={`url(#${id}-l)`} stroke-width="2" />
+      <path d="M64 20 L112 34 L112 92 L64 112 Z" fill="none" stroke={`url(#${id}-r)`} stroke-width="2" />
+    </>
+  )}
+</svg>
+
+<style>
+  .st-slices {
+    display: block;
+    overflow: visible;
+  }
+
+  .st-slices--fill {
+    filter: drop-shadow(0 10px 18px var(--orange-glow));
+  }
+</style>

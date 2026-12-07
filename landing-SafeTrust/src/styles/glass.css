@@ -133,9 +133,9 @@ body > section {
 .glass-backdrop--center .glass-blob--sky { top: 30%; right: 12%; }
 .glass-backdrop--center .glass-blob--orange { bottom: -4rem; left: 46%; }
 
-.glass-backdrop--hero .glass-blob--blue { top: 12%; right: 4%; }
-.glass-backdrop--hero .glass-blob--sky { bottom: -10rem; left: -8rem; }
-.glass-backdrop--hero .glass-blob--orange { top: 52%; right: 22%; }
+.glass-backdrop--hero .glass-blob--blue { top: -10rem; right: -8rem; }
+.glass-backdrop--hero .glass-blob--sky { bottom: -6rem; left: -10rem; }
+.glass-backdrop--hero .glass-blob--orange { bottom: 4rem; right: 26%; }
 
 @keyframes glass-drift {
   0% { transform: translate3d(0, 0, 0) scale(1); }

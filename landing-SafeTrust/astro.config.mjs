@@ -35,7 +35,6 @@ export default defineConfig({
           "sun",
           "moon",
           "monitor",
-          "languages",
         ],
       },
     }),
