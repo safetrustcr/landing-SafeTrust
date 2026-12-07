@@ -248,10 +248,22 @@ import ConnectWalletButton from "./ConnectWalletButton";
     width: 100%;
   }
 
-  .cta-actions :global(.final-wallet-install),
   .cta-actions :global(.final-wallet-error) {
     color: var(--on-dark);
     font-size: 0.875rem;
+  }
+
+  /* Frosted pill on the dark blue CTA */
+  .cta-actions :global(.final-wallet-install) {
+    color: var(--on-dark);
+    border-color: color-mix(in srgb, white 24%, transparent);
+    background: color-mix(in srgb, white 8%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+  }
+
+  .cta-actions :global(.final-wallet-install:hover) {
+    border-color: var(--orange-light);
+    background: color-mix(in srgb, white 14%, transparent);
   }
 
   .cta-actions :global(.final-wallet-error) {

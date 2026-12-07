@@ -1,4 +1,4 @@
-import { ArrowRight, Lock, Wallet } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, Lock, Wallet } from "lucide-react";
 import useFreighter from "./useFreighter";
 
 interface ConnectWalletButtonProps {
@@ -57,9 +57,16 @@ export default function ConnectWalletButton({
           href="https://www.freighter.app/"
           target="_blank"
           rel="noopener noreferrer"
-          className={installClassName}
+          className={`wallet-install ${installClassName ?? ""}`.trim()}
         >
-          Install Freighter
+          <span className="wallet-install__icon" aria-hidden="true">
+            <Download size={14} strokeWidth={2.4} />
+          </span>
+          <span>Install Freighter</span>
+          <span className="wallet-install__arrow" aria-hidden="true">
+            <ArrowUpRight size={14} strokeWidth={2.4} />
+          </span>
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       )}
       {error && (

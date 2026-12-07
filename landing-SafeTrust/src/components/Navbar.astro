@@ -241,11 +241,20 @@ const navLinks = [
     gap: 0.35rem;
   }
 
-  :global(.navbar-install),
   :global(.navbar-wallet-error) {
     color: var(--brand-primary);
     font-size: 0.8rem;
     text-align: center;
+  }
+
+  :global(.navbar-install) {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.7rem 0.25rem 0.25rem;
+  }
+
+  :global(.navbar-install .wallet-install__icon) {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   :global(.navbar-wallet-error) {

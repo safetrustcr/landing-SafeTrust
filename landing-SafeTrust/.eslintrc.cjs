@@ -1,5 +1,6 @@
 module.exports = {
   root: true,
+  ignorePatterns: ["dist/", ".astro/", "node_modules/"],
   env: {
     browser: true,
     es2022: true,
