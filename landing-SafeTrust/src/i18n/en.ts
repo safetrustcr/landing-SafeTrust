@@ -166,6 +166,7 @@ const en = {
       muted: "What every booking escrow runs on today",
       settlement: "SETTLEMENT",
       release: "TO RELEASE",
+      releaseValue: "2-of-2",
     },
     features: [
       { title: "Smart Escrow", tag: "Security", desc: "Rent and deposit are locked in a contract that needs both guest and host to release it." },

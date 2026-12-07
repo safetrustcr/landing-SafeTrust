@@ -77,13 +77,27 @@ const statDots = ["green", "blue", "orange"];
   // Gentle pointer parallax: objects with a higher data-depth move more.
   const stage = document.querySelector<HTMLElement>("[data-cta-stage]");
   const finePointer = matchMedia("(pointer: fine)").matches;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (stage && finePointer && !reduced) {
+  if (stage && finePointer) {
     const items = Array.from(stage.querySelectorAll<HTMLElement>("[data-depth]"));
     let frame = 0;
 
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      items.forEach((el) => {
+        el.style.setProperty("--px", "0px");
+        el.style.setProperty("--py", "0px");
+      });
+    };
+
+    // The preference can change after load: stop and recenter right away.
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) reset();
+    });
+
     stage.addEventListener("pointermove", (event) => {
+      if (reducedMotion.matches) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const rect = stage.getBoundingClientRect();
@@ -97,12 +111,7 @@ const statDots = ["green", "blue", "orange"];
       });
     });
 
-    stage.addEventListener("pointerleave", () => {
-      items.forEach((el) => {
-        el.style.setProperty("--px", "0px");
-        el.style.setProperty("--py", "0px");
-      });
-    });
+    stage.addEventListener("pointerleave", reset);
   }
 </script>
 

@@ -1,6 +1,9 @@
 ---
 // "EN / ES" switch. Each option is a real link to the other locale's page,
 // so it works without JS; the script only keeps the current #section.
+// The ?lang= marker tells the destination this was an explicit choice
+// (also when opened in a new tab), so Landing.astro saves it and skips
+// the remembered-language redirect.
 import { languages, getLang, useTranslations, type Lang } from "../i18n";
 
 const current = getLang(Astro.currentLocale);
@@ -13,7 +16,7 @@ const codes = Object.keys(languages) as Lang[];
     <>
     {i > 0 && <span class="lang-toggle__sep" aria-hidden="true">/</span>}
     <a
-      href={languages[code].path}
+      href={`${languages[code].path}?lang=${code}`}
       class="lang-toggle__option"
       lang={code}
       hreflang={code}
@@ -29,15 +32,12 @@ const codes = Object.keys(languages) as Lang[];
 </nav>
 
 <script>
-  // Stay on the same section when switching language, and remember the choice.
+  // Stay on the same section when switching language. Always assign, so a
+  // fragment kept from an earlier activation is cleared. The destination
+  // page saves the choice from the ?lang= marker.
   document.querySelectorAll<HTMLAnchorElement>("[data-lang-option]").forEach((link) => {
     link.addEventListener("click", () => {
-      try {
-        localStorage.setItem("lang", link.dataset.langOption ?? "en");
-      } catch {
-        /* storage blocked: the link still works */
-      }
-      if (location.hash) link.hash = location.hash;
+      link.hash = location.hash;
     });
   });
 </script>

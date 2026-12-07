@@ -168,6 +168,7 @@ const es: typeof en = {
       muted: "Sobre lo que corre cada escrow de reserva hoy",
       settlement: "LIQUIDACIÓN",
       release: "PARA LIBERAR",
+      releaseValue: "2 de 2",
     },
     features: [
       { title: "Escrow inteligente", tag: "Seguridad", desc: "El alquiler y el depósito quedan bloqueados en un contrato que necesita a huésped y anfitrión para liberarse." },

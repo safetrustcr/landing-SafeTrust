@@ -48,10 +48,19 @@ const site = Astro.site ?? Astro.url;
         const stored = localStorage.getItem("theme");
         const dark = stored === "dark" || (stored !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.classList.toggle("dark", dark);
-        // Returning visitor who picked Spanish: open /es/ instead of /
         try {
-          if (location.pathname === "/" && localStorage.getItem("lang") === "es") {
-            location.replace("/es/" + location.hash);
+          const params = new URLSearchParams(location.search);
+          const chosen = params.get("lang");
+          if (chosen === "en" || chosen === "es") {
+            // Explicit pick from the language toggle: remember it, tidy the
+            // URL and don't redirect.
+            localStorage.setItem("lang", chosen);
+            params.delete("lang");
+            const query = params.toString();
+            history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+          } else if (location.pathname === "/" && localStorage.getItem("lang") === "es") {
+            // Returning visitor who picked Spanish: open /es/ instead of /
+            location.replace("/es/" + location.search + location.hash);
           }
         } catch {
           /* storage blocked: stay on this page */
