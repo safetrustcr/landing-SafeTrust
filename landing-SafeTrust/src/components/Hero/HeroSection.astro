@@ -1,141 +1,435 @@
 ---
 import Navbar from "../Navbar.astro";
-import TrustBadges from "./TrustBadges.astro";
 import CTAButtons from "./CTAButtons.astro";
 import EscrowCard from "./EscrowCard.tsx";
 import GlassBackdrop from "../GlassBackdrop.astro";
+import SafeTrustSlices from "./SafeTrustSlices.astro";
+import { useTranslations } from "../../i18n";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="hero" class="hero-section" aria-label="SafeTrust rental escrow for homes and hotels">
-  <div class="background-visual" aria-hidden="true">
-    <div class="gradient-mesh"></div>
-    <div class="grid-pattern"></div>
-  </div>
+<section id="hero" class="hero-section" aria-label={t.hero.ariaLabel}>
+  <div class="hero-bg" aria-hidden="true"></div>
   <GlassBackdrop variant="hero" />
 
   <Navbar />
 
   <main id="main-content" class="hero-container">
-    <div class="hero-content">
-      <div class="badge fade-in">
-        <span class="star-icon">★</span>
-        <span>Built on Stellar</span>
+    <p class="hero-badge fade-in">
+      <span>{t.hero.badge}</span>
+      <!-- Simplified Stellar mark -->
+      <svg class="hero-badge__mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19.4 7.2A8 8 0 0 0 5.1 14.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M4.6 16.8A8 8 0 0 0 18.9 9.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M3 13.6 21 5.4M3 18.6 21 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </p>
+
+    <h1 class="hero-headline fade-in" style="animation-delay: 0.08s">
+      {t.hero.headline} <em class="highlight">{t.hero.headlineAccent}</em>
+    </h1>
+
+    <p class="hero-subheading fade-in" style="animation-delay: 0.16s">
+      <span>{t.hero.subheadingLine1}</span>
+      <span>{t.hero.subheadingLine2}</span>
+    </p>
+
+    <div class="fade-in" style="animation-delay: 0.24s">
+      <CTAButtons />
+    </div>
+
+    <!-- Hero visual: lock logo, escrow card, stacked glass, orange slices -->
+    <div class="hero-stage fade-in" style="animation-delay: 0.32s" aria-hidden="true">
+      <SafeTrustSlices variant="outline" class="hero-slice hero-slice--outline" />
+      <SafeTrustSlices class="hero-slice hero-slice--a" />
+      <SafeTrustSlices class="hero-slice hero-slice--b" />
+      <SafeTrustSlices class="hero-slice hero-slice--c" />
+
+      <svg class="hero-swirl" viewBox="0 0 260 200">
+        <ellipse cx="130" cy="100" rx="120" ry="46" />
+        <ellipse cx="130" cy="100" rx="104" ry="36" />
+        <ellipse cx="130" cy="100" rx="88" ry="26" />
+      </svg>
+
+      <div class="hero-ghost hero-ghost--left">
+        <span class="hero-ghost__chip"></span>
+        <span class="hero-ghost__line"></span>
+        <span class="hero-ghost__line hero-ghost__line--short"></span>
+      </div>
+      <div class="hero-ghost hero-ghost--right">
+        <img src="/logo-64.png" alt="" width="20" height="20" class="hero-ghost__logo" />
+        <span class="hero-ghost__line"></span>
+        <span class="hero-ghost__line hero-ghost__line--short"></span>
+        <span class="hero-ghost__bar"></span>
       </div>
 
-      <h1 class="hero-headline fade-in" style="animation-delay: 0.1s">
-        Rent homes and hotels with escrow you can
-        <em class="highlight">actually trust.</em>
-      </h1>
+      <div class="hero-card-stack">
+        <span class="hero-card-layer hero-card-layer--2"></span>
+        <span class="hero-card-layer hero-card-layer--1"></span>
+        <EscrowCard client:visible copy={t.escrowCard} />
+      </div>
 
-      <p class="hero-subheading fade-in" style="animation-delay: 0.2s">
-        SafeTrust holds rent and security deposits in a smart contract on Stellar. The host is
-        paid when check-in is confirmed, and the guest gets the deposit back after check-out.
-        Guest and host can both check every step, and no one in the middle holds the money.
-      </p>
-
-      <CTAButtons />
-      <TrustBadges />
-    </div>
-
-    <div class="escrow-card-container" aria-hidden="true">
-      <EscrowCard client:visible />
+      <img
+        src="/logo-lock.webp"
+        alt=""
+        width="305"
+        height="454"
+        class="hero-lock"
+        fetchpriority="high"
+      />
     </div>
   </main>
-
-  <button id="scroll-indicator" class="scroll-indicator" aria-label="Scroll down to see more content">
-    <span class="chevron">⌄</span>
-  </button>
 </section>
 
 <style>
-  .hero-section { position: relative; min-height: 100vh; overflow: hidden; background: var(--background); }
-  .background-visual { position: absolute; inset: 0; z-index: -1; }
-  .gradient-mesh {
-    position: absolute; inset: 0;
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    background: var(--background);
+    padding-bottom: 3rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: var(--hero-mesh);
   }
-  .grid-pattern {
-    position: absolute; inset: 0;
-    background-image: linear-gradient(var(--hero-grid) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-  :global(html.dark) .grid-pattern { display: none; }
+
   .hero-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: 2rem;
-    max-width: 1280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 1100px;
     margin: 0 auto;
+    padding: 2.5rem 1.25rem 0;
   }
-  @media (min-width: 1024px) {
-    .hero-container { grid-template-columns: 1.2fr 1fr; align-items: center; }
-  }
-  .badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    background: linear-gradient(to right, var(--brand-tint), var(--glass-hi-soft));
-    border: 1px solid var(--brand-tint-border);
+
+  /* ---------- Copy ---------- */
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+    padding: 0.4rem 1rem;
     border-radius: 999px;
-    font-size: 0.875rem; font-weight: 600;
+    border: 1px solid var(--brand-tint-border);
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
     color: var(--brand-primary);
-    margin-bottom: 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
+
+  .hero-badge__mark {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
   .hero-headline {
-    font-size: clamp(2rem, 5vw, 3.75rem);
+    margin: 0;
+    font-size: clamp(2.25rem, 5.4vw, 4rem);
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     color: var(--foreground);
+    text-wrap: balance;
   }
+
   .highlight {
+    font-style: normal;
     background: var(--accent-text);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+
   .hero-subheading {
-    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    margin: 1rem 0 0;
+    font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+    line-height: 1.5;
     color: var(--muted-foreground);
-    max-width: 42rem;
-    margin-top: 1.5rem;
-    line-height: 1.6;
   }
-  .escrow-card-container { display: flex; justify-content: center; }
-  .escrow-card-container :global(.escrow-glass) {
-    max-width: 360px;
-    box-shadow: 0 10px 30px -10px var(--shadow-md), 0 30px 70px -30px var(--orange-glow);
+
+  /* ---------- Stage ---------- */
+
+  .hero-stage {
+    position: relative;
+    width: min(100%, 760px);
+    height: 330px;
+    margin-top: 2.75rem;
   }
-  @media (max-width: 480px) {
-    .escrow-card-container :global(.escrow-glass) { max-width: 100%; }
+
+  .hero-card-stack {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(330px, 78vw);
+    translate: -50% 0;
+    z-index: 3;
   }
-  .star-icon { color: var(--orange); }
-  .scroll-indicator {
-    position: absolute; bottom: 2rem; left: 50%;
-    transform: translateX(-50%);
-    background: none; border: none; cursor: pointer;
-    font-size: 1.5rem;
-    color: var(--scroll-indicator);
-    animation: bounce 1.5s infinite;
+
+  .hero-card-stack :global(.escrow-glass) {
+    box-shadow:
+      0 24px 48px -20px var(--shadow-md),
+      0 30px 70px -30px var(--orange-glow);
   }
+
+  .hero-card-layer {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: 40px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-hi);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 24px -16px var(--shadow-md);
+  }
+
+  .hero-card-layer--1 {
+    width: 94%;
+    translate: -50% 14px;
+    z-index: -1;
+  }
+
+  .hero-card-layer--2 {
+    width: 86%;
+    translate: -50% 28px;
+    z-index: -2;
+  }
+
+  .hero-lock {
+    position: absolute;
+    z-index: 4;
+    left: calc(50% - 255px);
+    top: 34px;
+    width: 128px;
+    height: auto;
+    filter: drop-shadow(0 18px 24px rgba(15, 23, 42, 0.28));
+    animation: hero-bob 6s ease-in-out infinite;
+  }
+
+  .hero-ghost {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--glass-hi);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 36px -22px var(--shadow-md);
+  }
+
+  .hero-ghost--left {
+    left: calc(50% - 330px);
+    top: 56px;
+    width: 190px;
+    opacity: 0.75;
+  }
+
+  .hero-ghost--right {
+    left: calc(50% + 105px);
+    top: 34px;
+    width: 200px;
+    height: 170px;
+    align-items: flex-end;
+    opacity: 0.85;
+  }
+
+  .hero-ghost__chip {
+    width: 34px;
+    height: 26px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--brand-accent) 18%, transparent);
+  }
+
+  .hero-ghost__logo {
+    opacity: 0.8;
+  }
+
+  .hero-ghost__line {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+
+  .hero-ghost__line--short {
+    width: 62%;
+  }
+
+  .hero-ghost__bar {
+    margin-top: auto;
+    width: 70%;
+    height: 22px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--brand-accent) 10%, transparent);
+  }
+
+  .hero-swirl {
+    position: absolute;
+    z-index: 2;
+    left: calc(50% + 70px);
+    top: 30px;
+    width: 300px;
+    height: 230px;
+    rotate: -18deg;
+    pointer-events: none;
+  }
+
+  .hero-swirl ellipse {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 1.5;
+    stroke-dasharray: 60 420;
+    animation: hero-swirl 9s linear infinite;
+  }
+
+  .hero-swirl ellipse:nth-child(2) {
+    stroke: color-mix(in srgb, var(--brand-accent) 35%, white);
+    animation-duration: 12s;
+    animation-direction: reverse;
+  }
+
+  .hero-swirl ellipse:nth-child(3) {
+    stroke: var(--orange-light);
+    stroke-dasharray: 30 400;
+    animation-duration: 7s;
+  }
+
+  /* ---------- Orange SafeTrust slices ---------- */
+
+  .hero-stage :global(.hero-slice) {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .hero-stage :global(.hero-slice--outline) {
+    z-index: 0;
+    left: calc(50% + 220px);
+    top: -10px;
+    width: 120px;
+    opacity: 0.7;
+    rotate: 8deg;
+    animation: hero-drift 14s ease-in-out infinite alternate;
+  }
+
+  .hero-stage :global(.hero-slice--a) {
+    z-index: 5;
+    left: calc(50% + 140px);
+    top: 200px;
+    width: 58px;
+    rotate: -12deg;
+    animation: hero-bob 7s ease-in-out infinite;
+  }
+
+  .hero-stage :global(.hero-slice--b) {
+    z-index: 0;
+    left: calc(50% - 360px);
+    top: 210px;
+    width: 72px;
+    opacity: 0.55;
+    rotate: 14deg;
+    animation: hero-drift 16s ease-in-out infinite alternate-reverse;
+  }
+
+  .hero-stage :global(.hero-slice--c) {
+    z-index: 2;
+    left: calc(50% - 190px);
+    top: -6px;
+    width: 34px;
+    opacity: 0.9;
+    rotate: 20deg;
+    animation: hero-bob 9s ease-in-out infinite reverse;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 767px) {
+    .hero-container {
+      padding-top: 2rem;
+    }
+
+    .hero-subheading {
+      display: block;
+    }
+
+    .hero-stage {
+      height: 285px;
+      margin-top: 2.25rem;
+    }
+
+    .hero-ghost,
+    .hero-swirl,
+    .hero-stage :global(.hero-slice--outline),
+    .hero-stage :global(.hero-slice--b) {
+      display: none;
+    }
+
+    .hero-lock {
+      left: -6px;
+      top: auto;
+      bottom: 0;
+      width: 84px;
+    }
+
+    .hero-stage :global(.hero-slice--a) {
+      left: auto;
+      right: 4px;
+      top: auto;
+      bottom: 6px;
+      width: 44px;
+    }
+
+    .hero-stage :global(.hero-slice--c) {
+      left: 10px;
+      top: 0;
+    }
+  }
+
+  /* ---------- Motion ---------- */
 
   .fade-in {
     animation: fadeInUp 0.6s ease-out both;
   }
+
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @keyframes bounce {
-    0%, 100% { transform: translate(-50%, 0); }
-    50% { transform: translate(-50%, 6px); }
+
+  @keyframes hero-bob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+  }
+
+  @keyframes hero-drift {
+    from { translate: 0 0; }
+    to { translate: -14px 12px; }
+  }
+
+  @keyframes hero-swirl {
+    to { stroke-dashoffset: -480; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in,
+    .hero-lock,
+    .hero-swirl ellipse,
+    .hero-stage :global(.hero-slice) {
+      animation: none;
+    }
   }
 </style>
-
-<script>
-  document.getElementById("scroll-indicator")?.addEventListener("click", () => {
-    document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })
-      ?? window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
-  });
-</script>

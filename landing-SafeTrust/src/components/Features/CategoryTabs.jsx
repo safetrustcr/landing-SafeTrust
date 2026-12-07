@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef } from "react";
+import en from "../../i18n/en";
 import {
   Lock,
   Zap,
@@ -13,82 +14,60 @@ import {
 const CATEGORIES = ["all", "security", "payments", "trust"];
 const PANEL_ID = "key-benefits-panel";
 const tabId = (category) => `key-benefits-tab-${category}`;
-const TAB_LABELS = {
-  all: "All",
-  security: "Security",
-  payments: "Payments",
-  trust: "Trust",
-};
 
 const FEATURES_DATA = [
   {
     id: "secure-escrow",
     num: "01",
     icon: <Lock className="kb-icon-element" />,
-    title: "Secure escrow, held by code.",
-    desc: "Rent and deposits are locked in Soroban smart contracts on Stellar — verifiable, and no single party can take them.",
-    metric: { label: "RELEASE RULE", value: "2-of-2 signatures" },
+    hasMetric: true,
     category: "security",
   },
   {
     id: "instant-transactions",
     num: "02",
     icon: <Zap className="kb-icon-element" />,
-    title: "Fast host payouts",
-    desc: "Hosts are paid within seconds of check-in.",
     category: "payments",
   },
   {
     id: "decentralized-trust",
     num: "03",
     icon: <Globe className="kb-icon-element" />,
-    title: "Decentralized trust",
-    desc: "No booking platform holds the money in the middle.",
     category: "trust",
   },
   {
     id: "real-time-tracking",
     num: "04",
     icon: <BarChart3 className="kb-icon-element" />,
-    title: "Real-time tracking",
-    desc: "Guest and host see the booking status at every step.",
     category: "trust",
   },
   {
     id: "fair-dispute-resolution",
     num: "05",
     icon: <Scale className="kb-icon-element" />,
-    title: "Fair dispute resolution",
-    desc: "Damage claims follow rules both sides can see.",
     category: "trust",
   },
   {
     id: "cost-efficient",
     num: "06",
     icon: <Wallet className="kb-icon-element" />,
-    title: "Cost efficient",
-    desc: "Stellar network fees cost a fraction of a cent.",
     category: "payments",
   },
   {
     id: "enhanced-security",
     num: "07",
     icon: <ShieldCheck className="kb-icon-element" />,
-    title: "Private payments",
-    desc: "Pay from your wallet. No card or bank details go to the host.",
     category: "security",
   },
   {
     id: "multi-currency",
     num: "08",
     icon: <Coins className="kb-icon-element" />,
-    title: "Stablecoin payments",
-    desc: "Pay rent in USDC, so prices don't swing.",
     category: "payments",
   },
 ];
 
-export default function InteractiveFeatures() {
+export default function InteractiveFeatures({ copy = en.benefits }) {
   const [activeTab, setActiveTab] = useState("all");
   const tabRefs = useRef([]);
 
@@ -132,7 +111,7 @@ export default function InteractiveFeatures() {
       <div
         className="kb-tabs-wrapper"
         role="tablist"
-        aria-label="Feature categories"
+        aria-label={copy.tabsLabel}
       >
         {CATEGORIES.map((cat, index) => (
           <button
@@ -149,7 +128,7 @@ export default function InteractiveFeatures() {
             onClick={() => setActiveTab(cat)}
             onKeyDown={(event) => handleTabKeyDown(event, index)}
           >
-            {TAB_LABELS[cat]}
+            {copy.tabs[cat]}
           </button>
         ))}
       </div>
@@ -169,19 +148,21 @@ export default function InteractiveFeatures() {
               </div>
 
               <div className="card-body">
-                <h3 className="kb-card-title">{feature.title}</h3>
-                <p className="kb-card-desc">{feature.desc}</p>
+                <h3 className="kb-card-title">
+                  {copy.features[feature.id].title}
+                </h3>
+                <p className="kb-card-desc">{copy.features[feature.id].desc}</p>
               </div>
 
-              {feature.metric && (
+              {feature.hasMetric && (
                 <div className="kb-card-footer">
                   <div className="kb-divider-line" />
                   <div className="kb-footer-metrics">
                     <span className="kb-metrics-label">
-                      {feature.metric.label}
+                      {copy.metric.label}
                     </span>
                     <span className="kb-metrics-value">
-                      {feature.metric.value}
+                      {copy.metric.value}
                     </span>
                   </div>
                 </div>

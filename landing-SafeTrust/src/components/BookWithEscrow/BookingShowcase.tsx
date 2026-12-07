@@ -22,19 +22,26 @@ import {
 } from "lucide-react";
 import "../../styles/book-with-escrow.css";
 import GlassSurface from "../GlassSurface/GlassSurface.jsx";
+import en from "../../i18n/en";
+
+type ShowcaseCopy = typeof en.showcase;
+type ListingId = keyof ShowcaseCopy["listings"];
+
+/** Replace {name} placeholders in a translated string. */
+const fill = (template: string, values: Record<string, string>) =>
+  template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
 
 type Kind = "Apartment" | "House" | "Hotel" | "Beach house";
 
 interface Listing {
-  id: string;
-  title: string;
+  id: ListingId;
   address: string;
   kind: Kind;
   image: string;
   nightly: number;
   beds: number;
   baths: number;
-  extra: { label: string; icon: "pet" | "no-pet" | "pool" };
+  extra: { icon: "pet" | "no-pet" | "pool" };
   rating: number;
   promoted?: boolean;
 }
@@ -42,52 +49,48 @@ interface Listing {
 const LISTINGS: Listing[] = [
   {
     id: "casa-nispero",
-    title: "Casa Níspero, Barrio Escalante",
     address: "Calle 33, Barrio Escalante, San José",
     kind: "Apartment",
     image: "/rentals/casa-nispero.jpg",
     nightly: 86,
     beds: 2,
     baths: 1,
-    extra: { label: "pet friendly", icon: "pet" },
+    extra: { icon: "pet" },
     rating: 4.8,
     promoted: true,
   },
   {
     id: "jardin-heredia",
-    title: "Jardín de Heredia House",
     address: "Calle 8, Mercedes, Heredia",
     kind: "House",
     image: "/rentals/jardin-heredia.jpg",
     nightly: 112,
     beds: 3,
     baths: 2,
-    extra: { label: "pet friendly", icon: "pet" },
+    extra: { icon: "pet" },
     rating: 4.9,
     promoted: true,
   },
   {
     id: "hotel-tamarindo",
-    title: "Hotel Playa Tamarindo",
     address: "Playa Tamarindo, Guanacaste",
     kind: "Hotel",
     image: "/rentals/hotel-tamarindo.jpg",
     nightly: 148,
     beds: 1,
     baths: 1,
-    extra: { label: "pool access", icon: "pool" },
+    extra: { icon: "pool" },
     rating: 4.7,
   },
   {
     id: "brisa-del-puerto",
-    title: "Brisa del Puerto",
     address: "Calle 3, Barrio El Carmen, Puntarenas",
     kind: "Beach house",
     image: "/rentals/brisa-del-puerto.jpg",
     nightly: 91,
     beds: 1,
     baths: 1,
-    extra: { label: "no pets", icon: "no-pet" },
+    extra: { icon: "no-pet" },
     rating: 4.6,
   },
 ];
@@ -102,16 +105,14 @@ const KIND_ICON = {
 /** 0 = not booked, 1 = funds locked, 2 = check-in confirmed, 3 = released */
 type Stage = 0 | 1 | 2 | 3;
 
-const STAGES = [
-  { icon: Lock, title: "Funds locked in escrow", sub: "Rent + deposit held by a Soroban contract" },
-  { icon: KeyRound, title: "Guest confirms check-in", sub: "Host can't touch funds before this" },
-  { icon: Wallet, title: "Released to host", sub: "Deposit returned after check-out" },
-];
+const STAGE_ICONS = [Lock, KeyRound, Wallet];
 
-const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+export default function BookingShowcase({ copy = en.showcase }: { copy?: ShowcaseCopy }) {
+  const usd = (n: number) => `$${n.toLocaleString(copy.numberLocale)}`;
+  const kindLabel = (kind: Kind) => copy.kinds[kind];
+  const titleOf = (l: Listing) => copy.listings[l.id].title;
 
-export default function BookingShowcase() {
-  const [selectedId, setSelectedId] = useState(LISTINGS[0].id);
+  const [selectedId, setSelectedId] = useState<ListingId>(LISTINGS[0].id);
   const [nights, setNights] = useState(3);
   const [stage, setStage] = useState<Stage>(0);
   const [running, setRunning] = useState(false);
@@ -138,7 +139,7 @@ export default function BookingShowcase() {
     setStage(0);
   };
 
-  const select = (id: string, scrollToSummary = false) => {
+  const select = (id: ListingId, scrollToSummary = false) => {
     if (id !== selectedId) {
       setSelectedId(id);
       resetFlow();
@@ -183,15 +184,15 @@ export default function BookingShowcase() {
 
   const bookLabel = running
     ? stage === 0
-      ? "Locking funds…"
-      : "Escrow in progress…"
+      ? copy.locking
+      : copy.inProgress
     : stage === 3
-      ? "Booked · try another stay"
-      : "Book with Escrow";
+      ? copy.booked
+      : copy.bookWithEscrow;
 
   return (
     <div className="bwe-layout">
-      <div className="bwe-listings" role="list" aria-label="Example stays">
+      <div className="bwe-listings" role="list" aria-label={copy.listLabel}>
         {LISTINGS.map((l) => {
           const KindIcon = KIND_ICON[l.kind];
           const isSelected = l.id === selectedId;
@@ -204,15 +205,15 @@ export default function BookingShowcase() {
               onClick={() => select(l.id)}
             >
               <div className="bwe-card-media">
-                <img src={l.image} alt={`${l.kind} – ${l.title}`} loading="lazy" width={720} height={480} />
+                <img src={l.image} alt={`${kindLabel(l.kind)} – ${titleOf(l)}`} loading="lazy" width={720} height={480} />
                 <span className="bwe-kind">
                   <KindIcon size={13} aria-hidden="true" />
-                  {l.kind}
+                  {kindLabel(l.kind)}
                 </span>
                 {l.promoted && (
                   <span className="bwe-promoted">
                     <Flame size={13} aria-hidden="true" />
-                    Promoted
+                    {copy.promoted}
                   </span>
                 )}
               </div>
@@ -220,13 +221,13 @@ export default function BookingShowcase() {
               <div className="bwe-card-body">
                 <div className="bwe-card-price-row">
                   <p className="bwe-price">
-                    {usd(l.nightly)} <span>/ night</span>
+                    {usd(l.nightly)} <span>{copy.perNight}</span>
                   </p>
                   <button
                     type="button"
                     className={`bwe-fav${isFav ? " is-on" : ""}`}
                     aria-pressed={isFav}
-                    aria-label={isFav ? `Remove ${l.title} from favorites` : `Save ${l.title}`}
+                    aria-label={fill(isFav ? copy.unsave : copy.save, { title: titleOf(l) })}
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleFavorite(l.id);
@@ -236,7 +237,7 @@ export default function BookingShowcase() {
                   </button>
                 </div>
 
-                <h3 className="bwe-title">{l.title}</h3>
+                <h3 className="bwe-title">{titleOf(l)}</h3>
                 <p className="bwe-address">
                   <MapPin size={13} aria-hidden="true" />
                   {l.address}
@@ -244,10 +245,10 @@ export default function BookingShowcase() {
 
                 <ul className="bwe-amenities">
                   <li>
-                    <BedDouble size={14} aria-hidden="true" /> {l.beds} bd.
+                    <BedDouble size={14} aria-hidden="true" /> {l.beds} {l.beds === 1 ? copy.bed : copy.beds}
                   </li>
                   <li>
-                    <Bath size={14} aria-hidden="true" /> {l.baths} ba.
+                    <Bath size={14} aria-hidden="true" /> {l.baths} {l.baths === 1 ? copy.bath : copy.baths}
                   </li>
                   <li>
                     {l.extra.icon === "pool" ? (
@@ -255,7 +256,7 @@ export default function BookingShowcase() {
                     ) : (
                       <PawPrint size={14} aria-hidden="true" />
                     )}{" "}
-                    {l.extra.label}
+                    {copy.listings[l.id].extra}
                   </li>
                   <li className="bwe-rating">
                     <Star size={13} aria-hidden="true" /> {l.rating}
@@ -273,10 +274,10 @@ export default function BookingShowcase() {
                 >
                   {isSelected ? (
                     <>
-                      <CheckCircle2 size={16} aria-hidden="true" /> Selected
+                      <CheckCircle2 size={16} aria-hidden="true" /> {copy.selected}
                     </>
                   ) : (
-                    "Book"
+                    copy.book
                   )}
                 </button>
               </div>
@@ -303,23 +304,23 @@ export default function BookingShowcase() {
         <div className="bwe-summary-head">
           <img src={listing.image} alt="" aria-hidden="true" />
           <div>
-            <p className="bwe-summary-kind">{listing.kind}</p>
-            <p className="bwe-summary-title">{listing.title}</p>
+            <p className="bwe-summary-kind">{kindLabel(listing.kind)}</p>
+            <p className="bwe-summary-title">{titleOf(listing)}</p>
           </div>
         </div>
 
         <p className="bwe-summary-price">
-          {usd(listing.nightly)} <span>/ night</span>
+          {usd(listing.nightly)} <span>{copy.perNight}</span>
         </p>
 
         <div className="bwe-nights">
-          <span>Nights</span>
+          <span>{copy.nights}</span>
           <div className="bwe-stepper">
-            <button type="button" aria-label="Fewer nights" onClick={() => changeNights(-1)} disabled={nights <= 1 || running}>
+            <button type="button" aria-label={copy.fewerNights} onClick={() => changeNights(-1)} disabled={nights <= 1 || running}>
               <Minus size={14} />
             </button>
-            <output aria-label="Nights">{nights}</output>
-            <button type="button" aria-label="More nights" onClick={() => changeNights(1)} disabled={nights >= 14 || running}>
+            <output aria-label={copy.nights}>{nights}</output>
+            <button type="button" aria-label={copy.moreNights} onClick={() => changeNights(1)} disabled={nights >= 14 || running}>
               <Plus size={14} />
             </button>
           </div>
@@ -328,20 +329,20 @@ export default function BookingShowcase() {
         <dl className="bwe-lines">
           <div>
             <dt>
-              {usd(listing.nightly)} × {nights} night{nights > 1 ? "s" : ""}
+              {usd(listing.nightly)} × {nights} {nights > 1 ? copy.nightsPlural : copy.night}
             </dt>
             <dd>{usd(rent)}</dd>
           </div>
           <div>
-            <dt>Security deposit</dt>
+            <dt>{copy.deposit}</dt>
             <dd>{usd(deposit)}</dd>
           </div>
           <div>
-            <dt>Smart escrow protection</dt>
-            <dd className="bwe-included">Included</dd>
+            <dt>{copy.protection}</dt>
+            <dd className="bwe-included">{copy.included}</dd>
           </div>
           <div className="bwe-total">
-            <dt>Locked in escrow</dt>
+            <dt>{copy.locked}</dt>
             <dd>{usd(total)}</dd>
           </div>
         </dl>
@@ -363,22 +364,21 @@ export default function BookingShowcase() {
           onClick={() => setShowMessage((v) => !v)}
         >
           <MessageCircle size={16} aria-hidden="true" />
-          Message host
+          {copy.messageHost}
         </button>
 
         {showMessage && (
           <p className="bwe-note">
-            Chat with the host inside the SafeTrust app. Your money stays in escrow while you talk. Nothing
-            is paid until you both confirm.
+            {copy.messageNote}
           </p>
         )}
 
         <div className="bwe-flow" data-stage={stage}>
-          <p className="bwe-flow-label">Escrow status</p>
+          <p className="bwe-flow-label">{copy.flowLabel}</p>
           <ol>
-            {STAGES.map((s, i) => {
+            {copy.stages.map((s, i) => {
               const state = stage > i ? "done" : running && stage === i ? "active" : "idle";
-              const Icon = state === "done" ? CheckCircle2 : s.icon;
+              const Icon = state === "done" ? CheckCircle2 : STAGE_ICONS[i];
               return (
                 <li key={s.title} className={`bwe-flow-step is-${state}`}>
                   <span className="bwe-flow-icon">
@@ -388,7 +388,7 @@ export default function BookingShowcase() {
                     <p>{s.title}</p>
                     <span>
                       {i === 2 && stage === 3
-                        ? `Host receives ${usd(rent)} · ${usd(deposit)} back to you`
+                        ? fill(copy.released, { rent: usd(rent), deposit: usd(deposit) })
                         : s.sub}
                     </span>
                   </div>

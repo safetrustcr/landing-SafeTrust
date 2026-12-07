@@ -1,25 +1,34 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+import LanguageToggle from "./LanguageToggle.astro";
 import ConnectWalletButton from "./ConnectWalletButton";
+import { languages, getLang, useTranslations } from "../i18n";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Use case · Rentals & stays", href: "#book-with-escrow" },
-  { label: "Contributors", href: "#contributors" },
+  { label: t.nav.links.features, href: "#features" },
+  { label: t.nav.links.howItWorks, href: "#how-it-works" },
+  { label: t.nav.links.rentals, href: "#book-with-escrow" },
+  { label: t.nav.links.faq, href: "#faq" },
 ];
 ---
 
-<nav class="navbar">
-  <a href="/" class="navbar-brand">
-    <img src="/logo-64.png" alt="SafeTrust logo" width="32" height="32" />
+<nav
+  class="navbar"
+  data-open-label={t.nav.openMenu}
+  data-close-label={t.nav.closeMenu}
+>
+  <a href={languages[lang].path} class="navbar-brand">
+    <img src="/logo-lock.webp" alt={t.nav.logoAlt} width="24" height="36" />
     <span>SafeTrust</span>
   </a>
 
   <button
     type="button"
     class="navbar-toggle"
-    aria-label="Open navigation menu"
+    aria-label={t.nav.openMenu}
     aria-expanded="false"
     aria-controls="navbar-links"
   >
@@ -40,10 +49,12 @@ const navLinks = [
       installClassName="navbar-install"
       errorClassName="navbar-wallet-error"
       icon="none"
+      copy={t.wallet}
     />
   </div>
 
   <div class="navbar-actions">
+    <LanguageToggle />
     <ThemeToggle />
     <ConnectWalletButton
       client:load
@@ -52,6 +63,7 @@ const navLinks = [
       installClassName="navbar-install"
       errorClassName="navbar-wallet-error"
       icon="none"
+      copy={t.wallet}
     />
   </div>
 </nav>
@@ -69,7 +81,7 @@ const navLinks = [
       toggle.setAttribute("aria-expanded", String(isOpen));
       toggle.setAttribute(
         "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu",
+        (isOpen ? navbar.dataset.closeLabel : navbar.dataset.openLabel) ?? "",
       );
     };
 
@@ -103,70 +115,71 @@ const navLinks = [
 </script>
 
 <style>
+  /* Floating glass bar */
   .navbar {
     position: sticky;
-    top: 0;
+    top: 0.75rem;
     z-index: 50;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
-    padding: 1rem 2rem;
-    backdrop-filter: blur(16px);
+    width: min(100% - 2rem, 1360px);
+    margin: 0.75rem auto 0;
+    padding: 0.7rem 0.8rem 0.7rem 1.25rem;
+    border-radius: 18px;
+    border: 1px solid var(--glass-hi);
     background: var(--surface-navbar);
-    border-bottom: 1px solid var(--border-hairline);
-    box-shadow: 0 1px 12px var(--shadow-sm);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 var(--glass-hi),
+      0 10px 30px -14px var(--shadow-md);
     transition: background 0.25s ease, box-shadow 0.25s ease;
   }
 
   .navbar-brand {
+    justify-self: start;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     font-weight: 700;
-    font-size: 1.25rem;
-    color: var(--foreground);
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+    color: var(--foreground-strong);
     text-decoration: none;
   }
 
   .navbar-brand img {
-    border-radius: 8px;
+    width: 24px;
+    height: auto;
+    filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.25));
   }
 
   .navbar-links {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 2.5rem;
   }
 
   .navbar-links a {
     color: var(--foreground);
     text-decoration: none;
+    font-size: 1.0625rem;
     font-weight: 500;
     white-space: nowrap;
-    transition: color 0.2s ease, transform 0.2s ease;
-  }
-  .navbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .theme-toggle {
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-    color: var(--foreground);
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 999px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px var(--shadow-color);
+    transition: color 0.2s ease;
   }
 
   .navbar-links a:hover {
     color: var(--brand-primary);
+  }
+
+  .navbar-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   @media (min-width: 1024px) {
@@ -174,6 +187,7 @@ const navLinks = [
       position: relative;
     }
 
+    /* Orange slice underline on hover */
     .navbar-links a::after {
       content: "";
       position: absolute;
@@ -193,58 +207,78 @@ const navLinks = [
     }
   }
 
+  /* Solid navy wallet button */
   :global(.navbar-cta) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--surface-white);
-    color: var(--on-light-cta);
-    padding: 0.6rem 1.25rem;
-    border: 1px solid var(--border-on-light-subtle);
+    gap: 0.4rem;
+    padding: 0.7rem 1.35rem;
     border-radius: 10px;
-    font-weight: 600;
+    border: 1px solid color-mix(in srgb, var(--brand-solid) 60%, white);
+    background: linear-gradient(180deg, var(--brand-solid), var(--brand-deep));
+    color: var(--on-brand);
     font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 500;
     text-decoration: none;
-    box-shadow: 0 1px 4px var(--shadow-card);
-    transition: all 0.2s ease;
+    white-space: nowrap;
     cursor: pointer;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 22%, transparent),
+      0 8px 18px -8px var(--brand-primary-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   :global(.navbar-cta:hover) {
-    color: var(--on-light-cta);
-    transform: scale(1.03);
-    box-shadow: 0 4px 12px var(--shadow-md);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 22%, transparent),
+      0 12px 24px -8px var(--brand-primary-glow),
+      0 4px 14px -8px var(--orange-glow);
+  }
+
+  :global(.navbar-cta:focus-visible) {
+    outline: 2px solid var(--orange-vivid);
+    outline-offset: 3px;
   }
 
   :global(.navbar-cta:disabled) {
     cursor: wait;
-    opacity: 0.75;
+    opacity: 0.8;
+    transform: none;
   }
 
-  :global(html.dark) .navbar :global(.navbar-cta) {
-    background: var(--surface-white);
-    color: var(--on-light-cta);
-    border-color: var(--border-on-dark-subtle);
-  }
-
-  :global(html.dark) .navbar :global(.navbar-cta:hover) {
-    background: transparent;
-    color: var(--on-dark);
-    transform: scale(1.03);
-    box-shadow: 0 0 15px var(--glass-hi-soft);
+  /* Hide the trailing arrow in the navbar button: cleaner like the mockup */
+  :global(.navbar-cta .wallet-connect-button__icon) {
+    display: none;
   }
 
   :global(.navbar-wallet-control) {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0.35rem;
   }
 
-  :global(.navbar-wallet-error) {
-    color: var(--brand-primary);
-    font-size: 0.8rem;
-    text-align: center;
+  /* Desktop: "Install Freighter" floats under the bar instead of growing it */
+  :global(.desktop-wallet-control .navbar-install) {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    right: 0;
+  }
+
+  :global(.desktop-wallet-control .navbar-wallet-error) {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    right: 0;
+    width: max-content;
+    max-width: 18rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 8px;
+    background: var(--surface-elevated);
+    box-shadow: 0 8px 20px -10px var(--shadow-md);
   }
 
   :global(.navbar-install) {
@@ -259,6 +293,8 @@ const navLinks = [
 
   :global(.navbar-wallet-error) {
     color: var(--danger-text);
+    font-size: 0.8rem;
+    text-align: center;
   }
 
   :global(.mobile-wallet-control) {
@@ -278,7 +314,7 @@ const navLinks = [
   }
 
   .navbar-toggle:focus-visible {
-    outline: 2px solid var(--brand-primary);
+    outline: 2px solid var(--orange-vivid);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -292,9 +328,36 @@ const navLinks = [
     transition: transform 0.2s ease, opacity 0.2s ease;
   }
 
+  /* Small desktops */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .navbar-links {
+      gap: 1.5rem;
+    }
+
+    .navbar-links a {
+      font-size: 1rem;
+    }
+
+    .navbar-actions {
+      gap: 0.5rem;
+    }
+
+    :global(.navbar-cta) {
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* Tablet and mobile: hamburger menu */
   @media (max-width: 1023px) {
     .navbar {
-      padding: 1rem 1.25rem;
+      display: flex;
+      width: calc(100% - 1.5rem);
+      padding: 0.6rem 0.6rem 0.6rem 1rem;
+    }
+
+    .navbar-brand {
+      font-size: 1.2rem;
     }
 
     .navbar-toggle {
@@ -303,30 +366,32 @@ const navLinks = [
     }
 
     .navbar-actions {
-      display: flex;
       order: 2;
       margin-left: auto;
+      gap: 0.4rem;
     }
 
     :global(.desktop-wallet-control) {
       display: none;
     }
+
     :global(.mobile-wallet-control) {
       display: flex;
     }
 
     .navbar-links {
       position: absolute;
-      inset: 100% 0 auto 0;
-      padding: 1rem 1.25rem 1.25rem;
+      inset: calc(100% + 0.5rem) 0 auto 0;
+      padding: 0.75rem 1.25rem 1.25rem;
       flex-direction: column;
       align-items: stretch;
-      gap: 0.75rem;
-      background: var(--surface-navbar-mobile);
-      border-bottom-left-radius: 16px;
-      border-bottom-right-radius: 16px;
-      border-top: 1px solid var(--border-hairline);
-      box-shadow: 0 12px 24px var(--shadow-color);
+      gap: 0.25rem;
+      border-radius: 16px;
+      border: 1px solid var(--glass-hi);
+      background: var(--background);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 32px -12px var(--shadow-md);
       max-height: 0;
       overflow: hidden;
       opacity: 0;
@@ -336,20 +401,15 @@ const navLinks = [
       text-align: center;
     }
 
-    :global(.navbar-links .navbar-cta) {
-      color: var(--on-light-cta);
-      box-sizing: border-box;
-      padding: 0.85rem 1.75rem;
-      text-align: center;
-    }
-
     .navbar-links a {
-      padding: 0.75rem 0;
       display: block;
+      padding: 0.75rem 0;
     }
 
     :global(.navbar-links .navbar-cta) {
       width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.85rem 1.5rem;
     }
 
     .navbar-links[data-open="true"] {
@@ -358,6 +418,10 @@ const navLinks = [
       visibility: visible;
       pointer-events: auto;
     }
+  }
+
+  :global(html.dark) .navbar {
+    border-color: var(--border-hairline);
   }
 
   :global(html.dark) .navbar-links a {
@@ -372,7 +436,11 @@ const navLinks = [
     background: var(--foreground-secondary);
   }
 
-  :global(html.dark) .navbar-links :global(.navbar-cta) {
-    color: var(--on-light-cta);
+  @media (prefers-reduced-motion: reduce) {
+    :global(.navbar-cta),
+    .navbar-links,
+    .navbar-links a::after {
+      transition: none;
+    }
   }
 </style>

@@ -1,5 +1,8 @@
 import { ArrowRight, ArrowUpRight, Download, Lock, Wallet } from "lucide-react";
 import useFreighter from "./useFreighter";
+import en from "../i18n/en";
+
+type WalletCopy = typeof en.wallet;
 
 interface ConnectWalletButtonProps {
   buttonClassName: string;
@@ -8,6 +11,7 @@ interface ConnectWalletButtonProps {
   installClassName?: string;
   errorClassName?: string;
   label?: string;
+  copy?: WalletCopy;
 }
 
 function shortenAddress(address: string): string {
@@ -22,7 +26,8 @@ export default function ConnectWalletButton({
   icon = "wallet",
   installClassName,
   errorClassName,
-  label = "Connect Wallet",
+  label,
+  copy = en.wallet,
 }: ConnectWalletButtonProps) {
   const { status, address, error, connect } = useFreighter();
   const LeadingIcon = icon === "lock" ? Lock : Wallet;
@@ -42,10 +47,10 @@ export default function ConnectWalletButton({
         )}
         <span>
           {status === "connecting"
-            ? "Connecting..."
+            ? copy.connecting
             : status === "connected" && address
               ? shortenAddress(address)
-              : label}
+              : (label ?? copy.connect)}
         </span>
         <span className="wallet-connect-button__icon" aria-hidden="true">
           <ArrowRight size={16} strokeWidth={2.2} />
@@ -62,11 +67,11 @@ export default function ConnectWalletButton({
           <span className="wallet-install__icon" aria-hidden="true">
             <Download size={14} strokeWidth={2.4} />
           </span>
-          <span>Install Freighter</span>
+          <span>{copy.install}</span>
           <span className="wallet-install__arrow" aria-hidden="true">
             <ArrowUpRight size={14} strokeWidth={2.4} />
           </span>
-          <span className="sr-only"> (opens in a new tab)</span>
+          <span className="sr-only"> {copy.newTab}</span>
         </a>
       )}
       {error && (
@@ -76,11 +81,11 @@ export default function ConnectWalletButton({
       )}
       <span className="wallet-connect-status" role="status" aria-live="polite" aria-atomic="true">
         {status === "connecting"
-          ? "Connecting to Freighter."
+          ? copy.statusConnecting
           : status === "connected" && address
-            ? `Wallet connected: ${shortenAddress(address)}.`
+            ? `${copy.statusConnected} ${shortenAddress(address)}.`
             : status === "unavailable"
-              ? "Freighter is unavailable. Install Freighter to connect."
+              ? copy.statusUnavailable
               : ""}
       </span>
     </div>

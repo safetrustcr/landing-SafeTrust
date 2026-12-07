@@ -2,6 +2,9 @@
 import InteractiveFeatures from './CategoryTabs.jsx';
 import GlassBackdrop from '../GlassBackdrop.astro';
 import "../../styles/KeyBenefits.css";
+import { useTranslations } from "../../i18n";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section class="kb-section">
@@ -9,17 +12,17 @@ import "../../styles/KeyBenefits.css";
   <div class="kb-container">
     
     <header class="kb-header">
-      <div class="eyebrow-pill kb-eyebrow-pill">WHY SAFETRUST</div>
+      <div class="eyebrow-pill kb-eyebrow-pill">{t.benefits.eyebrow}</div>
       <h2 class="kb-title">
-        Key benefits for <span class="kb-italic-accent">guests and hosts</span>
+        {t.benefits.headline} <span class="kb-italic-accent">{t.benefits.headlineAccent}</span>
       </h2>
       <p class="kb-subtitle">
-        Eight reasons to rent with SafeTrust instead of sending money to a stranger.
+        {t.benefits.subtitle}
       </p>
     </header>
 
     {/* Load the complete interactive layout component directly onto the page */}
-    <InteractiveFeatures client:visible />
+    <InteractiveFeatures client:visible copy={t.benefits} />
 
   </div>
 </section>

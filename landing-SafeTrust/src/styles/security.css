@@ -251,3 +251,132 @@ html.dark .security-icon-badge.theme-blue,
 html.dark .security-icon-badge.theme-navy {
   color: var(--brand-accent);
 }
+
+/* ---------- Concentric rings behind the heading ---------- */
+/* Subtle on purpose: thin rings, a soft glow, a slow outward ripple. */
+
+.security-section {
+  position: relative;
+}
+
+.security-rings {
+  --ring: color-mix(in srgb, var(--brand-accent) 26%, transparent);
+  --glow-core: color-mix(in srgb, #22d3ee 30%, transparent);
+  --glow-mid: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Fade everything out toward the edges of the section */
+  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 40%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 72% at 50% 40%, #000 45%, transparent 100%);
+}
+
+/* Glow in the middle, behind the title */
+.security-rings::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 34rem;
+  height: 34rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-core) 0%, var(--glow-mid) 38%, transparent 70%);
+  animation: security-glow 7s ease-in-out infinite alternate;
+}
+
+.security-rings span {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: calc(16rem + var(--n) * 11rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid var(--ring);
+  opacity: calc(1 - var(--n) * 0.15);
+  animation: security-ripple 9s ease-in-out infinite;
+  animation-delay: calc(var(--n) * 0.6s);
+}
+
+.security-rings span:nth-child(1) { --n: 0; }
+.security-rings span:nth-child(2) { --n: 1; }
+.security-rings span:nth-child(3) { --n: 2; }
+.security-rings span:nth-child(4) { --n: 3; }
+.security-rings span:nth-child(5) { --n: 4; }
+
+/* One ring in a faint orange, as a small accent */
+.security-rings span:nth-child(3) {
+  border-color: color-mix(in srgb, var(--orange) 24%, transparent);
+}
+
+html.dark .security-rings {
+  --ring: color-mix(in srgb, #93c5fd 24%, transparent);
+  --glow-core: color-mix(in srgb, #22d3ee 26%, transparent);
+  --glow-mid: color-mix(in srgb, #3b82f6 20%, transparent);
+}
+
+@keyframes security-ripple {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.035; }
+}
+
+@keyframes security-glow {
+  from { opacity: 0.75; scale: 0.96; }
+  to { opacity: 1; scale: 1.04; }
+}
+
+@media (max-width: 767px) {
+  .security-rings span {
+    width: calc(12rem + var(--n) * 7rem);
+  }
+
+  .security-rings::before {
+    width: 22rem;
+    height: 22rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .security-rings::before,
+  .security-rings span {
+    animation: none;
+  }
+}
+
+/* ---------- Round background (no square edges) ---------- */
+/* The drifting lights are clipped by the section box; fade them into a
+   circle so the background reads as round, and add a soft round tint. */
+
+.security-section .glass-backdrop {
+  -webkit-mask-image: radial-gradient(circle closest-side at 50% 45%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side at 50% 45%, #000 55%, transparent 100%);
+}
+
+.security-rings::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: min(62rem, 100%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--brand-accent) 7%, transparent) 0%,
+    color-mix(in srgb, var(--brand-accent) 4%, transparent) 45%,
+    transparent 70%
+  );
+}
+
+html.dark .security-rings::after {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, #3b82f6 12%, transparent) 0%,
+    color-mix(in srgb, #3b82f6 6%, transparent) 45%,
+    transparent 70%
+  );
+}

@@ -1,0 +1,105 @@
+---
+// "EN / ES" switch. Each option is a real link to the other locale's page,
+// so it works without JS; the script only keeps the current #section.
+// The ?lang= marker tells the destination this was an explicit choice
+// (also when opened in a new tab), so Landing.astro saves it and skips
+// the remembered-language redirect.
+import { languages, getLang, useTranslations, type Lang } from "../i18n";
+
+const current = getLang(Astro.currentLocale);
+const t = useTranslations(current);
+const codes = Object.keys(languages) as Lang[];
+---
+
+<nav class="lang-toggle" aria-label={t.nav.language}>
+  {codes.map((code, i) => (
+    <>
+    {i > 0 && <span class="lang-toggle__sep" aria-hidden="true">/</span>}
+    <a
+      href={`${languages[code].path}?lang=${code}`}
+      class="lang-toggle__option"
+      lang={code}
+      hreflang={code}
+      aria-current={code === current ? "page" : undefined}
+      title={code === current ? languages[code].label : t.nav.switchTo}
+      data-lang-option={code}
+    >
+      <span aria-hidden="true">{languages[code].short}</span>
+      <span class="sr-only">{languages[code].label}</span>
+    </a>
+    </>
+  ))}
+</nav>
+
+<script>
+  // Stay on the same section when switching language. Always assign, so a
+  // fragment kept from an earlier activation is cleared. The destination
+  // page saves the choice from the ?lang= marker.
+  document.querySelectorAll<HTMLAnchorElement>("[data-lang-option]").forEach((link) => {
+    link.addEventListener("click", () => {
+      link.hash = location.hash;
+    });
+  });
+</script>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    height: 2.5rem;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-control);
+    background: var(--glass-bg);
+    box-shadow: inset 0 1px 0 var(--glass-hi);
+    font-size: 1.0625rem;
+  }
+
+  .lang-toggle__sep {
+    color: var(--muted-foreground);
+    opacity: 0.7;
+  }
+
+  .lang-toggle__option {
+    position: relative;
+    color: var(--muted-foreground);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .lang-toggle__option:hover {
+    color: var(--brand-primary);
+  }
+
+  .lang-toggle__option[aria-current="page"] {
+    color: var(--foreground-strong);
+  }
+
+  /* Tiny orange slice under the active language */
+  .lang-toggle__option[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: -3px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--orange-vivid);
+  }
+
+  .lang-toggle__option:focus-visible {
+    outline: 2px solid var(--orange-vivid);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 1023px) {
+    .lang-toggle {
+      height: 2.25rem;
+      padding: 0 0.7rem;
+      font-size: 0.9375rem;
+    }
+  }
+</style>

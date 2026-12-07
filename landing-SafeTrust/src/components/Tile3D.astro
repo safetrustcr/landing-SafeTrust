@@ -1,0 +1,146 @@
+---
+// Small "3D" icon tile: glossy gradient, top highlight and a solid bottom
+// edge for depth. Decorative only (aria-hidden).
+interface Props {
+  icon: "guest" | "house" | "house-shield";
+  tone?: "blue" | "navy" | "green" | "orange";
+  check?: boolean;
+  tilt?: "left" | "right" | "none";
+  class?: string;
+}
+
+const { icon, tone = "blue", check = false, tilt = "none", class: className = "" } = Astro.props;
+---
+
+<span class={`tile3d tile3d--${tone} tile3d--tilt-${tilt} ${className}`} aria-hidden="true">
+  <svg viewBox="0 0 24 24" class="tile3d__glyph">
+    {icon === "guest" && (
+      <>
+        <circle cx="12" cy="8.5" r="3.6" fill="currentColor" />
+        <path d="M5.2 19.5c.6-3.6 3.4-5.6 6.8-5.6s6.2 2 6.8 5.6" fill="currentColor" />
+      </>
+    )}
+    {(icon === "house" || icon === "house-shield") && (
+      <>
+        <path d="M3.5 11.2 12 4.2l8.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M6 10.2V19a1 1 0 0 0 1 1h3.6v-4.6h2.8V20H17a1 1 0 0 0 1-1v-8.8L12 5.4Z" fill="currentColor" />
+      </>
+    )}
+  </svg>
+
+  {icon === "house-shield" && (
+    <span class="tile3d__badge">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6Z" fill="currentColor" />
+        <path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+  )}
+
+  {check && (
+    <span class="tile3d__check">
+      <svg viewBox="0 0 24 24">
+        <path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+  )}
+</span>
+
+<style>
+  .tile3d {
+    --tile: 2.75rem;
+    --hi: #93c5fd;
+    --base: #2563eb;
+    --low: #1e3a8a;
+    --edge: #172554;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: 12px;
+    color: #fff;
+    background:
+      radial-gradient(120% 90% at 25% 15%, color-mix(in srgb, var(--hi) 85%, white) 0%, transparent 55%),
+      linear-gradient(150deg, var(--base) 0%, var(--low) 100%);
+    box-shadow:
+      inset 0 1.5px 0 color-mix(in srgb, white 55%, transparent),
+      inset 0 -2px 0 color-mix(in srgb, black 22%, transparent),
+      0 4px 0 var(--edge),
+      0 12px 18px -6px color-mix(in srgb, var(--edge) 70%, transparent);
+    transition: transform 0.3s ease;
+  }
+
+  .tile3d--navy {
+    --hi: #64748b;
+    --base: #1e293b;
+    --low: #0f172a;
+    --edge: #020617;
+  }
+
+  .tile3d--green {
+    --hi: #6ee7b7;
+    --base: #10b981;
+    --low: #047857;
+    --edge: #064e3b;
+  }
+
+  .tile3d--orange {
+    --hi: #fed7aa;
+    --base: #f97316;
+    --low: #c2410c;
+    --edge: #7c2d12;
+  }
+
+  .tile3d--tilt-left {
+    transform: perspective(240px) rotateY(16deg) rotateX(8deg) rotate(-4deg);
+  }
+
+  .tile3d--tilt-right {
+    transform: perspective(240px) rotateY(-16deg) rotateX(8deg) rotate(4deg);
+  }
+
+  .tile3d__glyph {
+    width: 58%;
+    height: 58%;
+    filter: drop-shadow(0 1.5px 0 color-mix(in srgb, black 25%, transparent));
+  }
+
+  .tile3d__badge,
+  .tile3d__check {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Blue shield on the orange house: deposit protected */
+  .tile3d__badge {
+    right: -7px;
+    bottom: -7px;
+    width: 1.35rem;
+    height: 1.35rem;
+    padding: 2px;
+    background: #fff;
+    color: var(--brand-solid, #1d4ed8);
+  }
+
+  .tile3d__check {
+    right: -6px;
+    top: -6px;
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 3px;
+    background: #fff;
+    color: #059669;
+  }
+
+  .tile3d__badge svg,
+  .tile3d__check svg {
+    width: 100%;
+    height: 100%;
+  }
+</style>
