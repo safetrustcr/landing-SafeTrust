@@ -5,7 +5,7 @@ import GlassBackdrop from './GlassBackdrop.astro';
 import '../styles/security.css';
 ---
 
-<section class="security-section">
+<section id="security" class="security-section">
   <GlassBackdrop variant="left" />
   <!-- Heading Block -->
   <h2 class="security-title">Security for every stay</h2>
@@ -19,9 +19,10 @@ import '../styles/security.css';
       iconType="lock"
       themeClass="theme-green"
       borderClass="border-primary"
-      score="98/100"
-      scoreColorClass="color-green"
-      certs="ISO 27001 · SOC 2"
+      factLabel="Release rule"
+      factValue="2-of-2"
+      factColorClass="color-green"
+      note="Soroban smart contract"
     />
     <SecurityCard
       title="Wallet signatures"
@@ -29,9 +30,10 @@ import '../styles/security.css';
       iconType="key"
       themeClass="theme-blue"
       borderClass="border-accent"
-      score="95/100"
-      scoreColorClass="color-blue"
-      certs="GDPR · SOC 2"
+      factLabel="Sign with"
+      factValue="Freighter"
+      factColorClass="color-blue"
+      note="No passwords stored"
     />
     <SecurityCard
       title="Open, checkable records"
@@ -39,9 +41,10 @@ import '../styles/security.css';
       iconType="radar"
       themeClass="theme-navy"
       borderClass="border-primary"
-      score="97/100"
-      scoreColorClass="color-green"
-      certs="ISO 27001"
+      factLabel="Network"
+      factValue="Stellar testnet"
+      factColorClass="color-green"
+      note="Open-source contracts · Audit planned"
     />
   </div>
 </section>

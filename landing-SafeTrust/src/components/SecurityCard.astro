@@ -8,9 +8,10 @@ interface Props {
   iconType: 'lock' | 'key' | 'radar';
   themeClass: 'theme-green' | 'theme-blue' | 'theme-navy';
   borderClass: 'border-primary' | 'border-accent';
-  score: string;
-  scoreColorClass: 'color-green' | 'color-blue';
-  certs: string;
+  factLabel: string;
+  factValue: string;
+  factColorClass: 'color-green' | 'color-blue';
+  note: string;
 }
 
 const {
@@ -19,9 +20,10 @@ const {
   iconType,
   themeClass,
   borderClass,
-  score,
-  scoreColorClass,
-  certs
+  factLabel,
+  factValue,
+  factColorClass,
+  note
 } = Astro.props;
 ---
 
@@ -55,12 +57,12 @@ const {
   <!-- Dotted Divider -->
   <hr class="security-dotted-divider" />
 
-  <!-- Score Footer -->
+  <!-- Fact Footer: only statements that are true today -->
   <div class="security-score-footer">
     <div class="security-score-row">
-      <span class="score-label">Trust Score</span>
-      <span class={`score-value ${scoreColorClass}`}>{score}</span>
+      <span class="score-label">{factLabel}</span>
+      <span class={`score-value ${factColorClass}`}>{factValue}</span>
     </div>
-    <span class="certs-label">{certs}</span>
+    <span class="certs-label">{note}</span>
   </div>
 </div>

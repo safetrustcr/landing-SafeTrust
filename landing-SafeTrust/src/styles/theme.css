@@ -459,3 +459,90 @@ body > footer::after {
     transition: none;
   }
 }
+
+/* ---------- "Install Freighter" link (ConnectWalletButton) ----------
+   Shown when the Freighter extension is missing. Base pill uses :where()
+   so each placement (navbar, Our Promise, Final CTA) can restyle the box
+   without specificity fights; the orange icon badge stays consistent. */
+
+:where(.wallet-install) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--brand-tint-border);
+  background: color-mix(in srgb, var(--brand-accent) 7%, transparent);
+  color: var(--brand-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+:where(.wallet-install):hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-accent);
+  box-shadow: 0 10px 22px -14px var(--brand-primary-glow);
+}
+
+.wallet-install:focus-visible {
+  outline: 2px solid var(--orange-vivid);
+  outline-offset: 3px;
+}
+
+.wallet-install__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--orange-vivid), var(--orange));
+  color: #fff;
+  box-shadow: 0 4px 12px -4px var(--orange-glow);
+}
+
+.wallet-install__arrow {
+  display: inline-flex;
+  opacity: 0.7;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.wallet-install:hover .wallet-install__arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallet-install,
+  .wallet-install__arrow {
+    transition: none;
+  }
+  .wallet-install:hover,
+  .wallet-install:hover .wallet-install__arrow {
+    transform: none;
+  }
+}
