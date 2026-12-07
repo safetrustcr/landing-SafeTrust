@@ -16,7 +16,7 @@ export default function ConnectWalletCTA({ copy = en.wallet }: { copy?: typeof e
 
       <a
         href="#how-it-works"
-        className="connect-wallet-cta__action connect-wallet-cta__action--secondary"
+        className="connect-wallet-cta__link"
       >
         <span>{copy.learnMore}</span>
         <span className="connect-wallet-cta__icon" aria-hidden="true">

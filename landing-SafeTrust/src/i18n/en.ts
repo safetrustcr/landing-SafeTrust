@@ -63,28 +63,18 @@ const en = {
     headline: "Fair for guests.",
     headlineAccent: "Safe for hosts.",
     description:
-      "Rent and deposits wait in a decentralized escrow until guest and host both confirm. Guests know their deposit comes back. Hosts know the money is really there before they hand over the keys. And anyone can check the rules in the code.",
-    badgesLabel: "Platform trust signals",
+      "Rent and deposit stay locked on Stellar until both sides confirm: no middlemen, and rules anyone can verify.",
+    cardTitle: "Booking Escrow",
     verified: "Verified on-chain",
-    cardEyebrow: "Every booking includes",
+    cardEyebrow: "Booking details",
+    guest: "Guest",
+    host: "Host",
     guarantees: [
-      {
-        title: "Rent and deposit held in a smart contract",
-        tag: "soroban",
-        desc: "From booking to check-out the money stays in on-chain escrow — not with the host, and not with us.",
-      },
-      {
-        title: "Released only when guest and host agree",
-        tag: "2/2 sig",
-        desc: "The host is paid once check-in is confirmed. The deposit goes back to the guest after check-out.",
-      },
-      {
-        title: "Fair damage claims",
-        tag: "on-chain",
-        desc: "If something goes wrong, claims follow rules and evidence that both guest and host can see.",
-      },
+      { title: "Rent and deposit in a smart contract", tag: "soroban", sub: "Locked on Stellar from booking to check-out" },
+      { title: "Released only when both agree", tag: "2/2 sig", sub: "Guest and host signatures" },
+      { title: "Fair damage claims", tag: "on-chain", sub: "Rules and evidence both sides can see" },
     ],
-    miniBadges: ["Deposit protection", "No card details shared", "Paid in stablecoins"],
+    viewContract: "View full contract",
   },
 
   booking: {

@@ -65,28 +65,18 @@ const es: typeof en = {
     headline: "Justo para huéspedes.",
     headlineAccent: "Seguro para anfitriones.",
     description:
-      "El alquiler y el depósito esperan en un escrow descentralizado hasta que huésped y anfitrión confirman. Los huéspedes saben que su depósito vuelve. Los anfitriones saben que el dinero de verdad está ahí antes de entregar las llaves. Y cualquiera puede revisar las reglas en el código.",
-    badgesLabel: "Señales de confianza de la plataforma",
+      "El alquiler y el depósito quedan bloqueados en Stellar hasta que ambos confirman: sin intermediarios y con reglas verificables.",
+    cardTitle: "Escrow de reserva",
     verified: "Verificado on-chain",
-    cardEyebrow: "Cada reserva incluye",
+    cardEyebrow: "Detalles de la reserva",
+    guest: "Huésped",
+    host: "Anfitrión",
     guarantees: [
-      {
-        title: "Alquiler y depósito en un contrato inteligente",
-        tag: "soroban",
-        desc: "Desde la reserva hasta el check-out, el dinero permanece en un escrow on-chain: no lo tiene el anfitrión, ni lo tenemos nosotros.",
-      },
-      {
-        title: "Se libera solo cuando ambos están de acuerdo",
-        tag: "2/2 firmas",
-        desc: "El anfitrión cobra al confirmarse el check-in. El depósito vuelve al huésped después del check-out.",
-      },
-      {
-        title: "Reclamos por daños justos",
-        tag: "on-chain",
-        desc: "Si algo sale mal, los reclamos siguen reglas y evidencia que huésped y anfitrión pueden ver.",
-      },
+      { title: "Alquiler y depósito en un contrato inteligente", tag: "soroban", sub: "Bloqueados en Stellar de la reserva al check-out" },
+      { title: "Se libera solo cuando ambos están de acuerdo", tag: "2/2 firmas", sub: "Firmas de huésped y anfitrión" },
+      { title: "Reclamos por daños justos", tag: "on-chain", sub: "Reglas y evidencia visibles para ambos" },
     ],
-    miniBadges: ["Protección del depósito", "Sin compartir tu tarjeta", "Pagos en stablecoins"],
+    viewContract: "Ver contrato completo",
   },
 
   booking: {
