@@ -1,36 +1,23 @@
 ---
 import { Icon } from "astro-icon/components";
 import ConnectWalletCTA from "./ConnectWalletCTA";
+import { useTranslations } from "../i18n";
 
-const guarantees = [
-  {
-    title: "Rent and deposit held in a smart contract",
-    tag: "soroban",
-    desc: "From booking to check-out the money stays in on-chain escrow — not with the host, and not with us.",
-    icon: "lucide:shield-check",
-    tone: "primary",
-  },
-  {
-    title: "Released only when guest and host agree",
-    tag: "2/2 sig",
-    desc: "The host is paid once check-in is confirmed. The deposit goes back to the guest after check-out.",
-    icon: "lucide:users",
-    tone: "accent",
-  },
-  {
-    title: "Fair damage claims",
-    tag: "on-chain",
-    desc: "If something goes wrong, claims follow rules and evidence that both guest and host can see.",
-    icon: "lucide:scale",
-    tone: "emerald",
-  },
-];
+const t = useTranslations(Astro.currentLocale);
 
-const miniBadges = [
-  { label: "Deposit protection", icon: "lucide:shield-check", tone: "primary" },
-  { label: "No card details shared", icon: "lucide:lock", tone: "accent" },
-  { label: "Paid in stablecoins", icon: "lucide:coins", tone: "gold" },
+const guaranteeStyle = [
+  { icon: "lucide:shield-check", tone: "primary" },
+  { icon: "lucide:users", tone: "accent" },
+  { icon: "lucide:scale", tone: "emerald" },
 ];
+const guarantees = t.promise.guarantees.map((g, i) => ({ ...g, ...guaranteeStyle[i] }));
+
+const badgeStyle = [
+  { icon: "lucide:shield-check", tone: "primary" },
+  { icon: "lucide:lock", tone: "accent" },
+  { icon: "lucide:coins", tone: "gold" },
+];
+const miniBadges = t.promise.miniBadges.map((label, i) => ({ label, ...badgeStyle[i] }));
 ---
 
 <section class="our-promise" id="our-promise">
@@ -41,19 +28,17 @@ const miniBadges = [
 
   <div class="our-promise__grid">
     <div class="our-promise__content">
-      <p class="our-promise__eyebrow">Our promise</p>
+      <p class="our-promise__eyebrow">{t.promise.eyebrow}</p>
       <h2 class="our-promise__headline">
-        Fair for guests. <em>Safe for hosts.</em>
+        {t.promise.headline} <em>{t.promise.headlineAccent}</em>
       </h2>
       <p class="our-promise__description">
-        Rent and deposits wait in a decentralized escrow until guest and host both confirm.
-        Guests know their deposit comes back. Hosts know the money is really there before they
-        hand over the keys. And anyone can check the rules in the code.
+        {t.promise.description}
       </p>
 
-      <ConnectWalletCTA client:visible />
+      <ConnectWalletCTA client:visible copy={t.wallet} />
 
-      <div class="our-promise__badges" aria-label="Platform trust signals">
+      <div class="our-promise__badges" aria-label={t.promise.badgesLabel}>
         {miniBadges.map((badge) => (
           <span class={`our-promise__badge our-promise__badge--${badge.tone}`}>
             <span class="our-promise__badge-icon" aria-hidden="true">
@@ -67,7 +52,7 @@ const miniBadges = [
 
     <div class="our-promise__card-shell">
       <span class="our-promise__verified-badge">
-        <span class="our-promise__verified-label">Verified on-chain</span>
+        <span class="our-promise__verified-label">{t.promise.verified}</span>
         <span class="our-promise__verified-version">
           <span class="our-promise__live-dot" aria-hidden="true"></span>
           Stellar
@@ -75,7 +60,7 @@ const miniBadges = [
       </span>
 
       <div class="our-promise__card glass-card">
-        <p class="our-promise__card-eyebrow">Every booking includes</p>
+        <p class="our-promise__card-eyebrow">{t.promise.cardEyebrow}</p>
 
         <div class="our-promise__guarantees">
           {guarantees.map((guarantee) => (

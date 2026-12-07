@@ -1,31 +1,27 @@
 ---
 import GlassBackdrop from "../GlassBackdrop.astro";
+import { useTranslations } from "../../i18n";
 
-const features = [
-  { num: "01", title: "Smart Escrow", tag: "Security", desc: "Rent and deposit are locked in a contract that needs both guest and host to release it." },
-  { num: "02", title: "Built on Stellar", tag: "Network", desc: "Low-cost payments and Soroban smart contracts on the Stellar network." },
-  { num: "03", title: "Fast payouts", tag: "Speed", desc: "Money moves within seconds once check-in or check-out is confirmed." },
-  { num: "04", title: "Clear history", tag: "Transparency", desc: "Every booking leaves an on-chain record that guest and host can both check." },
-];
+const t = useTranslations(Astro.currentLocale);
+const features = t.discover.features.map((f, i) => ({ ...f, num: String(i + 1).padStart(2, "0") }));
 ---
 
 <section id="features" class="discover">
   <GlassBackdrop variant="right" />
-  <p class="eyebrow-pill discover-eyebrow-pill">Capabilities</p>
-  <h2>Escrow built for <em>rentals and stays</em></h2>
+  <p class="eyebrow-pill discover-eyebrow-pill">{t.discover.eyebrow}</p>
+  <h2>{t.discover.headline} <em>{t.discover.headlineAccent}</em></h2>
   <p class="lead">
-    Everything a guest and a host need to trust each other, from booking to check-out.
-    Decentralized, transparent, and private by design.
+    {t.discover.lead}
   </p>
 
   <div class="discover-grid">
     <div class="scale-card glass-card">
-      <span class="live-badge">● Live on testnet</span>
-      <h3>Built on Stellar</h3>
-      <p class="muted">What every booking escrow runs on today</p>
+      <span class="live-badge">{t.discover.scale.badge}</span>
+      <h3>{t.discover.scale.title}</h3>
+      <p class="muted">{t.discover.scale.muted}</p>
       <div class="stats">
-        <div><span class="stat-label">SETTLEMENT</span><strong>~5s</strong></div>
-        <div><span class="stat-label">TO RELEASE</span><strong>2-of-2</strong></div>
+        <div><span class="stat-label">{t.discover.scale.settlement}</span><strong>~5s</strong></div>
+        <div><span class="stat-label">{t.discover.scale.release}</span><strong>2-of-2</strong></div>
       </div>
     </div>
 

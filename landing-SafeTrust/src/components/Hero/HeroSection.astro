@@ -4,9 +4,12 @@ import TrustBadges from "./TrustBadges.astro";
 import CTAButtons from "./CTAButtons.astro";
 import EscrowCard from "./EscrowCard.tsx";
 import GlassBackdrop from "../GlassBackdrop.astro";
+import { useTranslations } from "../../i18n";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="hero" class="hero-section" aria-label="SafeTrust rental escrow for homes and hotels">
+<section id="hero" class="hero-section" aria-label={t.hero.ariaLabel}>
   <div class="background-visual" aria-hidden="true">
     <div class="gradient-mesh"></div>
     <div class="grid-pattern"></div>
@@ -19,18 +22,16 @@ import GlassBackdrop from "../GlassBackdrop.astro";
     <div class="hero-content">
       <div class="badge fade-in">
         <span class="star-icon">★</span>
-        <span>Built on Stellar</span>
+        <span>{t.hero.badge}</span>
       </div>
 
       <h1 class="hero-headline fade-in" style="animation-delay: 0.1s">
-        Rent homes and hotels with escrow you can
-        <em class="highlight">actually trust.</em>
+        {t.hero.headline}
+        <em class="highlight">{t.hero.headlineAccent}</em>
       </h1>
 
       <p class="hero-subheading fade-in" style="animation-delay: 0.2s">
-        SafeTrust holds rent and security deposits in a smart contract on Stellar. The host is
-        paid when check-in is confirmed, and the guest gets the deposit back after check-out.
-        Guest and host can both check every step, and no one in the middle holds the money.
+        {t.hero.subheading}
       </p>
 
       <CTAButtons />
@@ -38,11 +39,11 @@ import GlassBackdrop from "../GlassBackdrop.astro";
     </div>
 
     <div class="escrow-card-container" aria-hidden="true">
-      <EscrowCard client:visible />
+      <EscrowCard client:visible copy={t.escrowCard} />
     </div>
   </main>
 
-  <button id="scroll-indicator" class="scroll-indicator" aria-label="Scroll down to see more content">
+  <button id="scroll-indicator" class="scroll-indicator" aria-label={t.hero.scroll}>
     <span class="chevron">⌄</span>
   </button>
 </section>

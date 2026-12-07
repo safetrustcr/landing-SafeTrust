@@ -3,48 +3,26 @@
 import SecurityCard from './SecurityCard.astro';
 import GlassBackdrop from './GlassBackdrop.astro';
 import '../styles/security.css';
+import { useTranslations } from '../i18n';
+
+const t = useTranslations(Astro.currentLocale);
+
+// Visual style per card; text comes from the dictionary
+const cardStyle = [
+  { iconType: 'lock', themeClass: 'theme-green', borderClass: 'border-primary', factColorClass: 'color-green' },
+  { iconType: 'key', themeClass: 'theme-blue', borderClass: 'border-accent', factColorClass: 'color-blue' },
+  { iconType: 'radar', themeClass: 'theme-navy', borderClass: 'border-primary', factColorClass: 'color-green' },
+] as const;
 ---
 
 <section id="security" class="security-section">
   <GlassBackdrop variant="left" />
-  <!-- Heading Block -->
-  <h2 class="security-title">Security for every stay</h2>
-  <p class="security-subtitle">Protection for guest and host, from booking to check-out.</p>
+  <h2 class="security-title">{t.security.title}</h2>
+  <p class="security-subtitle">{t.security.subtitle}</p>
 
-  <!-- Responsive Cards Grid -->
   <div class="security-grid">
-    <SecurityCard
-      title="Funds locked by smart contract"
-      description="Neither the guest, the host, nor SafeTrust can move the money alone."
-      iconType="lock"
-      themeClass="theme-green"
-      borderClass="border-primary"
-      factLabel="Release rule"
-      factValue="2-of-2"
-      factColorClass="color-green"
-      note="Soroban smart contract"
-    />
-    <SecurityCard
-      title="Wallet signatures"
-      description="Guests and hosts approve each step with their own wallet. No passwords or card numbers to leak."
-      iconType="key"
-      themeClass="theme-blue"
-      borderClass="border-accent"
-      factLabel="Sign with"
-      factValue="Freighter"
-      factColorClass="color-blue"
-      note="No passwords stored"
-    />
-    <SecurityCard
-      title="Open, checkable records"
-      description="Every booking step is recorded on Stellar, so both sides can verify it."
-      iconType="radar"
-      themeClass="theme-navy"
-      borderClass="border-primary"
-      factLabel="Network"
-      factValue="Stellar testnet"
-      factColorClass="color-green"
-      note="Open-source contracts · Audit planned"
-    />
+    {t.security.cards.map((card, i) => (
+      <SecurityCard {...card} {...cardStyle[i]} />
+    ))}
   </div>
 </section>

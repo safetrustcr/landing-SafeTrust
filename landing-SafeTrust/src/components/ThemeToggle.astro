@@ -1,5 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
+import { useTranslations } from "../i18n";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <div class="theme-toggle-wrapper">
@@ -7,7 +10,7 @@ import { Icon } from "astro-icon/components";
     class="theme-toggle-btn"
     id="theme-toggle-btn"
     type="button"
-    aria-label="Toggle theme"
+    aria-label={t.theme.toggle}
     aria-haspopup="menu"
     aria-expanded="false"
   >
@@ -17,13 +20,13 @@ import { Icon } from "astro-icon/components";
 
   <div class="theme-dropdown" id="theme-dropdown" role="menu">
     <button data-theme="light" role="menuitem" class="theme-option">
-      <Icon name="lucide:sun" /> Light
+      <Icon name="lucide:sun" /> {t.theme.light}
     </button>
     <button data-theme="dark" role="menuitem" class="theme-option">
-      <Icon name="lucide:moon" /> Dark
+      <Icon name="lucide:moon" /> {t.theme.dark}
     </button>
     <button data-theme="system" role="menuitem" class="theme-option">
-      <Icon name="lucide:monitor" /> System
+      <Icon name="lucide:monitor" /> {t.theme.system}
     </button>
   </div>
 </div>

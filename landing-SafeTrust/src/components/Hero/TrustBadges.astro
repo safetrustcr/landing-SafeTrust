@@ -1,15 +1,18 @@
 ---
 import { Icon } from "astro-icon/components";
+import { useTranslations } from "../../i18n";
+
+const t = useTranslations(Astro.currentLocale);
 
 const badges = [
-  { label: "Deposit protected", icon: "lucide:shield-check", tone: "green" },
-  { label: "Decentralized", icon: "lucide:globe", tone: "blue" },
-  { label: "Transparent for guest & host", icon: "lucide:eye", tone: "purple" },
-  { label: "Pay from your wallet", icon: "lucide:wallet", tone: "amber" },
+  { label: t.hero.badges.deposit, icon: "lucide:shield-check", tone: "green" },
+  { label: t.hero.badges.decentralized, icon: "lucide:globe", tone: "blue" },
+  { label: t.hero.badges.transparent, icon: "lucide:eye", tone: "purple" },
+  { label: t.hero.badges.wallet, icon: "lucide:wallet", tone: "amber" },
 ] as const;
 ---
 
-<div class="trust-badges" role="list" aria-label="Trust indicators">
+<div class="trust-badges" role="list" aria-label={t.hero.trustLabel}>
   {badges.map((b) => (
     <span class={`badge-pill badge-pill--${b.tone}`} role="listitem">
       <span class="badge-pill__icon" aria-hidden="true">

@@ -1,10 +1,16 @@
+---
+import { useTranslations } from "../../i18n";
+
+const t = useTranslations(Astro.currentLocale);
+---
+
 <div class="cta-buttons">
   <a href="#book-with-escrow" class="btn-primary">
-    Try a booking
+    {t.hero.tryBooking}
     <span class="arrow">→</span>
   </a>
   <a href="#how-it-works" class="btn-secondary">
-    How it works
+    {t.hero.howItWorks}
     <span class="arrow">→</span>
   </a>
 </div>

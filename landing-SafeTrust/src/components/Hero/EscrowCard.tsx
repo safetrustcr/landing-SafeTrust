@@ -3,12 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { CheckCircle, Clock } from "lucide-react";
 import "../../styles/escrow-card.css";
 import GlassSurface from "../GlassSurface/GlassSurface.jsx";
+import en from "../../i18n/en";
 
 type StepState = "done" | "pending" | "idle";
 
 type StepKey = "deposit" | "escrow" | "confirmed";
 
-export default function EscrowCard() {
+export default function EscrowCard({ copy = en.escrowCard }: { copy?: typeof en.escrowCard }) {
   const [progress, setProgress] = useState(38);
   const cardRef = useRef<HTMLDivElement>(null);
   const visibleRef = useRef(true);
@@ -62,7 +63,7 @@ export default function EscrowCard() {
       return {
         icon: <CheckCircle size={18} />,
         statusClass: "done",
-        subText: "Complete",
+        subText: copy.complete,
       };
     }
 
@@ -71,14 +72,14 @@ export default function EscrowCard() {
         return {
           icon: <CheckCircle size={18} />,
           statusClass: "idle",
-          subText: "In progress...",
+          subText: copy.inProgress,
         };
       }
 
       return {
         icon: <Clock size={18} />,
         statusClass: "pending",
-        subText: "In progress...",
+        subText: copy.inProgress,
       };
     }
 
@@ -120,18 +121,18 @@ export default function EscrowCard() {
     >
     <div className="escrow-card" ref={cardRef}>
       <div className="escrow-header">
-        <h3>Booking Escrow</h3>
-        <span className="status-active">● Active</span>
+        <h3>{copy.title}</h3>
+        <span className="status-active">{copy.active}</span>
       </div>
 
-      <p className="label">Rent + deposit · Casa Níspero, 3 nights</p>
+      <p className="label">{copy.label}</p>
       <p className="amount">
         $430 <span className="currency">USDC</span>
       </p>
 
       <div className="progress-section">
         <div className="progress-label">
-          <span>Booking progress</span>
+          <span>{copy.progress}</span>
           <span>{progress}%</span>
         </div>
         <div className="progress-track">
@@ -140,10 +141,10 @@ export default function EscrowCard() {
       </div>
 
       <div className="timeline">
-        <p className="timeline-label">Booking timeline</p>
-        {renderTimelineItem("deposit", "Guest paid")}
-        {renderTimelineItem("escrow", "Held in escrow")}
-        {renderTimelineItem("confirmed", "Check-in confirmed")}
+        <p className="timeline-label">{copy.timeline}</p>
+        {renderTimelineItem("deposit", copy.steps.deposit)}
+        {renderTimelineItem("escrow", copy.steps.escrow)}
+        {renderTimelineItem("confirmed", copy.steps.confirmed)}
       </div>
 
       <div className="footer">

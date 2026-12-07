@@ -1,42 +1,47 @@
 ---
+import { languages, getLang, useTranslations } from "../i18n";
+
+const t = useTranslations(Astro.currentLocale);
+const l = t.footer.links;
+
 // Only real destinations: sections on this page or public external pages.
 // External links open in a new tab.
 type FooterLink = { label: string; href: string };
 
 const productLinks: FooterLink[] = [
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Rentals & stays", href: "#book-with-escrow" },
-  { label: "Features", href: "#features" },
-  { label: "Security", href: "#security" },
-  { label: "Contributors", href: "#contributors" },
+  { label: l.howItWorks, href: "#how-it-works" },
+  { label: l.rentals, href: "#book-with-escrow" },
+  { label: l.features, href: "#features" },
+  { label: l.security, href: "#security" },
+  { label: l.contributors, href: "#contributors" },
 ];
 
 const openSourceLinks: FooterLink[] = [
-  { label: "GitHub", href: "https://github.com/safetrustcr" },
-  { label: "Smart contracts", href: "https://github.com/safetrustcr/dApp-SafeTrust" },
-  { label: "Web app", href: "https://github.com/safetrustcr/frontend-SafeTrust" },
-  { label: "Backend", href: "https://github.com/safetrustcr/backend-SafeTrust" },
-  { label: "Report an issue", href: "https://github.com/safetrustcr/landing-SafeTrust/issues" },
+  { label: l.github, href: "https://github.com/safetrustcr" },
+  { label: l.contracts, href: "https://github.com/safetrustcr/dApp-SafeTrust" },
+  { label: l.webApp, href: "https://github.com/safetrustcr/frontend-SafeTrust" },
+  { label: l.backend, href: "https://github.com/safetrustcr/backend-SafeTrust" },
+  { label: l.issue, href: "https://github.com/safetrustcr/landing-SafeTrust/issues" },
 ];
 
 const communityLinks: FooterLink[] = [
-  { label: "X (Twitter)", href: "https://x.com/SafeTrustCR" },
-  { label: "Contact us", href: "mailto:safetrustcr@gmail.com" },
+  { label: l.x, href: "https://x.com/SafeTrustCR" },
+  { label: l.contact, href: "mailto:safetrustcr@gmail.com" },
 ];
 
 const builtWithLinks: FooterLink[] = [
   { label: "Stellar", href: "https://stellar.org" },
   { label: "Soroban", href: "https://developers.stellar.org/docs/build/smart-contracts/overview" },
-  { label: "Freighter wallet", href: "https://www.freighter.app/" },
-  { label: "Stellar Community Fund", href: "https://communityfund.stellar.org" },
+  { label: l.freighter, href: "https://www.freighter.app/" },
+  { label: l.scf, href: "https://communityfund.stellar.org" },
 ];
 
 const isExternal = (href: string) => href.startsWith("http");
 const columns = [
-  { title: "Product", links: productLinks },
-  { title: "Open source", links: openSourceLinks },
-  { title: "Community", links: communityLinks },
-  { title: "Built with", links: builtWithLinks },
+  { title: t.footer.columns.product, links: productLinks },
+  { title: t.footer.columns.openSource, links: openSourceLinks },
+  { title: t.footer.columns.community, links: communityLinks },
+  { title: t.footer.columns.builtWith, links: builtWithLinks },
 ];
 ---
 
@@ -47,7 +52,7 @@ const columns = [
 
   <div class="footer-container">
     <div class="footer-top">
-      <a href="/" class="footer-brand">
+      <a href={languages[getLang(Astro.currentLocale)].path} class="footer-brand">
         <img src="/logo-64.png" alt="SafeTrust" width="32" height="32" />
         <span>SafeTrust</span>
       </a>
@@ -55,8 +60,8 @@ const columns = [
 
     <div class="footer-grid">
       <div class="footer-newsletter">
-        <h3 class="footer-col-title">Stay Updated</h3>
-        <p class="footer-newsletter-desc">Follow SafeTrust for testnet releases and launch news.</p>
+        <h3 class="footer-col-title">{t.footer.stayUpdated}</h3>
+        <p class="footer-newsletter-desc">{t.footer.followDesc}</p>
         <div class="footer-follow">
           <a
             class="footer-follow-btn"
@@ -64,7 +69,7 @@ const columns = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Follow on X
+            {t.footer.followX}
           </a>
           <a
             class="footer-follow-btn footer-follow-btn--ghost"
@@ -72,7 +77,7 @@ const columns = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Star on GitHub
+            {t.footer.starGithub}
           </a>
         </div>
       </div>
@@ -98,7 +103,7 @@ const columns = [
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; 2026 SafeTrust. All rights reserved.</p>
+      <p>&copy; 2026 SafeTrust. {t.footer.rights}</p>
     </div>
   </div>
 </footer>

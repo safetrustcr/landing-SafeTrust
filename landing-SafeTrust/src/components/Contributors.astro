@@ -2,6 +2,9 @@
 // Contributors.astro
 import "../styles/contributors.css";
 import GlassBackdrop from "./GlassBackdrop.astro";
+import { useTranslations } from "../i18n";
+
+const t = useTranslations(Astro.currentLocale);
 
 interface Contributor {
   login: string;
@@ -54,23 +57,22 @@ const contributorCount = usePlaceholders
 <section id="contributors" class="contributors-section">
   <GlassBackdrop variant="center" />
   <div class="contributors-inner">
-    <span class="contributors-eyebrow">Contributors</span>
-    <h2 class="contributors-title">Meet the visionaries building SafeTrust</h2>
+    <span class="contributors-eyebrow">{t.contributors.eyebrow}</span>
+    <h2 class="contributors-title">{t.contributors.title}</h2>
     <p class="contributors-subtitle">
-      Celebrating the developers bringing security and trust to home and hotel
-      rentals. A vibrant community of {contributorCount} contributors.
+      {t.contributors.subtitle.replace("{count}", String(contributorCount))}
     </p>
 
     <div class="contributors-layout">
       <aside class="contributors-logo">
         <img
           src="/logo-240.png"
-          alt="SafeTrust logo"
+          alt={t.contributors.logoAlt}
           width="120"
           loading="lazy"
         />
         <span class="contributors-logo-label">
-          Safetrustcr logo &amp; security escrows
+          {t.contributors.logoLabel}
         </span>
       </aside>
 
@@ -93,7 +95,7 @@ const contributorCount = usePlaceholders
                       <circle cx="12" cy="7" r="4" />
                     </svg>
                   </span>
-                  <h3 class="contributor-login">Contributor</h3>
+                  <h3 class="contributor-login">{t.contributors.placeholder}</h3>
                   <span class="contributor-commits">
                     <svg
                       class="contributor-git-icon"
@@ -110,7 +112,7 @@ const contributorCount = usePlaceholders
                       <circle cx="6" cy="18" r="3" />
                       <path d="M18 9a9 9 0 0 1-9 9" />
                     </svg>
-                    Commits
+                    {t.contributors.commits}
                   </span>
                   <a
                     class="contributor-profile-btn"
@@ -118,7 +120,7 @@ const contributorCount = usePlaceholders
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Profile
+                    {t.contributors.profile}
                   </a>
                 </article>
               ))
@@ -127,7 +129,7 @@ const contributorCount = usePlaceholders
                   <img
                     class="contributor-avatar"
                     src={contributor.avatar_url}
-                    alt={`GitHub avatar of ${contributor.login}`}
+                    alt={t.contributors.avatarAlt.replace("{login}", contributor.login)}
                     width="80"
                     height="80"
                     loading="lazy"
@@ -149,7 +151,7 @@ const contributorCount = usePlaceholders
                       <circle cx="6" cy="18" r="3" />
                       <path d="M18 9a9 9 0 0 1-9 9" />
                     </svg>
-                    {contributor.contributions} Commits
+                    {contributor.contributions} {t.contributors.commits}
                   </span>
                   <a
                     class="contributor-profile-btn"
@@ -157,7 +159,7 @@ const contributorCount = usePlaceholders
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Profile
+                    {t.contributors.profile}
                   </a>
                 </article>
               ))

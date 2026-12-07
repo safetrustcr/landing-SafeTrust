@@ -2,27 +2,19 @@
 // Use case: booking a home or hotel where rent + deposit are held in escrow.
 import { Icon } from "astro-icon/components";
 import BookingShowcase from "./BookingShowcase.tsx";
+import { useTranslations } from "../../i18n";
 
-const sides = [
-  {
-    who: "For guests",
-    icon: "lucide:users",
-    points: [
-      { icon: "lucide:shield-check", text: "Your deposit comes back automatically after check-out. No chasing the host." },
-      { icon: "lucide:lock", text: "Private by design: pay from your wallet. The host never sees your card or bank details." },
-      { icon: "lucide:eye", text: "See where your money is at any moment, on-chain." },
-    ],
-  },
-  {
-    who: "For hosts",
-    icon: "lucide:wallet",
-    points: [
-      { icon: "lucide:coins", text: "The full payment is locked before you hand over the keys." },
-      { icon: "lucide:clock", text: "Get paid within seconds of check-in. Blockchain payments can't be charged back." },
-      { icon: "lucide:scale", text: "Damage claims draw on the deposit already held in escrow." },
-    ],
-  },
+const t = useTranslations(Astro.currentLocale);
+
+const sideIcons = [
+  { icon: "lucide:users", points: ["lucide:shield-check", "lucide:lock", "lucide:eye"] },
+  { icon: "lucide:wallet", points: ["lucide:coins", "lucide:clock", "lucide:scale"] },
 ];
+const sides = t.booking.sides.map((side, i) => ({
+  who: side.who,
+  icon: sideIcons[i].icon,
+  points: side.points.map((text, j) => ({ icon: sideIcons[i].points[j], text })),
+}));
 ---
 
 <section id="book-with-escrow" class="bwe-section" aria-labelledby="bwe-heading">
@@ -31,18 +23,16 @@ const sides = [
 
   <div class="bwe-inner">
     <header class="bwe-header">
-      <p class="bwe-eyebrow">Use case · Rentals &amp; stays</p>
+      <p class="bwe-eyebrow">{t.booking.eyebrow}</p>
       <h2 id="bwe-heading">
-        Book a home or hotel, <em>protected by escrow.</em>
+        {t.booking.headline} <em>{t.booking.headlineAccent}</em>
       </h2>
       <p class="bwe-subtitle">
-        Pick a stay and press <strong>Book with Escrow</strong>. Rent and deposit go into a smart
-        contract, not to the host. The host is paid only after you check in, and your deposit
-        comes back to you when you check out.
+        {t.booking.subtitleBefore} <strong>{t.booking.subtitleStrong}</strong>{t.booking.subtitleAfter}
       </p>
     </header>
 
-    <BookingShowcase client:visible />
+    <BookingShowcase client:visible copy={t.showcase} />
 
     <div class="bwe-sides">
       {sides.map((side) => (

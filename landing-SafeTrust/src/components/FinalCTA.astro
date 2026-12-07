@@ -1,6 +1,9 @@
 ---
 import GlassPanel from "./GlassPanel.tsx";
 import ConnectWalletButton from "./ConnectWalletButton";
+import { useTranslations } from "../i18n";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 <section class="final-cta-section">
   <div class="cta-bg-gradient"></div>
@@ -12,17 +15,17 @@ import ConnectWalletButton from "./ConnectWalletButton";
     <div class="eyebrow-container">
       <span class="eyebrow-pill final-cta-eyebrow">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
-        Start Your Journey
+        {t.finalCta.eyebrow}
       </span>
     </div>
 
     <h2 class="cta-heading">
-      Ready to book your next stay<br/>
-      <span class="italic text-purple-accent">with escrow?</span>
+      {t.finalCta.headline}<br/>
+      <span class="italic text-purple-accent">{t.finalCta.headlineAccent}</span>
     </h2>
 
     <p class="cta-description">
-      Guests get their deposit back without chasing anyone. Hosts get paid as soon as check-in is confirmed. Connect your wallet and get started in minutes.
+      {t.finalCta.description}
     </p>
 
     <div class="cta-actions">
@@ -32,7 +35,7 @@ import ConnectWalletButton from "./ConnectWalletButton";
         controlClassName="final-wallet-control"
         installClassName="final-wallet-install"
         errorClassName="final-wallet-error"
-        label="Connect Wallet"
+        copy={t.wallet}
       />
       <a
         class="btn-secondary"
@@ -41,24 +44,24 @@ import ConnectWalletButton from "./ConnectWalletButton";
         rel="noopener noreferrer"
       >
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Read the code &rarr;
+        {t.finalCta.readCode} &rarr;
       </a>
     </div>
 
     <div class="cta-stats">
       <div class="stat-item">
         <span class="dot dot-green"></span>
-        Live on Stellar testnet
+        {t.finalCta.stats[0]}
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
         <span class="dot dot-blue"></span>
-        Soroban smart contracts
+        {t.finalCta.stats[1]}
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
         <span class="dot dot-purple"></span>
-        Open source
+        {t.finalCta.stats[2]}
       </div>
     </div>
   </div>

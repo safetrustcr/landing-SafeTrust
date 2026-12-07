@@ -1,0 +1,73 @@
+---
+import HeroSection from "../components/Hero/HeroSection.astro";
+import OurPromise from "../components/OurPromise.astro";
+import DiscoverSafeTrust from "../components/Features/DiscoverSafeTrust.astro";
+import KeyBenefits from "../components/Features/KeyBenefits.astro";
+import HowItWorksSection from "../components/HowItWorks/HowItWorksSection.astro";
+import BookWithEscrow from "../components/BookWithEscrow/BookWithEscrow.astro";
+import SecuritySection from "../components/SecuritySection.astro";
+import Contributors from "../components/Contributors.astro";
+import FinalCTA from "../components/FinalCTA.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/theme.css";
+import "../styles/glass.css";
+import { languages, useTranslations, getLang } from "../i18n";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const site = Astro.site ?? Astro.url;
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{t.meta.title}</title>
+    <meta
+      name="description"
+      content={t.meta.description}
+    />
+    <link rel="canonical" href={new URL(languages[lang].path, site)} />
+    {Object.entries(languages).map(([code, l]) => (
+      <link rel="alternate" hreflang={code} href={new URL(l.path, site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL("/", site)} />
+    <meta property="og:locale" content={lang === "es" ? "es_CR" : "en_US"} />
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add("js");
+        const stored = localStorage.getItem("theme");
+        const dark = stored === "dark" || (stored !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+        // Returning visitor who picked Spanish: open /es/ instead of /
+        try {
+          if (location.pathname === "/" && localStorage.getItem("lang") === "es") {
+            location.replace("/es/" + location.hash);
+          }
+        } catch {
+          /* storage blocked: stay on this page */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <HeroSection />
+    <OurPromise />
+    <BookWithEscrow />
+    <DiscoverSafeTrust />
+    <KeyBenefits />
+    <HowItWorksSection />
+    <SecuritySection />
+    <Contributors />
+    <FinalCTA />
+    <Footer />
+  </body>
+</html>

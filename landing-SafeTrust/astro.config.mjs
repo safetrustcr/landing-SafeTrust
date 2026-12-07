@@ -3,6 +3,13 @@ import react from "@astrojs/react";
 import icon from "astro-icon";
 
 export default defineConfig({
+  site: "https://safetrustcr.vercel.app",
+  // English at "/", Spanish at "/es/"
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "es"],
+    routing: { prefixDefaultLocale: false },
+  },
   vite: {
     css: {
       postcss: {
@@ -28,6 +35,7 @@ export default defineConfig({
           "sun",
           "moon",
           "monitor",
+          "languages",
         ],
       },
     }),

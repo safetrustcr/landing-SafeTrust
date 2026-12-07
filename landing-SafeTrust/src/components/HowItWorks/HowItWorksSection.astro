@@ -3,29 +3,28 @@
 import Stepper from "./Stepper.jsx";
 import GlassBackdrop from "../GlassBackdrop.astro";
 import "../../styles/stepper.css";
+import { useTranslations } from "../../i18n";
 
-const STEPS = [
-  { id: 1, title: "Guest books", description: "Rent and deposit are locked in escrow at booking.", status: "completed" },
-  { id: 2, title: "Held on-chain", description: "The money waits in the contract. No one can take it alone.", status: "completed" },
-  { id: 3, title: "Check-in confirmed", description: "Guest and host both confirm the check-in.", status: "in-progress" },
-  { id: 4, title: "Auto-released", description: "Host gets paid. The deposit returns to the guest after check-out.", status: "pending" },
-];
+const t = useTranslations(Astro.currentLocale);
 
-const STATUS_CONFIG: Record<string, { label: string }> = {
-  completed: { label: "COMPLETED" },
-  "in-progress": { label: "IN PROGRESS" },
-  pending: { label: "PENDING" },
+const STEP_STATUS = ["completed", "completed", "in-progress", "pending"] as const;
+const STEPS = t.howItWorks.steps.map((step, i) => ({ ...step, id: i + 1, status: STEP_STATUS[i] }));
+
+const STATUS_CONFIG = {
+  completed: { label: t.howItWorks.status.completed },
+  "in-progress": { label: t.howItWorks.status["in-progress"] },
+  pending: { label: t.howItWorks.status.pending },
 };
 ---
 
-<section id="how-it-works" class="hiw-section" aria-label="How a SafeTrust rental escrow works">
+<section id="how-it-works" class="hiw-section" aria-label={t.howItWorks.ariaLabel}>
   <div class="hiw-progress-bar" data-progress-bar></div>
   <GlassBackdrop variant="center" />
 
   <div class="hiw-header" data-header>
-    <p class="eyebrow-pill hiw-eyebrow-pill">HOW IT WORKS</p>
-    <h2>Four steps. <em>Zero middlemen.</em></h2>
-    <p class="hiw-subtitle">From booking to check-out — every stay follows the same transparent flow.</p>
+    <p class="eyebrow-pill hiw-eyebrow-pill">{t.howItWorks.eyebrow}</p>
+    <h2>{t.howItWorks.headline} <em>{t.howItWorks.headlineAccent}</em></h2>
+    <p class="hiw-subtitle">{t.howItWorks.subtitle}</p>
   </div>
 
   <div class="hiw-stepper-card glass-card">
@@ -100,8 +99,8 @@ const STATUS_CONFIG: Record<string, { label: string }> = {
   </div>
 
   <div class="hiw-cta">
-    <p>Want to see it with a real booking?</p>
-    <a href="#book-with-escrow" class="hiw-cta-btn">Try a booking →</a>
+    <p>{t.howItWorks.ctaText}</p>
+    <a href="#book-with-escrow" class="hiw-cta-btn">{t.howItWorks.ctaButton}</a>
   </div>
 </section>
 
