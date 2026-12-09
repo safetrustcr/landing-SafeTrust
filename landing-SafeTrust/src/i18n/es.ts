@@ -105,6 +105,37 @@ const es: typeof en = {
         ],
       },
     ],
+    app: {
+      title: "Míralo en la app de SafeTrust",
+      subtitle: "Pantallas reales de la app en testnet: encuentra una estadía, compara lugares, reserva con escrow y publica tu propio lugar como anfitrión.",
+      open: "abrir la captura en tamaño completo (pestaña nueva)",
+      screens: [
+        {
+          tab: "Alquilar",
+          title: "Encuentra una estadía en cualquier parte de Costa Rica",
+          desc: "Filtra por categoría, precio y provincia, y mira cada lugar en el mapa.",
+          alt: "Página de alquileres de SafeTrust con destinos, filtros, tarjetas de apartamentos y un mapa de Costa Rica con precios.",
+        },
+        {
+          tab: "Apartamentos",
+          title: "Compara lugares de un vistazo",
+          desc: "Precio, habitaciones, baños y política de mascotas en cada tarjeta, con Reservar y Escribir al anfitrión a un clic.",
+          alt: "Cuadrícula de tarjetas de apartamentos con precio por noche, dirección, habitaciones, mascotas, baños y botones para reservar y escribir al anfitrión.",
+        },
+        {
+          tab: "Casa Níspero",
+          title: "Reserva con escrow",
+          desc: "Antes de pagar, el anuncio muestra el alquiler, el depósito de garantía y la protección escrow que guarda ambos.",
+          alt: "Página del anuncio Casa Níspero a $86 por noche, con depósito de garantía de $172, protección escrow incluida y botón Book with Escrow.",
+        },
+        {
+          tab: "Panel del anfitrión",
+          title: "Los anfitriones publican sus lugares",
+          desc: "Los anfitriones agregan hoteles y apartamentos desde su panel. Por ahora este formulario es una demo, así que no se guarda nada.",
+          alt: "Panel del anfitrión en modo oscuro con un formulario New Hotel para nombre, dirección, zona, coordenadas, descripción e imagen.",
+        },
+      ],
+    },
   },
 
   showcase: {

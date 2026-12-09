@@ -2,6 +2,7 @@
 // Use case: booking a home or hotel where rent + deposit are held in escrow.
 import { Icon } from "astro-icon/components";
 import BookingShowcase from "./BookingShowcase.tsx";
+import AppScreens from "./AppScreens.astro";
 import { useTranslations } from "../../i18n";
 
 const t = useTranslations(Astro.currentLocale);
@@ -33,6 +34,8 @@ const sides = t.booking.sides.map((side, i) => ({
     </header>
 
     <BookingShowcase client:visible copy={t.showcase} />
+
+    <AppScreens />
 
     <div class="bwe-sides">
       {sides.map((side) => (
