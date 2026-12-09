@@ -103,6 +103,37 @@ const en = {
         ],
       },
     ],
+    app: {
+      title: "See it in the SafeTrust app",
+      subtitle: "Real screens from the testnet app: find a stay, compare places, book with escrow, and list your own place as a host.",
+      open: "open the full-size screenshot (new tab)",
+      screens: [
+        {
+          tab: "Rent",
+          title: "Find a stay anywhere in Costa Rica",
+          desc: "Filter by category, price and province, and see every place on the map.",
+          alt: "SafeTrust rentals page with destination tiles, filters, apartment cards and a map of Costa Rica with prices.",
+        },
+        {
+          tab: "Apartments",
+          title: "Compare places at a glance",
+          desc: "Price, bedrooms, bathrooms and pet policy on every card, with Book and Message host one click away.",
+          alt: "Grid of apartment cards showing nightly price, address, bedrooms, pet policy, bathrooms, and Book and Message host buttons.",
+        },
+        {
+          tab: "Casa Níspero",
+          title: "Book with Escrow",
+          desc: "Before you pay, the listing shows the rent, the security deposit and the escrow protection that holds both.",
+          alt: "Listing page for Casa Níspero at $86 per night, with a $172 security deposit, smart escrow protection included and a Book with Escrow button.",
+        },
+        {
+          tab: "Host dashboard",
+          title: "Hosts list their places",
+          desc: "Hosts add hotels and apartments from their dashboard. This form is a demo for now, so nothing is saved yet.",
+          alt: "Host dashboard in dark mode with a New Hotel form for name, address, location, coordinates, description and image.",
+        },
+      ],
+    },
   },
 
   showcase: {

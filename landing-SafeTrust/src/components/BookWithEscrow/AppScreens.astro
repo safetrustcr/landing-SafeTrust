@@ -1,0 +1,231 @@
+---
+// Real screenshots from the SafeTrust app, shown as browser-framed cards
+// under the booking demo. Each card opens the full-size image.
+import { Image } from "astro:assets";
+import browse from "../../assets/app/browse.webp";
+import listings from "../../assets/app/listings.webp";
+import listingDetail from "../../assets/app/listing-detail.webp";
+import hostNewHotel from "../../assets/app/host-new-hotel.webp";
+import { useTranslations } from "../../i18n";
+
+const t = useTranslations(Astro.currentLocale);
+const images = [browse, listings, listingDetail, hostNewHotel];
+const screens = t.booking.app.screens.map((screen, i) => ({ ...screen, image: images[i] }));
+---
+
+<div class="bwe-app">
+  <header class="bwe-app__header">
+    <h3 id="bwe-app-heading">{t.booking.app.title}</h3>
+    <p>{t.booking.app.subtitle}</p>
+  </header>
+
+  <ol class="bwe-app__grid">
+    {screens.map((screen, i) => (
+      <li class="bwe-app__card">
+        <a
+          class="bwe-app__link"
+          href={screen.image.src}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${screen.title}: ${t.booking.app.open}`}
+        >
+          <div class="bwe-app__frame">
+            <div class="bwe-app__chrome" aria-hidden="true">
+              <span class="bwe-app__dots"><i></i><i></i><i></i></span>
+              <span class="bwe-app__tab">SafeTrust · {screen.tab}</span>
+            </div>
+            <Image
+              src={screen.image}
+              alt={screen.alt}
+              widths={[480, 800, 1366]}
+              sizes="(min-width: 1024px) 560px, (min-width: 768px) 46vw, 92vw"
+              loading="lazy"
+              decoding="async"
+              class="bwe-app__img"
+            />
+          </div>
+        </a>
+        <div class="bwe-app__caption">
+          <span class="bwe-app__num" aria-hidden="true">{i + 1}</span>
+          <div>
+            <p class="bwe-app__title">{screen.title}</p>
+            <p class="bwe-app__desc">{screen.desc}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .bwe-app {
+    margin-top: 3.5rem;
+  }
+
+  .bwe-app__header {
+    max-width: 40rem;
+    margin: 0 auto 2rem;
+    text-align: center;
+  }
+
+  .bwe-app__header h3 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: 800;
+    color: var(--foreground-strong);
+  }
+
+  .bwe-app__header p {
+    margin: 0;
+    color: var(--muted-foreground);
+    line-height: 1.6;
+  }
+
+  .bwe-app__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .bwe-app__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .bwe-app__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .bwe-app__link {
+    display: block;
+    border-radius: 1.1rem;
+    text-decoration: none;
+  }
+
+  .bwe-app__link:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+  }
+
+  /* Browser-style frame, same card surface as the guest/host cards */
+  .bwe-app__frame {
+    overflow: hidden;
+    border-radius: 1.1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 24px 50px -30px var(--brand-glow-strong);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  :global(html.dark) .bwe-app__frame {
+    background: var(--surface-card-deep);
+  }
+
+  .bwe-app__link:hover .bwe-app__frame {
+    transform: translateY(-4px);
+    border-color: var(--brand-tint-border);
+    box-shadow:
+      0 30px 60px -30px var(--brand-glow-strong),
+      0 10px 24px -16px var(--orange-glow);
+  }
+
+  .bwe-app__chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .bwe-app__dots {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+
+  .bwe-app__dots i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--card-border);
+  }
+
+  /* One orange dot, like the small orange accents elsewhere */
+  .bwe-app__dots i:first-child {
+    background: var(--orange-vivid);
+  }
+
+  .bwe-app__tab {
+    flex: 1;
+    max-width: 16rem;
+    margin: 0 auto;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: var(--brand-tint);
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bwe-app__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1366 / 768;
+    object-fit: cover;
+  }
+
+  .bwe-app__caption {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0 0.25rem;
+  }
+
+  .bwe-app__num {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.55rem;
+    background: var(--brand-tint);
+    border: 1px solid var(--brand-tint-border);
+    color: var(--brand-accent);
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  .bwe-app__title {
+    margin: 0 0 0.25rem;
+    font-weight: 800;
+    color: var(--foreground-strong);
+  }
+
+  .bwe-app__desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bwe-app__frame {
+      transition: none;
+    }
+
+    .bwe-app__link:hover .bwe-app__frame {
+      transform: none;
+    }
+  }
+</style>
