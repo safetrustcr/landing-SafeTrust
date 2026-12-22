@@ -1,12 +1,13 @@
 ---
 import { languages, getLang, useTranslations } from "../i18n";
+import { appHref, hasApp } from "../lib/appLinks";
 
 const t = useTranslations(Astro.currentLocale);
 const l = t.footer.links;
 
 // Only real destinations: sections on this page or public external pages.
 // External links open in a new tab.
-type FooterLink = { label: string; href: string };
+type FooterLink = { label: string; href: string; app?: boolean };
 
 const productLinks: FooterLink[] = [
   { label: l.howItWorks, href: "#how-it-works" },
@@ -17,10 +18,16 @@ const productLinks: FooterLink[] = [
   { label: l.faq, href: "#faq" },
 ];
 
+const FRONTEND_REPO = "https://github.com/safetrustcr/frontend-SafeTrust";
+const webAppHref = appHref("guest", "footer");
+
 const openSourceLinks: FooterLink[] = [
   { label: l.github, href: "https://github.com/safetrustcr" },
   { label: l.contracts, href: "https://github.com/safetrustcr/dApp-SafeTrust" },
-  { label: l.webApp, href: "https://github.com/safetrustcr/frontend-SafeTrust" },
+  webAppHref
+    ? { label: l.webApp, href: webAppHref, app: true }
+    : { label: l.webApp, href: FRONTEND_REPO },
+  ...(hasApp ? [{ label: l.sourceCode, href: FRONTEND_REPO }] : []),
   { label: l.backend, href: "https://github.com/safetrustcr/backend-SafeTrust" },
   { label: l.issue, href: "https://github.com/safetrustcr/landing-SafeTrust/issues" },
 ];
@@ -90,7 +97,16 @@ const columns = [
             {col.links.map((link) => (
               <li>
                 {isExternal(link.href) ? (
-                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    {...(link.app && {
+                      "data-app-link": true,
+                      "data-track": "cta_click",
+                      "data-track-location": "footer_web_app",
+                    })}
+                  >
                     {link.label}
                   </a>
                 ) : (
