@@ -1,8 +1,10 @@
 ---
 import { languages, getLang, useTranslations } from "../i18n";
+import WaitlistForm from "./WaitlistForm.astro";
 
 const t = useTranslations(Astro.currentLocale);
 const l = t.footer.links;
+const waitlistEnabled = Boolean(import.meta.env.PUBLIC_WAITLIST_ENDPOINT);
 
 // Only real destinations: sections on this page or public external pages.
 // External links open in a new tab.
@@ -61,8 +63,9 @@ const columns = [
 
     <div class="footer-grid">
       <div class="footer-newsletter">
-        <h3 class="footer-col-title">{t.footer.stayUpdated}</h3>
-        <p class="footer-newsletter-desc">{t.footer.followDesc}</p>
+        <h3 class="footer-col-title">{waitlistEnabled ? t.waitlist.title : t.footer.stayUpdated}</h3>
+        <p class="footer-newsletter-desc">{waitlistEnabled ? t.waitlist.description : t.footer.followDesc}</p>
+        {waitlistEnabled && <WaitlistForm location="footer" />}
         <div class="footer-follow">
           <a
             class="footer-follow-btn"
