@@ -17,13 +17,13 @@ const id = `waitlist-${location}`;
     class="waitlist"
     action={endpoint}
     method="POST"
+    enctype="multipart/form-data"
     data-waitlist
     data-location={location}
     data-msg-invalid={t.waitlist.invalid}
     data-msg-sending={t.waitlist.sending}
     data-msg-success={t.waitlist.success}
     data-msg-error={t.waitlist.error}
-    novalidate
   >
     <label class="sr-only" for={`${id}-email`}>{t.waitlist.emailLabel}</label>
     <input
@@ -34,6 +34,7 @@ const id = `waitlist-${location}`;
       autocomplete="email"
       inputmode="email"
       placeholder={t.waitlist.emailPlaceholder}
+      aria-describedby={`${id}-status`}
     />
     <label class="sr-only" for={`${id}-role`}>{t.waitlist.roleLabel}</label>
     <select id={`${id}-role`} name="role" required>
@@ -47,25 +48,31 @@ const id = `waitlist-${location}`;
     <input type="hidden" name="utm" value="" data-utm />
     <button type="submit">{t.waitlist.submit}</button>
     <p class="waitlist__consent">{t.waitlist.consent}</p>
-    <p class="waitlist__status" role="status" aria-live="polite" data-status></p>
+    <p id={`${id}-status`} class="waitlist__status" role="status" aria-live="polite" data-status></p>
   </form>
 )}
 
 <script>
+  import { getUtm, track } from "../lib/analytics";
+
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   document.querySelectorAll<HTMLFormElement>("form[data-waitlist]").forEach((form) => {
     const status = form.querySelector<HTMLElement>("[data-status]");
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const utmField = form.querySelector<HTMLInputElement>("[data-utm]");
+    const emailField = form.querySelector<HTMLInputElement>('input[name="email"]');
     if (utmField) {
-      const params = new URLSearchParams(window.location.search);
-      utmField.value = JSON.stringify(Object.fromEntries(
-        ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
-          .map((key) => [key, params.get(key)])
-          .filter(([, value]) => value !== null),
-      ));
+      utmField.value = getUtm();
     }
+
+    form.noValidate = true;
+    emailField?.addEventListener("input", () => {
+      if (emailField.validity.valid) {
+        emailField.removeAttribute("aria-invalid");
+        if (status?.textContent === form.dataset.msgInvalid) status.textContent = "";
+      }
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -74,10 +81,12 @@ const id = `waitlist-${location}`;
       const trap = String(data.get("_gotcha") ?? "");
       if (trap) return;
       if (!emailPattern.test(email)) {
+        emailField?.setAttribute("aria-invalid", "true");
         if (status) status.textContent = form.dataset.msgInvalid ?? "";
-        form.querySelector<HTMLInputElement>('input[name="email"]')?.focus();
+        emailField?.focus();
         return;
       }
+      emailField?.removeAttribute("aria-invalid");
       if (button) button.disabled = true;
       if (status) status.textContent = form.dataset.msgSending ?? "";
       try {
@@ -85,13 +94,15 @@ const id = `waitlist-${location}`;
           method: "POST",
           body: data,
           headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(15000),
         });
         if (!response.ok) throw new Error(String(response.status));
         form.reset();
         if (status) status.textContent = form.dataset.msgSuccess ?? "";
-        document.dispatchEvent(new CustomEvent("waitlist_submit", {
-          detail: { role: String(data.get("role")), location: form.dataset.location },
-        }));
+        track("waitlist_submit", {
+          role: String(data.get("role")),
+          location: String(form.dataset.location),
+        });
       } catch {
         if (status) status.textContent = form.dataset.msgError ?? "";
       } finally {

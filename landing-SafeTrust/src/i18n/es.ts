@@ -125,8 +125,8 @@ const es: typeof en = {
         {
           tab: "Casa Níspero",
           title: "Reserva con escrow",
-          desc: "Antes de pagar, el anuncio muestra el alquiler, el depósito de garantía y la protección escrow que guarda ambos.",
-          alt: "Página del anuncio Casa Níspero a $86 por noche, con depósito de garantía de $172, protección escrow incluida y botón Book with Escrow.",
+          desc: "Esta captura antigua de testnet muestra un desglose de reserva anterior; el modelo actual mantiene un solo pago en escrow durante la estadía.",
+          alt: "Captura antigua del anuncio de Casa Níspero en SafeTrust testnet a $86 por noche, con un depósito de garantía de $172 y el botón Book with Escrow; el desglose es ilustrativo y no representa el modelo de pago actual.",
         },
         {
           tab: "Panel del anfitrión",
@@ -179,12 +179,12 @@ const es: typeof en = {
     bookWithEscrow: "Reservar con escrow",
     messageHost: "Escribir al anfitrión",
     messageNote:
-      "Conversa con el anfitrión dentro de la app de SafeTrust. Tu dinero sigue en escrow mientras hablan. No se paga nada hasta que ambos confirmen.",
+      "Conversa con el anfitrión dentro de la app de SafeTrust. El pago permanece en escrow durante la estadía. El huésped aprueba la finalización; un resolutor decide las disputas.",
     flowLabel: "Estado del escrow",
     stages: [
       { title: "Pago bloqueado en escrow", sub: "Resguardado por un contrato inteligente en Stellar" },
       { title: "Estadía en curso", sub: "El anfitrión aún no puede tocar el pago" },
-      { title: "Liberado al anfitrión", sub: "Cuando la estadía termina sin disputa" },
+      { title: "Liberado al anfitrión", sub: "Tras la aprobación del huésped; las disputas van a un resolutor" },
     ],
     released: "El anfitrión recibe {rent} · escrow cerrado",
   },
@@ -200,12 +200,12 @@ const es: typeof en = {
       muted: "Sobre lo que corre cada escrow de reserva hoy",
       settlement: "LIQUIDACIÓN",
       release: "PARA LIBERAR",
-      releaseValue: "2 de 2",
+      releaseValue: "Tras aprobación del huésped",
     },
     features: [
-      { title: "Escrow inteligente", tag: "Seguridad", desc: "El alquiler y el depósito quedan bloqueados en un contrato que necesita a huésped y anfitrión para liberarse." },
+      { title: "Escrow inteligente", tag: "Seguridad", desc: "El pago de la reserva queda en un contrato inteligente durante la estadía y se libera cuando el huésped aprueba o un resolutor decide una disputa." },
       { title: "Construido en Stellar", tag: "Red", desc: "Pagos de bajo costo y contratos inteligentes Soroban en la red Stellar." },
-      { title: "Pagos rápidos", tag: "Velocidad", desc: "El dinero se mueve en segundos una vez confirmado el check-in o el check-out." },
+      { title: "Pagos rápidos", tag: "Velocidad", desc: "Tras la aprobación del huésped, el pago se liquida en Stellar en segundos, salvo que haya una disputa." },
       { title: "Historial claro", tag: "Transparencia", desc: "Cada reserva deja un registro on-chain que huésped y anfitrión pueden revisar." },
     ],
   },
@@ -220,9 +220,9 @@ const es: typeof en = {
     features: {
       "secure-escrow": {
         title: "Escrow seguro, resguardado por código.",
-        desc: "El alquiler y los depósitos quedan bloqueados en contratos inteligentes Soroban en Stellar: verificables, y ninguna parte puede tomarlos por sí sola.",
+        desc: "El pago de la reserva permanece en un contrato inteligente Soroban en Stellar durante la estadía y se libera tras la aprobación del huésped o la decisión de un resolutor.",
       },
-      "instant-transactions": { title: "Pagos rápidos al anfitrión", desc: "Los anfitriones cobran segundos después del check-in." },
+      "instant-transactions":       { title: "Pagos rápidos al anfitrión", desc: "El pago se liquida en segundos después de que el huésped aprueba la finalización, salvo que haya una disputa." },
       "decentralized-trust": { title: "Confianza descentralizada", desc: "Ninguna plataforma de reservas retiene el dinero en el medio." },
       "real-time-tracking": { title: "Seguimiento en tiempo real", desc: "Huésped y anfitrión ven el estado de la reserva en cada paso." },
       "fair-dispute-resolution": { title: "Resolución justa de disputas", desc: "Los reclamos por daños siguen reglas que ambas partes pueden ver." },
@@ -230,7 +230,7 @@ const es: typeof en = {
       "enhanced-security": { title: "Pagos privados", desc: "Paga desde tu billetera. Ni tu tarjeta ni tus datos bancarios llegan al anfitrión." },
       "multi-currency": { title: "Pagos en stablecoins", desc: "Paga el alquiler en USDC, para que los precios no fluctúen." },
     },
-    metric: { label: "REGLA DE LIBERACIÓN", value: "2 de 2 firmas" },
+    metric: { label: "REGLA DE LIBERACIÓN", value: "Aprobación del huésped" },
   },
 
   howItWorks: {
@@ -258,7 +258,7 @@ const es: typeof en = {
         title: "Fondos bloqueados por contrato inteligente",
         description: "El pago permanece sujeto a las reglas del escrow hasta que termina la estadía o un resolutor decide una disputa.",
         factLabel: "Regla de liberación",
-        factValue: "2 de 2",
+        factValue: "Aprobación del huésped",
         note: "Contrato inteligente Soroban",
       },
       {
@@ -305,7 +305,7 @@ const es: typeof en = {
         items: [
           {
             q: "¿Qué es SafeTrust?",
-            a: "SafeTrust es una plataforma de escrow descentralizado para alquilar casas y reservar estadías en hoteles. Cuando un huésped reserva, el alquiler y el depósito de garantía se bloquean en un contrato inteligente en Stellar, en lugar de ir directo al anfitrión o a una empresa de reservas. El anfitrión cobra cuando se confirma el check-in, y el depósito vuelve al huésped después del check-out.",
+            a: "SafeTrust es una plataforma de escrow para alquilar casas y reservar estadías en hoteles. Al reservar, el pago completo queda bloqueado en un contrato inteligente de Stellar durante la estadía, en lugar de ir directo al anfitrión o a una empresa de reservas. El huésped aprueba la finalización y el pago se libera; un resolutor decide cualquier disputa.",
           },
           {
             q: "¿Qué problemas tienen hoy las plataformas de alquiler y reservas?",
@@ -327,15 +327,15 @@ const es: typeof en = {
         items: [
           {
             q: "¿Cómo funciona una reserva con escrow para el huésped?",
-            a: "Elige una estadía, conecta tu billetera y paga el alquiler más el depósito en USDC. El dinero queda bloqueado en el contrato, no se envía al anfitrión. Cuando llegas, se confirma el check-in y se libera el alquiler del anfitrión. Después del check-out, el depósito vuelve a tu billetera, salvo que haya un reclamo por daños abierto.",
+            a: "Elige una estadía, conecta tu billetera y paga el total de la reserva en USDC. El pago queda bloqueado en el contrato durante la estadía, no se envía al anfitrión. Al terminar, el huésped aprueba la finalización para liberar el pago, salvo que haya una disputa.",
           },
           {
             q: "¿Cuándo cobra el anfitrión?",
-            a: "Segundos después de confirmarse el check-in. Antes de eso, el anfitrión ya puede ver que el monto completo está bloqueado en escrow, así que entregar las llaves no tiene riesgo. Los pagos en blockchain no se pueden revertir con contracargos, así que una vez liberado el alquiler, es definitivo.",
+            a: "Después de que el huésped aprueba la finalización, el pago se liquida en Stellar en segundos. Antes de eso, el anfitrión puede ver que el pago completo está bloqueado en escrow. Si hay una disputa, un resolutor decide según las reglas del escrow.",
           },
           {
             q: "¿Qué pasa si hay daños o una disputa?",
-            a: "El depósito se queda en escrow. El anfitrión abre un reclamo con evidencia, como fotos y mensajes, y el huésped puede responder. El reclamo sigue reglas que ambas partes pueden ver antes de reservar, y el resultado queda registrado on-chain. El depósito no se libera a ninguna de las partes hasta que el reclamo se resuelve.",
+            a: "El pago permanece en escrow. El anfitrión o el huésped puede abrir una disputa y aportar evidencia; un resolutor decide según las reglas del escrow y el resultado queda registrado on-chain.",
           },
           {
             q: "¿Mi información personal y de pago es privada?",
@@ -361,7 +361,7 @@ const es: typeof en = {
           },
           {
             q: "¿Es seguro SafeTrust? ¿Está auditado?",
-            a: "Los fondos los resguarda un contrato inteligente Soroban de código abierto, no una empresa, y liberarlos requiere ambas firmas. Cualquiera puede revisar los contratos en GitHub. Hay una auditoría de seguridad profesional planificada antes del lanzamiento en mainnet. Guarda bien la frase de recuperación de tu billetera: nadie, ni siquiera SafeTrust, puede recuperarla por ti.",
+            a: "Los fondos permanecen en un contrato inteligente Soroban de código abierto. La liberación sigue las reglas del escrow y la firma de liberación configurada; un resolutor decide las disputas. Cualquiera puede revisar los contratos en GitHub. Hay una auditoría de seguridad profesional planificada antes del lanzamiento en mainnet.",
           },
         ],
       },
@@ -378,7 +378,7 @@ const es: typeof en = {
     headline: "¿Listo para reservar tu próxima estadía",
     headlineAccent: "con escrow?",
     description:
-      "Los huéspedes recuperan su depósito sin perseguir a nadie. Los anfitriones cobran en cuanto se confirma el check-in. Conecta tu billetera y empieza en minutos.",
+      "El pago permanece protegido durante la estadía y se libera tras la aprobación del huésped. Conecta tu billetera y empieza en minutos.",
     waitlistLead: "¿Aún no quieres conectar una billetera? Únete a la beta.",
     readCode: "Ver el código",
     stats: ["En vivo en Stellar testnet", "Contratos inteligentes Soroban", "Código abierto"],

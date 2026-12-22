@@ -123,8 +123,8 @@ const en = {
         {
           tab: "Casa Níspero",
           title: "Book with Escrow",
-          desc: "Before you pay, the listing shows the rent, the security deposit and the escrow protection that holds both.",
-          alt: "Listing page for Casa Níspero at $86 per night, with a $172 security deposit, smart escrow protection included and a Book with Escrow button.",
+          desc: "This older testnet screenshot shows a previous booking breakdown; the current model holds one booking payment in escrow through the stay.",
+          alt: "Older SafeTrust testnet listing screenshot for Casa Níspero at $86 per night, showing a $172 security deposit and a Book with Escrow button; the displayed breakdown is illustrative, not the current payment model.",
         },
         {
           tab: "Host dashboard",
@@ -177,12 +177,12 @@ const en = {
     bookWithEscrow: "Book with Escrow",
     messageHost: "Message host",
     messageNote:
-      "Chat with the host inside the SafeTrust app. Your money stays in escrow while you talk. Nothing is paid until you both confirm.",
+      "Chat with the host inside the SafeTrust app. Your payment stays in escrow during the stay. The guest approves completion; a resolver decides disputes.",
     flowLabel: "Escrow status",
     stages: [
       { title: "Payment locked in escrow", sub: "Held by a smart contract on Stellar" },
       { title: "Stay in progress", sub: "The host can't touch the payment yet" },
-      { title: "Released to host", sub: "After the stay ends without a dispute" },
+      { title: "Released to host", sub: "After guest approval; disputes go to a resolver" },
     ],
     released: "Host receives {rent} · escrow closed",
   },
@@ -198,12 +198,12 @@ const en = {
       muted: "What every booking escrow runs on today",
       settlement: "SETTLEMENT",
       release: "TO RELEASE",
-      releaseValue: "After the stay",
+      releaseValue: "After guest approval",
     },
     features: [
       { title: "Smart Escrow", tag: "Security", desc: "Your payment is locked until the stay is complete." },
       { title: "Built on Stellar", tag: "Network", desc: "Low-cost payments and Soroban smart contracts on the Stellar network." },
-      { title: "Fast payouts", tag: "Speed", desc: "Money moves within seconds once check-in or check-out is confirmed." },
+      { title: "Fast payouts", tag: "Speed", desc: "After the guest approves completion, payment settles on Stellar in seconds unless there is a dispute." },
       { title: "Clear history", tag: "Transparency", desc: "Every booking leaves an on-chain record that guest and host can both check." },
     ],
   },
@@ -218,7 +218,7 @@ const en = {
     features: {
       "secure-escrow": {
         title: "Secure escrow, held by code.",
-        desc: "Rent and deposits are locked in Soroban smart contracts on Stellar — verifiable, and no single party can take them.",
+        desc: "The booking payment is held in a Soroban smart contract on Stellar through the stay, then released after guest approval or a resolver's decision.",
       },
       "instant-transactions": { title: "Fast host payouts", desc: "Hosts are paid when the stay is approved." },
       "decentralized-trust": { title: "Decentralized trust", desc: "No booking platform holds the money in the middle." },
@@ -261,7 +261,7 @@ const en = {
       },
       {
         title: "Wallet signatures",
-        description: "Guests and hosts approve each step with their own wallet. No passwords or card numbers to leak.",
+        description: "The guest approves completion with a wallet signature; a resolver decides disputes. No passwords or card numbers to leak.",
         factLabel: "Sign with",
         factValue: "Freighter",
         note: "No passwords stored",
@@ -359,7 +359,7 @@ const en = {
           },
           {
             q: "Is SafeTrust safe? Has it been audited?",
-            a: "Funds are held by an open-source Soroban smart contract. Release follows the escrow rules and configured release signer; disputes go to a resolver. Anyone can review the contracts on GitHub.",
+            a: "Funds are held by an open-source Soroban smart contract. Release follows the escrow rules and configured release signer; disputes go to a resolver. Anyone can review the contracts on GitHub. A professional security audit is planned before mainnet.",
           },
         ],
       },
