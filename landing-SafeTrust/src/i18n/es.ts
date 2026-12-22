@@ -5,7 +5,7 @@ const es: typeof en = {
   meta: {
     title: "SafeTrust — Escrow para alquilar casas y hoteles en Stellar",
     description:
-      "Reserva casas y hoteles con el alquiler y el depósito resguardados en un contrato inteligente en Stellar. El anfitrión cobra tras el check-in y el huésped recupera su depósito después del check-out.",
+      "Reserva casas y hoteles con el pago resguardado en escrow en Stellar. El anfitrión cobra cuando la estadía termina sin una disputa.",
   },
 
   nav: {
@@ -45,8 +45,8 @@ const es: typeof en = {
     badge: "Construido en Stellar",
     headline: "Alquileres con escrow en el que puedes",
     headlineAccent: "confiar.",
-    subheadingLine1: "Alquiler y depósito protegidos por contrato inteligente.",
-    subheadingLine2: "Pago en el check-in, reembolso en el check-out.",
+    subheadingLine1: "Pago protegido por escrow inteligente.",
+    subheadingLine2: "Liberado al anfitrión cuando termina la estadía.",
     tryBooking: "Prueba una reserva",
     howItWorks: "Cómo funciona",
   },
@@ -65,15 +65,15 @@ const es: typeof en = {
     headline: "Justo para huéspedes.",
     headlineAccent: "Seguro para anfitriones.",
     description:
-      "El alquiler y el depósito quedan bloqueados en Stellar hasta que ambos confirman: sin intermediarios y con reglas verificables.",
+      "El pago queda bloqueado en Stellar hasta que termina la estadía: las reglas son visibles para huésped y anfitrión antes de pagar.",
     cardTitle: "Escrow de reserva",
     verified: "Verificado on-chain",
     cardEyebrow: "Detalles de la reserva",
     guest: "Huésped",
     host: "Anfitrión",
     guarantees: [
-      { title: "Alquiler y depósito en un contrato inteligente", tag: "soroban", sub: "Bloqueados en Stellar de la reserva al check-out" },
-      { title: "Se libera solo cuando ambos están de acuerdo", tag: "2/2 firmas", sub: "Firmas de huésped y anfitrión" },
+      { title: "Pago resguardado en un contrato inteligente", tag: "escrow", sub: "Bloqueado en Stellar desde la reserva hasta el final de la estadía" },
+      { title: "Se libera cuando termina la estadía", tag: "huésped aprueba", sub: "El huésped aprueba y se firma la liberación" },
       { title: "Reclamos por daños justos", tag: "on-chain", sub: "Reglas y evidencia visibles para ambos" },
     ],
     viewContract: "Ver contrato completo",
@@ -86,12 +86,12 @@ const es: typeof en = {
     subtitleBefore: "Elige una estadía y presiona",
     subtitleStrong: "Reservar con escrow",
     subtitleAfter:
-      ". El alquiler y el depósito van a un contrato inteligente, no al anfitrión. El anfitrión cobra solo después de tu check-in, y tu depósito vuelve a ti cuando haces el check-out.",
+      ". El pago va a un escrow inteligente, no al anfitrión. Cuando la estadía termina sin disputa, se libera al anfitrión.",
     sides: [
       {
         who: "Para huéspedes",
         points: [
-          "Tu depósito vuelve automáticamente después del check-out. Sin perseguir al anfitrión.",
+          "Apruebas la finalización después de la estadía. Si no hay disputa, se libera el pago.",
           "Privado por diseño: pagas desde tu billetera. El anfitrión nunca ve tu tarjeta ni tus datos bancarios.",
           "Mira dónde está tu dinero en cualquier momento, on-chain.",
         ],
@@ -100,8 +100,8 @@ const es: typeof en = {
         who: "Para anfitriones",
         points: [
           "El pago completo queda bloqueado antes de que entregues las llaves.",
-          "Cobra segundos después del check-in. Los pagos en blockchain no se pueden revertir con contracargos.",
-          "Los reclamos por daños se cubren con el depósito que ya está en escrow.",
+          "Cobra cuando se aprueba la estadía. Los pagos en blockchain no se pueden revertir con contracargos.",
+          "Las disputas van a un resolutor en lugar de una discusión por mensajes.",
         ],
       },
     ],
@@ -168,7 +168,8 @@ const es: typeof en = {
     moreNights: "Más noches",
     night: "noche",
     nightsPlural: "noches",
-    deposit: "Depósito de garantía",
+    taxesAndFees: "Impuestos y tarifas",
+    exampleNote: "Solo ejemplo. Los montos finales se muestran en la app antes de pagar.",
     protection: "Protección con escrow inteligente",
     included: "Incluido",
     locked: "Bloqueado en escrow",
@@ -181,11 +182,11 @@ const es: typeof en = {
       "Conversa con el anfitrión dentro de la app de SafeTrust. Tu dinero sigue en escrow mientras hablan. No se paga nada hasta que ambos confirmen.",
     flowLabel: "Estado del escrow",
     stages: [
-      { title: "Fondos bloqueados en escrow", sub: "Alquiler + depósito en un contrato Soroban" },
-      { title: "El huésped confirma el check-in", sub: "El anfitrión no puede tocar los fondos antes" },
-      { title: "Liberado al anfitrión", sub: "Depósito devuelto tras el check-out" },
+      { title: "Pago bloqueado en escrow", sub: "Resguardado por un contrato inteligente en Stellar" },
+      { title: "Estadía en curso", sub: "El anfitrión aún no puede tocar el pago" },
+      { title: "Liberado al anfitrión", sub: "Cuando la estadía termina sin disputa" },
     ],
-    released: "El anfitrión recibe {rent} · {deposit} vuelven a ti",
+    released: "El anfitrión recibe {rent} · escrow cerrado",
   },
 
   discover: {
@@ -239,10 +240,10 @@ const es: typeof en = {
     headlineAccent: "Cero intermediarios.",
     subtitle: "De la reserva al check-out: cada estadía sigue el mismo flujo transparente.",
     steps: [
-      { title: "El huésped reserva", description: "El alquiler y el depósito se bloquean en escrow al reservar." },
-      { title: "Resguardado on-chain", description: "El dinero espera en el contrato. Nadie puede tomarlo por sí solo." },
-      { title: "Check-in confirmado", description: "Huésped y anfitrión confirman el check-in." },
-      { title: "Liberación automática", description: "El anfitrión cobra. El depósito vuelve al huésped después del check-out." },
+      { title: "El huésped reserva", description: "El pago de la reserva se bloquea en escrow." },
+      { title: "Resguardado on-chain", description: "El pago espera en el contrato durante la estadía." },
+      { title: "Estadía completada", description: "El huésped aprueba la finalización." },
+      { title: "Liberado al anfitrión", description: "Se libera el pago. Las disputas van a un resolutor." },
     ],
     status: { completed: "COMPLETADO", "in-progress": "EN PROGRESO", pending: "PENDIENTE" },
     ctaText: "¿Quieres verlo con una reserva real?",
@@ -255,7 +256,7 @@ const es: typeof en = {
     cards: [
       {
         title: "Fondos bloqueados por contrato inteligente",
-        description: "Ni el huésped, ni el anfitrión, ni SafeTrust pueden mover el dinero por sí solos.",
+        description: "El pago permanece sujeto a las reglas del escrow hasta que termina la estadía o un resolutor decide una disputa.",
         factLabel: "Regla de liberación",
         factValue: "2 de 2",
         note: "Contrato inteligente Soroban",
@@ -312,7 +313,7 @@ const es: typeof en = {
           },
           {
             q: "¿Cómo los resuelve SafeTrust?",
-            a: "El dinero espera en un escrow on-chain que nadie puede mover por sí solo: ni el huésped, ni el anfitrión, ni SafeTrust. Para liberarlo se necesitan ambas partes (2 de 2 firmas). Los anfitriones ven que el pago completo está bloqueado antes de entregar las llaves, y los huéspedes saben que su depósito vuelve automáticamente. Cada paso queda registrado en Stellar para que ambos puedan verificarlo, y los reclamos por daños siguen reglas y evidencia que los dos pueden ver.",
+            a: "El pago espera en un escrow on-chain durante la estadía. El huésped aprueba la finalización, se firma la liberación y el anfitrión recibe el pago; si surge una disputa, un resolutor decide. Los anfitriones ven el pago completo bloqueado antes de entregar las llaves y ambas partes pueden revisar el registro on-chain.",
           },
           {
             q: "¿Sobre qué está construido SafeTrust?",
@@ -378,8 +379,24 @@ const es: typeof en = {
     headlineAccent: "con escrow?",
     description:
       "Los huéspedes recuperan su depósito sin perseguir a nadie. Los anfitriones cobran en cuanto se confirma el check-in. Conecta tu billetera y empieza en minutos.",
+    waitlistLead: "¿Aún no quieres conectar una billetera? Únete a la beta.",
     readCode: "Ver el código",
     stats: ["En vivo en Stellar testnet", "Contratos inteligentes Soroban", "Código abierto"],
+  },
+
+  waitlist: {
+    title: "Únete a la beta",
+    description: "Recibe acceso anticipado y novedades del lanzamiento. Un correo cuando haya algo para probar.",
+    emailLabel: "Correo electrónico",
+    emailPlaceholder: "tu@correo.com",
+    roleLabel: "Me interesa como",
+    roles: { guest: "Huésped", host: "Anfitrión", both: "Ambos" },
+    submit: "Unirme a la beta",
+    consent: "Solo te escribiremos sobre SafeTrust. Puedes darte de baja cuando quieras.",
+    invalid: "Escribe un correo válido.",
+    sending: "Enviando…",
+    success: "¡Listo, ya estás en la lista!",
+    error: "Algo salió mal. Inténtalo de nuevo o escribe a safetrustcr@gmail.com.",
   },
 
   footer: {
