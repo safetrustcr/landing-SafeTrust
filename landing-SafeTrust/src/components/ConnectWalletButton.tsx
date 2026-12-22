@@ -2,10 +2,10 @@ import { useEffect } from "react";
 import { ArrowRight, ArrowUpRight, Download, Lock, Wallet } from "lucide-react";
 import useFreighter from "./useFreighter";
 import { decorateAppLinks } from "../lib/appLinks";
+import { appCopy as appStrings, type AppCopy } from "../i18n/app";
 import en from "../i18n/en";
 
 type WalletCopy = typeof en.wallet;
-type AppCopy = typeof en.app;
 
 interface ConnectWalletButtonProps {
   buttonClassName: string;
@@ -33,7 +33,7 @@ export default function ConnectWalletButton({
   errorClassName,
   label,
   copy = en.wallet,
-  appCopy = en.app,
+  appCopy = appStrings.en,
   continueHref,
 }: ConnectWalletButtonProps) {
   const { status, address, error, connect } = useFreighter();
