@@ -1,8 +1,11 @@
+import { useEffect } from "react";
 import { ArrowRight, ArrowUpRight, Download, Lock, Wallet } from "lucide-react";
 import useFreighter from "./useFreighter";
+import { decorateAppLinks } from "../lib/appLinks";
 import en from "../i18n/en";
 
 type WalletCopy = typeof en.wallet;
+type AppCopy = typeof en.app;
 
 interface ConnectWalletButtonProps {
   buttonClassName: string;
@@ -12,6 +15,8 @@ interface ConnectWalletButtonProps {
   errorClassName?: string;
   label?: string;
   copy?: WalletCopy;
+  appCopy?: AppCopy;
+  continueHref?: string;
 }
 
 function shortenAddress(address: string): string {
@@ -28,9 +33,16 @@ export default function ConnectWalletButton({
   errorClassName,
   label,
   copy = en.wallet,
+  appCopy = en.app,
+  continueHref,
 }: ConnectWalletButtonProps) {
   const { status, address, error, connect } = useFreighter();
   const LeadingIcon = icon === "lock" ? Lock : Wallet;
+
+  // The link renders after hydration, so it needs the visitor's UTMs once mounted.
+  useEffect(() => {
+    if (status === "connected" && continueHref) decorateAppLinks();
+  }, [status, continueHref]);
 
   return (
     <div className={controlClassName ?? "wallet-connect-control"}>
@@ -56,6 +68,18 @@ export default function ConnectWalletButton({
           <ArrowRight size={16} strokeWidth={2.2} />
         </span>
       </button>
+
+      {status === "connected" && continueHref && (
+        <a
+          href={continueHref}
+          className="wallet-continue"
+          data-app-link
+          data-track="cta_click"
+          data-track-location="wallet_continue"
+        >
+          {appCopy.continueInApp} <ArrowRight size={14} aria-hidden="true" />
+        </a>
+      )}
 
       {status === "unavailable" && (
         <a
