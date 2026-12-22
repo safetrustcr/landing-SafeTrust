@@ -3,6 +3,7 @@
 // React islands receive the strings they need as a prop.
 import en from "./en";
 import es from "./es";
+import { appCopy, sourceCodeLabels } from "./app";
 
 export const languages = {
   en: { label: "English", short: "EN", path: "/" },
@@ -20,6 +21,15 @@ export function getLang(locale: string | undefined): Lang {
   return locale && locale in languages ? (locale as Lang) : defaultLang;
 }
 
-export function useTranslations(locale: string | undefined): Dictionary {
-  return dictionaries[getLang(locale)];
+export function useTranslations(locale: string | undefined) {
+  const lang = getLang(locale);
+  const dictionary = dictionaries[lang];
+  return {
+    ...dictionary,
+    app: appCopy[lang],
+    footer: {
+      ...dictionary.footer,
+      links: { ...dictionary.footer.links, sourceCode: sourceCodeLabels[lang] },
+    },
+  };
 }

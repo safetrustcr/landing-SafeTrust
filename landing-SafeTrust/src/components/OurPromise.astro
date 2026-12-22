@@ -3,10 +3,12 @@ import { Icon } from "astro-icon/components";
 import ConnectWalletCTA from "./ConnectWalletCTA";
 import Tile3D from "./Tile3D.astro";
 import { useTranslations } from "../i18n";
+import { appHref } from "../lib/appLinks";
 
 const t = useTranslations(Astro.currentLocale);
 const [held, agreed, claims] = t.promise.guarantees;
 const CONTRACTS_URL = "https://github.com/safetrustcr/dApp-SafeTrust";
+const continueHref = appHref("wallet", "wallet_continue") ?? undefined;
 ---
 
 <section class="our-promise" id="our-promise" aria-labelledby="our-promise-heading">
@@ -29,7 +31,7 @@ const CONTRACTS_URL = "https://github.com/safetrustcr/dApp-SafeTrust";
 
       <p class="our-promise__description">{t.promise.description}</p>
 
-      <ConnectWalletCTA client:visible copy={t.wallet} />
+      <ConnectWalletCTA client:visible copy={t.wallet} appCopy={t.app} continueHref={continueHref} />
     </div>
 
     <div class="our-promise__card glass-card">

@@ -1,8 +1,17 @@
 import { ArrowRight } from "lucide-react";
 import ConnectWalletButton from "./ConnectWalletButton";
+import { appCopy as appStrings, type AppCopy } from "../i18n/app";
 import en from "../i18n/en";
 
-export default function ConnectWalletCTA({ copy = en.wallet }: { copy?: typeof en.wallet }) {
+export default function ConnectWalletCTA({
+  copy = en.wallet,
+  appCopy = appStrings.en,
+  continueHref,
+}: {
+  copy?: typeof en.wallet;
+  appCopy?: AppCopy;
+  continueHref?: string;
+}) {
   return (
     <div className="connect-wallet-cta">
       <ConnectWalletButton
@@ -12,6 +21,8 @@ export default function ConnectWalletCTA({ copy = en.wallet }: { copy?: typeof e
         errorClassName="connect-wallet-cta__error"
         icon="lock"
         copy={copy}
+        appCopy={appCopy}
+        continueHref={continueHref}
       />
 
       <a

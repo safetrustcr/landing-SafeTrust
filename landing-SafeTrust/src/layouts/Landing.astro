@@ -12,6 +12,7 @@ import FinalCTA from "../components/FinalCTA.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/theme.css";
 import "../styles/glass.css";
+import "../styles/wallet-continue.css";
 import { languages, useTranslations, getLang } from "../i18n";
 
 const lang = getLang(Astro.currentLocale);
@@ -80,5 +81,9 @@ const site = Astro.site ?? Astro.url;
     <FAQ />
     <FinalCTA />
     <Footer />
+    <script>
+      import { decorateAppLinks } from "../lib/appLinks";
+      decorateAppLinks();
+    </script>
   </body>
 </html>
