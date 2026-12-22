@@ -32,6 +32,7 @@ npm install
 
 | Variable | Used by | Description |
 | --- | --- | --- |
+| `PUBLIC_SITE_URL` | `astro.config.mjs` | Production URL used for canonical, hreflang, Open Graph and the sitemap. Falls back to Vercel's production domain. |
 | `GITHUB_TOKEN` | `Contributors.astro` | Contributors are fetched from the GitHub API at build time. A token avoids the unauthenticated rate limit (60 req/h). Without it the section still renders, it just may come back empty. |
 | `PUBLIC_APP_URL` | App CTAs (`src/lib/appLinks.ts`) | Base URL of the frontend-SafeTrust app. When empty, the landing hides every app link. |
 | `PUBLIC_WAITLIST_ENDPOINT` | `WaitlistForm.astro` | Optional form POST endpoint (for example Formspree). Leave unset to keep the existing footer and final CTA. The endpoint should accept `multipart/form-data`, return 2xx JSON responses for `Accept: application/json`, and receive `email`, `role`, `lang`, `source`, and `utm`. |

@@ -6,6 +6,9 @@ const es: typeof en = {
     title: "SafeTrust — Escrow para alquilar casas y hoteles en Stellar",
     description:
       "Reserva casas y hoteles con el pago resguardado en escrow en Stellar. El anfitrión cobra cuando la estadía termina sin una disputa.",
+    ogImage: "/og/safetrust-es.png",
+    ogImageAlt:
+      "SafeTrust: reserva estadías con tu pago resguardado en escrow en Stellar",
   },
 
   nav: {

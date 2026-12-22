@@ -4,6 +4,9 @@ const en = {
     title: "SafeTrust — Rental escrow for homes and hotels on Stellar",
     description:
       "Book homes and hotels with payment held in escrow on Stellar. The host is paid when the stay ends without a dispute.",
+    ogImage: "/og/safetrust-en.png",
+    ogImageAlt:
+      "SafeTrust: book stays with your payment held in escrow on Stellar",
   },
 
   nav: {
