@@ -33,11 +33,16 @@ npm install
 | Variable | Used by | Description |
 | --- | --- | --- |
 | `GITHUB_TOKEN` | `Contributors.astro` | Contributors are fetched from the GitHub API at build time. A token avoids the unauthenticated rate limit (60 req/h). Without it the section still renders, it just may come back empty. |
-| `PUBLIC_APP_URL` | App CTAs (`src/lib/appLinks.ts`) | Base URL of the frontend-SafeTrust app. When empty, the landing hides every app link. |
+| `PUBLIC_WAITLIST_ENDPOINT` | `WaitlistForm.astro` | Optional form POST endpoint (for example Formspree). Leave unset to keep the existing footer and final CTA. The endpoint should accept `multipart/form-data`, return 2xx JSON responses for `Accept: application/json`, and receive `email`, `role`, `lang`, `source`, and `utm`. |
+
+Successful signups dispatch a `waitlist_submit` browser event and push the event
+and its `role` and `location` properties to `window.dataLayer` when a tag manager
+provides one.
 
 ```bash
 # landing-SafeTrust/.env
-GITHUB_TOKEN=ghp_xxx
+GITHUB_TOKEN=***
+PUBLIC_WAITLIST_ENDPOINT=https://formspree.io/f/xxxxxxx
 ```
 
 ### Development
@@ -78,7 +83,7 @@ landing-SafeTrust/
     │   ├── Hero/
     │   │   ├── HeroSection.astro
     │   │   ├── CTAButtons.astro
-    │   │   ├── TrustBadges.astro
+    │   │   ├─��� TrustBadges.astro
     │   │   └── EscrowCard.tsx            ⚛ island
     │   ├── OurPromise.astro
     │   ├── ConnectWalletCTA.tsx          ⚛ island
