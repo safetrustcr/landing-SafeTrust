@@ -1,6 +1,28 @@
 // Build links from the landing page into the frontend-SafeTrust app.
 // Everything here switches off when PUBLIC_APP_URL is not set.
-const APP_URL = (import.meta.env.PUBLIC_APP_URL as string | undefined)?.trim();
+const RAW_APP_URL = (import.meta.env.PUBLIC_APP_URL as string | undefined)?.trim();
+
+/**
+ * Normalise PUBLIC_APP_URL once, at module scope: only absolute http(s) URLs are
+ * accepted, and the value always ends with "/" so relative paths resolve under it
+ * (a base such as https://host/app keeps its subpath). Invalid values switch the
+ * app links off instead of throwing during the static build.
+ */
+function normalizeAppUrl(value: string | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    url.search = "";
+    url.hash = "";
+    if (!url.pathname.endsWith("/")) url.pathname = `${url.pathname}/`;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+const APP_URL = normalizeAppUrl(RAW_APP_URL);
 
 export const hasApp = Boolean(APP_URL);
 
@@ -19,7 +41,8 @@ const UTM_STORAGE_KEY = "st_utm";
 /** Build-time URL (no UTMs from the visitor yet). Returns null when PUBLIC_APP_URL is unset. */
 export function appHref(target: AppTarget, content: string): string | null {
   if (!APP_URL) return null;
-  const url = new URL("/register", APP_URL);
+  // Resolved relative to the normalised base, so a subpath base keeps its path.
+  const url = new URL("register", APP_URL);
   url.searchParams.set("redirect", REDIRECTS[target]);
   url.searchParams.set("utm_source", "landing");
   url.searchParams.set("utm_medium", "referral");
