@@ -80,5 +80,9 @@ const site = Astro.site ?? Astro.url;
     <FAQ />
     <FinalCTA />
     <Footer />
+    <script>
+      import { decorateAppLinks } from "../lib/appLinks";
+      decorateAppLinks();
+    </script>
   </body>
 </html>
