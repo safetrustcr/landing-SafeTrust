@@ -41,7 +41,7 @@ provides one.
 
 ```bash
 # landing-SafeTrust/.env
-GITHUB_TOKEN=***
+GITHUB_TOKEN=ghp_xxx
 PUBLIC_WAITLIST_ENDPOINT=https://formspree.io/f/xxxxxxx
 ```
 
@@ -83,7 +83,7 @@ landing-SafeTrust/
     │   ├── Hero/
     │   │   ├── HeroSection.astro
     │   │   ├── CTAButtons.astro
-    │   │   ├─��� TrustBadges.astro
+    │   │   ├── TrustBadges.astro
     │   │   └── EscrowCard.tsx            ⚛ island
     │   ├── OurPromise.astro
     │   ├── ConnectWalletCTA.tsx          ⚛ island
