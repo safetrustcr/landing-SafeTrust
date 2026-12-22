@@ -1,0 +1,212 @@
+/* ============================================================
+   SafeTrust · Wallet onboarding guide & post-connect actions
+   Uses design tokens from theme.css for light and dark modes.
+   ============================================================ */
+
+.wallet-guide {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1.75rem;
+  border-radius: 1rem;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--foreground);
+  box-shadow: 0 24px 48px -12px var(--shadow-lg);
+}
+
+.wallet-guide::backdrop {
+  background: var(--surface-backdrop-overlay);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.wallet-guide__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.wallet-guide__close:hover {
+  background: var(--surface-hover);
+  color: var(--foreground-strong);
+}
+
+.wallet-guide__close:focus-visible,
+.wallet-guide__link:focus-visible,
+.wallet-fund:focus-visible {
+  outline: 2px solid var(--orange-vivid);
+  outline-offset: 2px;
+}
+
+.wallet-guide__title {
+  margin: 0 2.5rem 0.65rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--foreground-strong);
+}
+
+.wallet-guide__intro,
+.wallet-guide__mobile {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--foreground-body);
+}
+
+.wallet-guide__mobile {
+  margin-bottom: 0;
+}
+
+.wallet-guide__steps {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--foreground-body);
+}
+
+.wallet-guide__steps strong {
+  color: var(--foreground-strong);
+}
+
+.wallet-guide__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--brand-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+.wallet-guide__link:hover {
+  color: var(--brand-accent);
+}
+
+.wallet-guide__note {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  background: var(--surface-subtle);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* ---------- Wrong-network warning & Friendbot button ---------- */
+
+.wallet-network-warning {
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+  background: var(--warning-tint);
+  color: var(--foreground-strong);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.wallet-fund-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wallet-fund {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--brand-tint-border);
+  background: var(--brand-tint);
+  color: var(--brand-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.wallet-fund:hover:not(:disabled) {
+  border-color: var(--brand-accent);
+  background: var(--brand-tint-strong);
+}
+
+.wallet-fund:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.wallet-fund-message {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+/* Desktop navbar placement: float under the bar instead of growing it */
+.desktop-wallet-control .wallet-network-warning,
+.desktop-wallet-control .wallet-fund-control {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  width: max-content;
+  max-width: 19rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.65rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 20px -10px var(--shadow-md);
+  z-index: 20;
+}
+
+.desktop-wallet-control .wallet-network-warning {
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--surface-elevated) 85%, var(--warning-tint));
+}
+
+/* Final CTA dark gradient surface adjustments */
+.final-cta__actions .wallet-fund {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--on-dark);
+}
+
+.final-cta__actions .wallet-fund:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.final-cta__actions .wallet-fund-message,
+.final-cta__actions .wallet-network-warning {
+  color: var(--on-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallet-guide__close,
+  .wallet-fund {
+    transition: none;
+  }
+}

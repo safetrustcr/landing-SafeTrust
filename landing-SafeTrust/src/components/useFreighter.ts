@@ -6,12 +6,14 @@ type WalletStatus = "idle" | "connecting" | "connected" | "unavailable";
 interface WalletState {
   status: WalletStatus;
   address: string | null;
+  network: string | null; // e.g. "TESTNET", "PUBLIC"
   error: string | null;
 }
 
 const initialState: WalletState = {
   status: "idle",
   address: null,
+  network: null,
   error: null,
 };
 
@@ -34,10 +36,20 @@ function getErrorMessage(error: unknown): string {
   return "Could not connect to Freighter. Please try again.";
 }
 
+async function readNetwork(): Promise<string | null> {
+  try {
+    const { network, error } = await freighter.getNetwork();
+    return error ? null : network ?? null;
+  } catch {
+    return null;
+  }
+}
+
 function updateWalletState(nextState: WalletState) {
   if (
     walletState.status === nextState.status &&
     walletState.address === nextState.address &&
+    walletState.network === nextState.network &&
     walletState.error === nextState.error
   ) {
     return;
@@ -56,13 +68,14 @@ async function refreshWallet() {
       updateWalletState({
         status: "idle",
         address: null,
+        network: null,
         error: getErrorMessage(connectionError),
       });
       return;
     }
 
     if (!isConnected) {
-      updateWalletState({ status: "unavailable", address: null, error: null });
+      updateWalletState({ status: "unavailable", address: null, network: null, error: null });
       return;
     }
 
@@ -71,20 +84,25 @@ async function refreshWallet() {
       updateWalletState({
         status: "idle",
         address: null,
+        network: null,
         error: getErrorMessage(addressError),
       });
       return;
     }
 
+    const network = address ? await readNetwork() : null;
+
     updateWalletState({
       status: address ? "connected" : "idle",
       address: address || null,
+      network,
       error: null,
     });
   } catch (refreshError) {
     updateWalletState({
       status: "idle",
       address: null,
+      network: null,
       error: getErrorMessage(refreshError),
     });
   }
@@ -93,11 +111,12 @@ async function refreshWallet() {
 function startWalletMonitoring() {
   try {
     walletWatcher = new freighter.WatchWalletChanges();
-    const { error } = walletWatcher.watch(({ address, error: watchError }) => {
+    const { error } = walletWatcher.watch(({ address, network, error: watchError }) => {
       if (watchError) {
         updateWalletState({
           status: "idle",
           address: null,
+          network: null,
           error: getErrorMessage(watchError),
         });
         return;
@@ -106,6 +125,7 @@ function startWalletMonitoring() {
       updateWalletState({
         status: address ? "connected" : "idle",
         address: address || null,
+        network: address ? network ?? null : null,
         error: null,
       });
     });
@@ -116,6 +136,7 @@ function startWalletMonitoring() {
       updateWalletState({
         status: "idle",
         address: null,
+        network: null,
         error: getErrorMessage(error),
       });
     }
@@ -125,6 +146,7 @@ function startWalletMonitoring() {
     updateWalletState({
       status: "idle",
       address: null,
+      network: null,
       error: getErrorMessage(watchError),
     });
   }
@@ -166,7 +188,7 @@ async function connect() {
     }
     if (!isConnected) {
       connectRequestPending = false;
-      updateWalletState({ status: "unavailable", address: null, error: null });
+      updateWalletState({ status: "unavailable", address: null, network: null, error: null });
       return;
     }
 
@@ -179,18 +201,21 @@ async function connect() {
       updateWalletState({
         status: "idle",
         address: null,
+        network: null,
         error: "Freighter did not return a wallet address. Please try again.",
       });
       return;
     }
 
+    const network = await readNetwork();
     connectRequestPending = false;
-    updateWalletState({ status: "connected", address, error: null });
+    updateWalletState({ status: "connected", address, network, error: null });
   } catch (connectionFailure) {
     connectRequestPending = false;
     updateWalletState({
       status: "idle",
       address: null,
+      network: null,
       error: getErrorMessage(connectionFailure),
     });
   } finally {
