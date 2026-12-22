@@ -60,7 +60,10 @@ function visitorUtm(): Record<string, string> {
     if (Object.keys(out).length) {
       sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(out));
     } else {
-      return JSON.parse(sessionStorage.getItem(UTM_STORAGE_KEY) ?? "{}") as Record<string, string>;
+      const stored: unknown = JSON.parse(sessionStorage.getItem(UTM_STORAGE_KEY) ?? "{}");
+      if (stored && typeof stored === "object" && !Array.isArray(stored)) {
+        return stored as Record<string, string>;
+      }
     }
   } catch {
     /* storage blocked */
