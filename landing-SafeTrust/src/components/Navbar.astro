@@ -3,9 +3,12 @@ import ThemeToggle from "./ThemeToggle.astro";
 import LanguageToggle from "./LanguageToggle.astro";
 import ConnectWalletButton from "./ConnectWalletButton";
 import { languages, getLang, useTranslations } from "../i18n";
+import { appHref, hasApp } from "../lib/appLinks";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
+const openAppHref = appHref("guest", "navbar");
+const continueHref = appHref("wallet", "wallet_continue") ?? undefined;
 
 const navLinks = [
   { label: t.nav.links.features, href: "#features" },
@@ -42,28 +45,55 @@ const navLinks = [
       <a href={link.href}>{link.label}</a>
     ))}
 
+    {hasApp && openAppHref && (
+      <a
+        href={openAppHref}
+        class="navbar-app-link navbar-app-link--mobile"
+        data-app-link
+        data-track="cta_click"
+        data-track-location="navbar_open_app"
+      >
+        {t.app.openApp}
+      </a>
+    )}
+
     <ConnectWalletButton
       client:load
-      buttonClassName="navbar-cta mobile-cta"
+      buttonClassName={hasApp ? "navbar-cta navbar-cta--secondary mobile-cta" : "navbar-cta mobile-cta"}
       controlClassName="navbar-wallet-control mobile-wallet-control"
       installClassName="navbar-install"
       errorClassName="navbar-wallet-error"
       icon="none"
       copy={t.wallet}
+      appCopy={t.app}
+      continueHref={continueHref}
     />
   </div>
 
   <div class="navbar-actions">
     <LanguageToggle />
     <ThemeToggle />
+    {hasApp && openAppHref && (
+      <a
+        href={openAppHref}
+        class="navbar-app-link navbar-app-link--desktop"
+        data-app-link
+        data-track="cta_click"
+        data-track-location="navbar_open_app"
+      >
+        {t.app.openApp}
+      </a>
+    )}
     <ConnectWalletButton
       client:load
-      buttonClassName="navbar-cta desktop-cta"
+      buttonClassName={hasApp ? "navbar-cta navbar-cta--secondary desktop-cta" : "navbar-cta desktop-cta"}
       controlClassName="navbar-wallet-control desktop-wallet-control"
       installClassName="navbar-install"
       errorClassName="navbar-wallet-error"
       icon="none"
       copy={t.wallet}
+      appCopy={t.app}
+      continueHref={continueHref}
     />
   </div>
 </nav>
@@ -182,6 +212,42 @@ const navLinks = [
     gap: 0.75rem;
   }
 
+  .navbar-app-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--brand-solid) 60%, white);
+    background: linear-gradient(180deg, var(--brand-solid), var(--brand-deep));
+    color: var(--on-brand);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 22%, transparent),
+      0 8px 18px -8px var(--brand-primary-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .navbar-app-link:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 22%, transparent),
+      0 12px 24px -8px var(--brand-primary-glow),
+      0 4px 14px -8px var(--orange-glow);
+  }
+
+  .navbar-app-link:focus-visible {
+    outline: 2px solid var(--orange-vivid);
+    outline-offset: 3px;
+  }
+
+  .navbar-app-link--mobile {
+    display: none;
+  }
+
   @media (min-width: 1024px) {
     .navbar-links a {
       position: relative;
@@ -236,6 +302,20 @@ const navLinks = [
       inset 0 1px 0 color-mix(in srgb, white 22%, transparent),
       0 12px 24px -8px var(--brand-primary-glow),
       0 4px 14px -8px var(--orange-glow);
+  }
+
+  :global(.navbar-cta--secondary) {
+    border-color: var(--border-control);
+    background: var(--glass-bg);
+    color: var(--foreground);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 var(--glass-hi);
+  }
+
+  :global(.navbar-cta--secondary:hover) {
+    border-color: var(--brand-accent);
+    box-shadow: inset 0 1px 0 var(--glass-hi);
   }
 
   :global(.navbar-cta:focus-visible) {
@@ -342,6 +422,11 @@ const navLinks = [
       gap: 0.5rem;
     }
 
+    .navbar-app-link--desktop {
+      padding: 0.6rem 0.9rem;
+      font-size: 1rem;
+    }
+
     :global(.navbar-cta) {
       padding: 0.6rem 1rem;
       font-size: 1rem;
@@ -406,6 +491,18 @@ const navLinks = [
       padding: 0.75rem 0;
     }
 
+    .navbar-app-link--desktop {
+      display: none;
+    }
+
+    .navbar-links .navbar-app-link--mobile {
+      display: block;
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      color: var(--on-brand);
+    }
+
     :global(.navbar-links .navbar-cta) {
       width: 100%;
       margin-top: 0.5rem;
@@ -413,7 +510,7 @@ const navLinks = [
     }
 
     .navbar-links[data-open="true"] {
-      max-height: 420px;
+      max-height: 500px;
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
@@ -430,6 +527,10 @@ const navLinks = [
 
   :global(html.dark) .navbar-links a:hover {
     color: var(--brand-primary);
+  }
+
+  :global(html.dark) .navbar-links .navbar-app-link--mobile:hover {
+    color: var(--on-brand);
   }
 
   :global(html.dark) .navbar-toggle span {
