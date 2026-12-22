@@ -46,7 +46,7 @@ const es: typeof en = {
     headline: "Alquileres con escrow en el que puedes",
     headlineAccent: "confiar.",
     subheadingLine1: "Pago protegido por escrow inteligente.",
-    subheadingLine2: "Liberado al anfitrión cuando termina la estadía.",
+    subheadingLine2: "Liberado tras la aprobación del huésped; un resolutor decide las disputas.",
     tryBooking: "Prueba una reserva",
     howItWorks: "Cómo funciona",
   },
@@ -263,7 +263,7 @@ const es: typeof en = {
       },
       {
         title: "Firmas con billetera",
-        description: "Huéspedes y anfitriones aprueban cada paso con su propia billetera. Sin contraseñas ni números de tarjeta que filtrar.",
+        description: "El huésped aprueba la finalización con una firma de billetera; un resolutor decide las disputas. Sin contraseñas ni números de tarjeta que filtrar.",
         factLabel: "Firma con",
         factValue: "Freighter",
         note: "No guardamos contraseñas",

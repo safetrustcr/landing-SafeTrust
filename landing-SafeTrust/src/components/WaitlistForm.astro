@@ -68,7 +68,7 @@ const id = `waitlist-${location}`;
 
     form.noValidate = true;
     emailField?.addEventListener("input", () => {
-      if (emailField.validity.valid) {
+      if (emailField.validity.valid && emailPattern.test(emailField.value.trim())) {
         emailField.removeAttribute("aria-invalid");
         if (status?.textContent === form.dataset.msgInvalid) status.textContent = "";
       }
