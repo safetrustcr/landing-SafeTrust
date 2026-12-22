@@ -2,9 +2,12 @@
 import ConnectWalletButton from "./ConnectWalletButton";
 import Object3D from "./Object3D.astro";
 import { useTranslations } from "../i18n";
+import { appHref, hasApp } from "../lib/appLinks";
 
 const t = useTranslations(Astro.currentLocale);
 const statDots = ["green", "blue", "orange"];
+const createAccountHref = appHref("guest", "final_cta");
+const continueHref = appHref("wallet", "wallet_continue") ?? undefined;
 ---
 
 <section class="final-cta" aria-labelledby="final-cta-heading">
@@ -41,14 +44,29 @@ const statDots = ["green", "blue", "orange"];
       <p class="final-cta__description">{t.finalCta.description}</p>
 
       <div class="final-cta__actions">
+        {hasApp && createAccountHref && (
+          <a
+            class="final-cta__btn final-cta__btn--primary"
+            href={createAccountHref}
+            data-app-link
+            data-track="cta_click"
+            data-track-location="final_cta_create_account"
+          >
+            {t.app.createAccount}
+          </a>
+        )}
         <ConnectWalletButton
           client:visible
-          buttonClassName="final-cta__btn final-cta__btn--primary"
+          buttonClassName={hasApp
+            ? "final-cta__btn final-cta__btn--secondary"
+            : "final-cta__btn final-cta__btn--primary"}
           controlClassName="final-cta__wallet"
           installClassName="final-cta__install"
           errorClassName="final-cta__error"
           icon="none"
           copy={t.wallet}
+          appCopy={t.app}
+          continueHref={continueHref}
         />
         <a
           class="final-cta__btn final-cta__btn--ghost"
@@ -285,6 +303,18 @@ const statDots = ["green", "blue", "orange"];
     transform: none;
   }
 
+  .final-cta__actions :global(.final-cta__btn--secondary) {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
+
+  .final-cta__actions :global(.final-cta__btn--secondary:hover) {
+    transform: translateY(-2px);
+    border-color: rgba(147, 197, 253, 0.6);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
   .final-cta__btn--ghost {
     border: 1px solid rgba(255, 255, 255, 0.35);
     background: rgba(255, 255, 255, 0.06);
@@ -327,6 +357,14 @@ const statDots = ["green", "blue", "orange"];
   .final-cta__actions :global(.final-cta__error) {
     color: var(--danger-on-dark);
     font-size: 0.875rem;
+  }
+
+  .final-cta__actions :global(.wallet-continue) {
+    color: #dbeafe;
+  }
+
+  .final-cta__actions :global(.wallet-continue:hover) {
+    color: #fff;
   }
 
   /* ---------- Stats pills ---------- */
