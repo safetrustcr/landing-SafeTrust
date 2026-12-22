@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Lock, Wallet } from "lucide-react";
 import useFreighter from "./useFreighter";
 import WalletGuide from "./WalletGuide";
+import { track } from "../lib/analytics";
 import en from "../i18n/en";
 
 type WalletCopy = typeof en.wallet;
@@ -59,6 +60,8 @@ export default function ConnectWalletButton({
 
   function handleConnectClick() {
     if (status === "unavailable") {
+      track("wallet_connect_start");
+      track("wallet_unavailable");
       setGuideOpen(true);
       return;
     }

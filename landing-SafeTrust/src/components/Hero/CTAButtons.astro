@@ -5,8 +5,18 @@ const t = useTranslations(Astro.currentLocale);
 ---
 
 <div class="cta-buttons">
-  <a href="#book-with-escrow" class="btn-primary">{t.hero.tryBooking}</a>
-  <a href="#how-it-works" class="btn-secondary">{t.hero.howItWorks}</a>
+  <a
+    href="#book-with-escrow"
+    class="btn-primary"
+    data-track="cta_click"
+    data-track-location="hero_try_booking"
+  >{t.hero.tryBooking}</a>
+  <a
+    href="#how-it-works"
+    class="btn-secondary"
+    data-track="cta_click"
+    data-track-location="hero_how_it_works"
+  >{t.hero.howItWorks}</a>
 </div>
 
 <style>

@@ -432,6 +432,7 @@ const es: typeof en = {
       scf: "Stellar Community Fund",
     },
     rights: "Todos los derechos reservados.",
+    analyticsNote: "Usamos analíticas respetuosas con tu privacidad para mejorar esta página.",
   },
 };
 

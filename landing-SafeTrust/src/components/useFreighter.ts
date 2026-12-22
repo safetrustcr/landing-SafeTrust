@@ -1,5 +1,6 @@
 import freighter from "@stellar/freighter-api";
 import { useSyncExternalStore } from "react";
+import { track } from "../lib/analytics";
 
 type WalletStatus = "idle" | "connecting" | "connected" | "unavailable";
 
@@ -178,6 +179,7 @@ function getSnapshot() {
 async function connect() {
   if (connectRequestPending) return;
 
+  track("wallet_connect_start");
   connectRequestPending = true;
   updateWalletState({ ...walletState, status: "connecting", error: null });
 
@@ -189,6 +191,7 @@ async function connect() {
     if (!isConnected) {
       connectRequestPending = false;
       updateWalletState({ status: "unavailable", address: null, network: null, error: null });
+      track("wallet_unavailable");
       return;
     }
 
@@ -210,6 +213,7 @@ async function connect() {
     const network = await readNetwork();
     connectRequestPending = false;
     updateWalletState({ status: "connected", address, network, error: null });
+    track("wallet_connect_success");
   } catch (connectionFailure) {
     connectRequestPending = false;
     updateWalletState({

@@ -33,10 +33,14 @@ npm install
 | Variable | Used by | Description |
 | --- | --- | --- |
 | `GITHUB_TOKEN` | `Contributors.astro` | Contributors are fetched from the GitHub API at build time. A token avoids the unauthenticated rate limit (60 req/h). Without it the section still renders, it just may come back empty. |
+| `PUBLIC_META_PIXEL_ID` | `Analytics.astro` | Optional Meta Pixel ID. Leave empty or unset to disable Meta Pixel tracking. |
+
+Enable **Web Analytics** in the Vercel project settings for page views. Custom events depend on the Vercel plan; check the plan before relying on them in Vercel's dashboard.
 
 ```bash
 # landing-SafeTrust/.env
 GITHUB_TOKEN=ghp_xxx
+PUBLIC_META_PIXEL_ID=
 ```
 
 ### Development

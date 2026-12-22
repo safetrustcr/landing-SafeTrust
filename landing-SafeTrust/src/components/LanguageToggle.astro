@@ -23,6 +23,8 @@ const codes = Object.keys(languages) as Lang[];
       aria-current={code === current ? "page" : undefined}
       title={code === current ? languages[code].label : t.nav.switchTo}
       data-lang-option={code}
+      data-track="language_switch"
+      data-track-location="navbar"
     >
       <span aria-hidden="true">{languages[code].short}</span>
       <span class="sr-only">{languages[code].label}</span>

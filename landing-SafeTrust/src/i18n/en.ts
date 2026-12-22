@@ -430,6 +430,7 @@ const en = {
       scf: "Stellar Community Fund",
     },
     rights: "All rights reserved.",
+    analyticsNote: "We use privacy-friendly analytics to improve this page.",
   },
 };
 

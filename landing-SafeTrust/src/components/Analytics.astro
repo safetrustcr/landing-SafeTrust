@@ -1,0 +1,37 @@
+---
+const pixelId = import.meta.env.PUBLIC_META_PIXEL_ID;
+---
+
+{pixelId && (
+  <script is:inline define:vars={{ pixelId }}>
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", pixelId);
+    fbq("track", "PageView");
+  </script>
+)}
+
+<script>
+  import { inject } from "@vercel/analytics";
+  import { track, getUtm, type AnalyticsEvent } from "../lib/analytics";
+
+  inject();
+  const utm = getUtm();
+
+  document.addEventListener("click", (event) => {
+    const el = (event.target as Element | null)?.closest<HTMLElement>("[data-track]");
+    if (!el) return;
+    track(el.dataset.track as AnalyticsEvent, {
+      location: el.dataset.trackLocation ?? "unknown",
+      target: el.getAttribute("href") ?? "",
+      lang: document.documentElement.lang,
+      ...utm,
+    });
+  });
+</script>
