@@ -1,10 +1,12 @@
 ---
 import ConnectWalletButton from "./ConnectWalletButton";
 import Object3D from "./Object3D.astro";
+import WaitlistForm from "./WaitlistForm.astro";
 import { useTranslations } from "../i18n";
 
 const t = useTranslations(Astro.currentLocale);
 const statDots = ["green", "blue", "orange"];
+const waitlistEnabled = Boolean(import.meta.env.PUBLIC_WAITLIST_ENDPOINT);
 ---
 
 <section class="final-cta" aria-labelledby="final-cta-heading">
@@ -60,6 +62,13 @@ const statDots = ["green", "blue", "orange"];
           <span aria-hidden="true">→</span>
         </a>
       </div>
+
+      {waitlistEnabled && (
+        <div class="final-cta__waitlist">
+          <p>{t.finalCta.waitlistLead}</p>
+          <WaitlistForm location="final_cta" />
+        </div>
+      )}
 
       <ul class="final-cta__stats">
         {t.finalCta.stats.map((stat, i) => (

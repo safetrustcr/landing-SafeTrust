@@ -3,7 +3,7 @@ const en = {
   meta: {
     title: "SafeTrust — Rental escrow for homes and hotels on Stellar",
     description:
-      "Book homes and hotels with rent and deposits held in a smart contract on Stellar. Hosts are paid after check-in, guests get their deposit back after check-out.",
+      "Book homes and hotels with payment held in escrow on Stellar. The host is paid when the stay ends without a dispute.",
   },
 
   nav: {
@@ -43,8 +43,8 @@ const en = {
     badge: "Built on Stellar",
     headline: "Rentals with escrow you can",
     headlineAccent: "trust.",
-    subheadingLine1: "Smart-contract rent and deposit protection.",
-    subheadingLine2: "Paid at check-in, refunded at check-out.",
+    subheadingLine1: "Payment held in a smart-contract escrow.",
+    subheadingLine2: "Released to the host when the stay is complete.",
     tryBooking: "Try a Booking",
     howItWorks: "How It Works",
   },
@@ -63,15 +63,15 @@ const en = {
     headline: "Fair for guests.",
     headlineAccent: "Safe for hosts.",
     description:
-      "Rent and deposit stay locked on Stellar until both sides confirm: no middlemen, and rules anyone can verify.",
+      "Your payment stays locked on Stellar until the stay is complete: rules are visible to guest and host before anyone pays.",
     cardTitle: "Booking Escrow",
     verified: "Verified on-chain",
     cardEyebrow: "Booking details",
     guest: "Guest",
     host: "Host",
     guarantees: [
-      { title: "Rent and deposit in a smart contract", tag: "soroban", sub: "Locked on Stellar from booking to check-out" },
-      { title: "Released only when both agree", tag: "2/2 sig", sub: "Guest and host signatures" },
+      { title: "Payment held in a smart contract", tag: "escrow", sub: "Locked on Stellar from booking to the end of the stay" },
+      { title: "Released when the stay is complete", tag: "guest approves", sub: "The guest approves; the release is signed" },
       { title: "Fair damage claims", tag: "on-chain", sub: "Rules and evidence both sides can see" },
     ],
     viewContract: "View full contract",
@@ -84,12 +84,12 @@ const en = {
     subtitleBefore: "Pick a stay and press",
     subtitleStrong: "Book with Escrow",
     subtitleAfter:
-      ". Rent and deposit go into a smart contract, not to the host. The host is paid only after you check in, and your deposit comes back to you when you check out.",
+      ". Your payment goes into a smart-contract escrow, not to the host. When the stay ends without a dispute, it is released to the host.",
     sides: [
       {
         who: "For guests",
         points: [
-          "Your deposit comes back automatically after check-out. No chasing the host.",
+          "You approve completion after the stay. If there is no dispute, the payment is released.",
           "Private by design: pay from your wallet. The host never sees your card or bank details.",
           "See where your money is at any moment, on-chain.",
         ],
@@ -98,8 +98,8 @@ const en = {
         who: "For hosts",
         points: [
           "The full payment is locked before you hand over the keys.",
-          "Get paid within seconds of check-in. Blockchain payments can't be charged back.",
-          "Damage claims draw on the deposit already held in escrow.",
+          "Paid when the stay is approved. Blockchain payments cannot be charged back.",
+          "Disputes go to a resolver instead of an argument over messages.",
         ],
       },
     ],
@@ -123,8 +123,8 @@ const en = {
         {
           tab: "Casa Níspero",
           title: "Book with Escrow",
-          desc: "Before you pay, the listing shows the rent, the security deposit and the escrow protection that holds both.",
-          alt: "Listing page for Casa Níspero at $86 per night, with a $172 security deposit, smart escrow protection included and a Book with Escrow button.",
+          desc: "This older testnet screenshot shows a previous booking breakdown; the current model holds one booking payment in escrow through the stay.",
+          alt: "Older SafeTrust testnet listing screenshot for Casa Níspero at $86 per night, showing a $172 security deposit and a Book with Escrow button; the displayed breakdown is illustrative, not the current payment model.",
         },
         {
           tab: "Host dashboard",
@@ -166,7 +166,8 @@ const en = {
     moreNights: "More nights",
     night: "night",
     nightsPlural: "nights",
-    deposit: "Security deposit",
+    taxesAndFees: "Taxes and fees",
+    exampleNote: "Example only. Final amounts are shown in the app before you pay.",
     protection: "Smart escrow protection",
     included: "Included",
     locked: "Locked in escrow",
@@ -176,14 +177,14 @@ const en = {
     bookWithEscrow: "Book with Escrow",
     messageHost: "Message host",
     messageNote:
-      "Chat with the host inside the SafeTrust app. Your money stays in escrow while you talk. Nothing is paid until you both confirm.",
+      "Chat with the host inside the SafeTrust app. Your payment stays in escrow during the stay. The guest approves completion; a resolver decides disputes.",
     flowLabel: "Escrow status",
     stages: [
-      { title: "Funds locked in escrow", sub: "Rent + deposit held by a Soroban contract" },
-      { title: "Guest confirms check-in", sub: "Host can't touch funds before this" },
-      { title: "Released to host", sub: "Deposit returned after check-out" },
+      { title: "Payment locked in escrow", sub: "Held by a smart contract on Stellar" },
+      { title: "Stay in progress", sub: "The host can't touch the payment yet" },
+      { title: "Released to host", sub: "After guest approval; disputes go to a resolver" },
     ],
-    released: "Host receives {rent} · {deposit} back to you",
+    released: "Host receives {rent} · escrow closed",
   },
 
   discover: {
@@ -197,12 +198,12 @@ const en = {
       muted: "What every booking escrow runs on today",
       settlement: "SETTLEMENT",
       release: "TO RELEASE",
-      releaseValue: "2-of-2",
+      releaseValue: "After guest approval",
     },
     features: [
-      { title: "Smart Escrow", tag: "Security", desc: "Rent and deposit are locked in a contract that needs both guest and host to release it." },
+      { title: "Smart Escrow", tag: "Security", desc: "Your payment is locked until the stay is complete." },
       { title: "Built on Stellar", tag: "Network", desc: "Low-cost payments and Soroban smart contracts on the Stellar network." },
-      { title: "Fast payouts", tag: "Speed", desc: "Money moves within seconds once check-in or check-out is confirmed." },
+      { title: "Fast payouts", tag: "Speed", desc: "After the guest approves completion, payment settles on Stellar in seconds unless there is a dispute." },
       { title: "Clear history", tag: "Transparency", desc: "Every booking leaves an on-chain record that guest and host can both check." },
     ],
   },
@@ -217,9 +218,9 @@ const en = {
     features: {
       "secure-escrow": {
         title: "Secure escrow, held by code.",
-        desc: "Rent and deposits are locked in Soroban smart contracts on Stellar — verifiable, and no single party can take them.",
+        desc: "The booking payment is held in a Soroban smart contract on Stellar through the stay, then released after guest approval or a resolver's decision.",
       },
-      "instant-transactions": { title: "Fast host payouts", desc: "Hosts are paid within seconds of check-in." },
+      "instant-transactions": { title: "Fast host payouts", desc: "Hosts are paid when the stay is approved." },
       "decentralized-trust": { title: "Decentralized trust", desc: "No booking platform holds the money in the middle." },
       "real-time-tracking": { title: "Real-time tracking", desc: "Guest and host see the booking status at every step." },
       "fair-dispute-resolution": { title: "Fair dispute resolution", desc: "Damage claims follow rules both sides can see." },
@@ -227,7 +228,7 @@ const en = {
       "enhanced-security": { title: "Private payments", desc: "Pay from your wallet. No card or bank details go to the host." },
       "multi-currency": { title: "Stablecoin payments", desc: "Pay rent in USDC, so prices don't swing." },
     },
-    metric: { label: "RELEASE RULE", value: "2-of-2 signatures" },
+    metric: { label: "RELEASE RULE", value: "Stay completed" },
   },
 
   howItWorks: {
@@ -237,10 +238,10 @@ const en = {
     headlineAccent: "Zero middlemen.",
     subtitle: "From booking to check-out — every stay follows the same transparent flow.",
     steps: [
-      { title: "Guest books", description: "Rent and deposit are locked in escrow at booking." },
-      { title: "Held on-chain", description: "The money waits in the contract. No one can take it alone." },
-      { title: "Check-in confirmed", description: "Guest and host both confirm the check-in." },
-      { title: "Auto-released", description: "Host gets paid. The deposit returns to the guest after check-out." },
+      { title: "Guest books", description: "The booking payment is locked in escrow." },
+      { title: "Held on-chain", description: "The payment waits in the contract during the stay." },
+      { title: "Stay completed", description: "The guest approves completion." },
+      { title: "Released to host", description: "The payment is released. Disputes go to a resolver." },
     ],
     status: { completed: "COMPLETED", "in-progress": "IN PROGRESS", pending: "PENDING" },
     ctaText: "Want to see it with a real booking?",
@@ -253,14 +254,14 @@ const en = {
     cards: [
       {
         title: "Funds locked by smart contract",
-        description: "Neither the guest, the host, nor SafeTrust can move the money alone.",
+        description: "The payment is held by escrow rules until the stay is complete or a resolver decides a dispute.",
         factLabel: "Release rule",
-        factValue: "2-of-2",
+        factValue: "Stay completed",
         note: "Soroban smart contract",
       },
       {
         title: "Wallet signatures",
-        description: "Guests and hosts approve each step with their own wallet. No passwords or card numbers to leak.",
+        description: "The guest approves completion with a wallet signature; a resolver decides disputes. No passwords or card numbers to leak.",
         factLabel: "Sign with",
         factValue: "Freighter",
         note: "No passwords stored",
@@ -302,7 +303,7 @@ const en = {
         items: [
           {
             q: "What is SafeTrust?",
-            a: "SafeTrust is a decentralized escrow platform for renting homes and booking hotel stays. When a guest books, the rent and security deposit are locked in a smart contract on Stellar instead of going straight to the host or to a booking company. The host is paid once check-in is confirmed, and the deposit goes back to the guest after check-out.",
+            a: "SafeTrust is an escrow platform for renting homes and booking hotel stays. When a guest books, the full payment is locked in a smart contract on Stellar instead of going straight to the host or to a booking company. The host is paid when the stay ends without a dispute.",
           },
           {
             q: "What problems do today's rental and booking platforms have?",
@@ -310,7 +311,7 @@ const en = {
           },
           {
             q: "How does SafeTrust solve them?",
-            a: "The money waits in an on-chain escrow that no one can move alone: not the guest, not the host, and not SafeTrust. Releasing it takes both sides (2-of-2 signatures). Hosts can see the full payment is locked before they hand over the keys, and guests know their deposit comes back automatically. Every step is recorded on Stellar, so both sides can check it, and damage claims follow rules and evidence that both can see.",
+            a: "The payment waits in an on-chain escrow during the stay. The guest approves completion, the release is signed, and the host receives the payment; if a dispute arises, a resolver decides. Hosts can see the full payment is locked before handover, and both sides can review the on-chain record.",
           },
           {
             q: "Where is SafeTrust built?",
@@ -324,15 +325,15 @@ const en = {
         items: [
           {
             q: "How does booking with escrow work for a guest?",
-            a: "Pick a stay, connect your wallet and pay the rent plus the deposit in USDC. The money is locked in the contract, not sent to the host. When you check in, the check-in is confirmed and the host's rent is released. After check-out, the deposit returns to your wallet unless a damage claim is open.",
+            a: "Pick a stay, connect your wallet and pay the booking total in USDC. The money is locked in the contract, not sent to the host. At the end of the stay the guest approves completion and the payment is released, unless a dispute is open.",
           },
           {
             q: "When does the host get paid?",
-            a: "Within seconds of check-in being confirmed. Before that, the host can already see that the full amount is locked in escrow, so there's no risk in handing over the keys. Blockchain payments can't be charged back, so once the rent is released it's final.",
+            a: "When the stay is approved and no dispute is open, the release settles on Stellar in seconds. Before that, the host can see that the full amount is locked in escrow.",
           },
           {
             q: "What happens if there's damage or a dispute?",
-            a: "The deposit stays in escrow. The host opens a claim with evidence, such as photos and messages, and the guest can respond. The claim follows rules that both sides can see before booking, and the outcome is recorded on-chain. The deposit isn't released to either side until the claim is resolved.",
+            a: "If something goes wrong, the host or guest can open a dispute and provide evidence. The configured resolver decides according to the escrow rules, and the outcome is recorded on-chain.",
           },
           {
             q: "Is my personal and payment information private?",
@@ -358,7 +359,7 @@ const en = {
           },
           {
             q: "Is SafeTrust safe? Has it been audited?",
-            a: "Funds are held by an open-source Soroban smart contract, not by a company, and releasing them needs both signatures. Anyone can review the contracts on GitHub. A professional security audit is planned before the mainnet launch. Keep your wallet's recovery phrase safe: no one, including SafeTrust, can recover it for you.",
+            a: "Funds are held by an open-source Soroban smart contract. Release follows the escrow rules and configured release signer; disputes go to a resolver. Anyone can review the contracts on GitHub. A professional security audit is planned before mainnet.",
           },
         ],
       },
@@ -375,9 +376,25 @@ const en = {
     headline: "Ready to book your next stay",
     headlineAccent: "with escrow?",
     description:
-      "Guests get their deposit back without chasing anyone. Hosts get paid as soon as check-in is confirmed. Connect your wallet and get started in minutes.",
+      "Guests' payments stay in escrow during the stay. Hosts are paid when the stay is complete without a dispute. Connect your wallet and get started in minutes.",
+    waitlistLead: "Not ready to connect a wallet? Join the beta.",
     readCode: "Read the code",
     stats: ["Live on Stellar testnet", "Soroban smart contracts", "Open source"],
+  },
+
+  waitlist: {
+    title: "Join the beta",
+    description: "Get early access and launch news. One email when there's something to try.",
+    emailLabel: "Email address",
+    emailPlaceholder: "you@example.com",
+    roleLabel: "I'm interested as a",
+    roles: { guest: "Guest", host: "Host", both: "Both" },
+    submit: "Join the beta",
+    consent: "We'll only email you about SafeTrust. Unsubscribe anytime.",
+    invalid: "Please enter a valid email address.",
+    sending: "Sending…",
+    success: "You're on the list. Thanks!",
+    error: "Something went wrong. Please try again or email safetrustcr@gmail.com.",
   },
 
   footer: {
