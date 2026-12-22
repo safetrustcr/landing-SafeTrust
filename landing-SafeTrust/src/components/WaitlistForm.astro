@@ -1,0 +1,122 @@
+---
+import { getLang, useTranslations } from "../i18n";
+
+interface Props {
+  location: "footer" | "final_cta";
+}
+
+const { location } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(Astro.currentLocale);
+const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT as string | undefined;
+const id = `waitlist-${location}`;
+---
+
+{endpoint && (
+  <form
+    class="waitlist"
+    action={endpoint}
+    method="POST"
+    enctype="multipart/form-data"
+    data-waitlist
+    data-location={location}
+    data-msg-invalid={t.waitlist.invalid}
+    data-msg-sending={t.waitlist.sending}
+    data-msg-success={t.waitlist.success}
+    data-msg-error={t.waitlist.error}
+  >
+    <label class="sr-only" for={`${id}-email`}>{t.waitlist.emailLabel}</label>
+    <input
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      inputmode="email"
+      placeholder={t.waitlist.emailPlaceholder}
+      aria-describedby={`${id}-status`}
+    />
+    <label class="sr-only" for={`${id}-role`}>{t.waitlist.roleLabel}</label>
+    <select id={`${id}-role`} name="role" required>
+      <option value="guest">{t.waitlist.roles.guest}</option>
+      <option value="host">{t.waitlist.roles.host}</option>
+      <option value="both">{t.waitlist.roles.both}</option>
+    </select>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="waitlist__trap" aria-hidden="true" />
+    <input type="hidden" name="lang" value={lang} />
+    <input type="hidden" name="source" value={location} />
+    <input type="hidden" name="utm" value="" data-utm />
+    <button type="submit">{t.waitlist.submit}</button>
+    <p class="waitlist__consent">{t.waitlist.consent}</p>
+    <p id={`${id}-status`} class="waitlist__status" role="status" aria-live="polite" data-status></p>
+  </form>
+)}
+
+<script>
+  import { getUtm, track } from "../lib/analytics";
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  document.querySelectorAll<HTMLFormElement>("form[data-waitlist]").forEach((form) => {
+    const status = form.querySelector<HTMLElement>("[data-status]");
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const utmField = form.querySelector<HTMLInputElement>("[data-utm]");
+    const emailField = form.querySelector<HTMLInputElement>('input[name="email"]');
+    if (utmField) {
+      utmField.value = getUtm();
+    }
+
+    form.noValidate = true;
+    emailField?.addEventListener("input", () => {
+      if (emailField.validity.valid && emailPattern.test(emailField.value.trim())) {
+        emailField.removeAttribute("aria-invalid");
+        if (status?.textContent === form.dataset.msgInvalid) status.textContent = "";
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const email = String(data.get("email") ?? "").trim();
+      const trap = String(data.get("_gotcha") ?? "");
+      if (trap) return;
+      if (!emailPattern.test(email)) {
+        emailField?.setAttribute("aria-invalid", "true");
+        if (status) status.textContent = form.dataset.msgInvalid ?? "";
+        emailField?.focus();
+        return;
+      }
+      emailField?.removeAttribute("aria-invalid");
+      if (button) button.disabled = true;
+      if (status) status.textContent = form.dataset.msgSending ?? "";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        if (status) status.textContent = form.dataset.msgSuccess ?? "";
+        track("waitlist_submit", {
+          role: String(data.get("role")),
+          location: String(form.dataset.location),
+        });
+      } catch {
+        if (status) status.textContent = form.dataset.msgError ?? "";
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .waitlist { display: grid; gap: 0.65rem; }
+  .waitlist input, .waitlist select { min-height: 2.75rem; width: 100%; border: 1px solid var(--glass-border, rgba(255,255,255,.16)); border-radius: 0.75rem; background: rgba(255,255,255,.08); color: inherit; padding: 0.65rem 0.8rem; }
+  .waitlist button { min-height: 2.75rem; border: 0; border-radius: 0.75rem; cursor: pointer; }
+  .waitlist__trap { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; }
+  .waitlist__consent, .waitlist__status { margin: 0; font-size: 0.75rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
