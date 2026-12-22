@@ -163,6 +163,7 @@ index.astro (page)
 - **Pick the level first.** If it renders a single element (button, badge, icon), it is an atom. If it combines a few atoms around one purpose, it is a molecule. If it is a full page section or a complex widget, it is an organism.
 - **Compose downward only.** A component may use components from its own level or lower levels, never higher ones.
 - **Atoms and molecules are presentational.** Pass data in via `Props` (see `SecurityCard`). Keep content arrays and fetching in organisms.
+- **Default to `.astro`.** Use a React island only when the component needs client-side state or browser APIs. Prefer `client:visible` over `client:load` for anything below the fold.
 - **Use tokens, not hex values.** Read colors from `var(--…)` in `theme.css` so dark mode works automatically.
 - **Group by section.** Section-specific parts live in that section's folder (`Hero/`, `Features/`, `HowItWorks/`). Shared atoms and molecules sit at the top level of `components/`.
 - **New Lucide icons** used through `astro-icon` must be added to the allow-list in `astro.config.mjs`.
