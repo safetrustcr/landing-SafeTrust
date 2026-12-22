@@ -33,6 +33,7 @@ npm install
 | Variable | Used by | Description |
 | --- | --- | --- |
 | `GITHUB_TOKEN` | `Contributors.astro` | Contributors are fetched from the GitHub API at build time. A token avoids the unauthenticated rate limit (60 req/h). Without it the section still renders, it just may come back empty. |
+| `PUBLIC_APP_URL` | App CTAs (`src/lib/appLinks.ts`) | Base URL of the frontend-SafeTrust app. When empty, the landing hides every app link. |
 
 ```bash
 # landing-SafeTrust/.env
