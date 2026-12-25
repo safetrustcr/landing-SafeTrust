@@ -166,6 +166,10 @@
   color: var(--muted-foreground);
 }
 
+.wallet-fund-message--error {
+  color: var(--danger-text);
+}
+
 /* Desktop navbar placement: float under the bar instead of growing it */
 .desktop-wallet-control .wallet-network-warning,
 .desktop-wallet-control .wallet-fund-control {
@@ -202,6 +206,10 @@
 .final-cta__actions .wallet-fund-message,
 .final-cta__actions .wallet-network-warning {
   color: var(--on-dark);
+}
+
+.final-cta__actions .wallet-fund-message--error {
+  color: var(--danger-on-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {

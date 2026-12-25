@@ -14,17 +14,22 @@ import Analytics from "../components/Analytics.astro";
 import "../styles/theme.css";
 import "../styles/glass.css";
 import "../styles/wallet-guide.css";
+import "../styles/wallet-continue.css";
 import { languages, useTranslations, getLang } from "../i18n";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const site = Astro.site ?? Astro.url;
+const canonical = new URL(languages[lang].path, site);
+const ogImage = new URL(t.meta.ogImage, site);
+const altLocale = lang === "es" ? "en_US" : "es_CR";
 ---
 
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1e3a8a" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,16 +39,30 @@ const site = Astro.site ?? Astro.url;
       rel="stylesheet"
     />
     <title>{t.meta.title}</title>
-    <meta
-      name="description"
-      content={t.meta.description}
-    />
-    <link rel="canonical" href={new URL(languages[lang].path, site)} />
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={canonical} />
     {Object.entries(languages).map(([code, l]) => (
       <link rel="alternate" hreflang={code} href={new URL(l.path, site)} />
     ))}
     <link rel="alternate" hreflang="x-default" href={new URL("/", site)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SafeTrust" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
     <meta property="og:locale" content={lang === "es" ? "es_CR" : "en_US"} />
+    <meta property="og:locale:alternate" content={altLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@SafeTrustCR" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
     <script is:inline>
       (() => {
         document.documentElement.classList.add("js");
@@ -83,5 +102,9 @@ const site = Astro.site ?? Astro.url;
     <FinalCTA />
     <Footer />
     <Analytics />
+    <script>
+      import { decorateAppLinks } from "../lib/appLinks";
+      decorateAppLinks();
+    </script>
   </body>
 </html>

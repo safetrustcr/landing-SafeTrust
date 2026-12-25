@@ -1,13 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Lock, Wallet } from "lucide-react";
 import useFreighter from "./useFreighter";
 import WalletGuide from "./WalletGuide";
 import { track } from "../lib/analytics";
+import { decorateAppLinks } from "../lib/appLinks";
+import { appCopy as appStrings, type AppCopy } from "../i18n/app";
 import en from "../i18n/en";
 
 type WalletCopy = typeof en.wallet;
 type GuideCopy = typeof en.walletGuide;
-type FundStatus = "idle" | "sending" | "funded" | "alreadyFunded";
+type FundResult = "funded" | "alreadyFunded" | "error";
+type FundStatus = "idle" | "sending" | FundResult;
 
 interface ConnectWalletButtonProps {
   buttonClassName: string;
@@ -18,6 +21,8 @@ interface ConnectWalletButtonProps {
   label?: string;
   copy?: WalletCopy;
   guideCopy?: GuideCopy;
+  appCopy?: AppCopy;
+  continueHref?: string;
 }
 
 function shortenAddress(address: string): string {
@@ -26,9 +31,46 @@ function shortenAddress(address: string): string {
     : address;
 }
 
-async function fundWithFriendbot(address: string): Promise<boolean> {
-  const res = await fetch(`https://friendbot.stellar.org/?addr=${encodeURIComponent(address)}`);
-  return res.ok; // Friendbot answers an error status if the account is already funded
+function isAlreadyFundedResponse(body: unknown): boolean {
+  if (!body || typeof body !== "object") return false;
+  const record = body as {
+    detail?: unknown;
+    extras?: { result_codes?: { operations?: unknown } };
+  };
+  const ops = record.extras?.result_codes?.operations;
+  if (Array.isArray(ops) && ops.includes("op_already_exists")) {
+    return true;
+  }
+  if (typeof record.detail === "string") {
+    const detail = record.detail.toLowerCase();
+    if (
+      detail.includes("op_already_exists") ||
+      detail.includes("createaccountalreadyexist") ||
+      detail.includes("already exist")
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function fundWithFriendbot(address: string, signal?: AbortSignal): Promise<FundResult> {
+  const res = await fetch(
+    `https://friendbot.stellar.org/?addr=${encodeURIComponent(address)}`,
+    { signal },
+  );
+  if (res.ok) return "funded";
+
+  if (res.status === 400) {
+    try {
+      const body: unknown = await res.json();
+      if (isAlreadyFundedResponse(body)) return "alreadyFunded";
+    } catch {
+      /* non-JSON 400 body: treat as a retryable failure */
+    }
+  }
+
+  return "error";
 }
 
 export default function ConnectWalletButton({
@@ -39,21 +81,42 @@ export default function ConnectWalletButton({
   label,
   copy = en.wallet,
   guideCopy = en.walletGuide,
+  appCopy = appStrings.en,
+  continueHref,
 }: ConnectWalletButtonProps) {
   const { status, address, network, error, connect } = useFreighter();
   const [guideOpen, setGuideOpen] = useState(false);
   const [fundStatus, setFundStatus] = useState<FundStatus>("idle");
+  const fundRequestIdRef = useRef(0);
+  const fundAbortRef = useRef<AbortController | null>(null);
   const LeadingIcon = icon === "lock" ? Lock : Wallet;
 
+  // Invalidate any in-flight funding request when the connected account or network changes.
   useEffect(() => {
+    fundRequestIdRef.current += 1;
+    fundAbortRef.current?.abort();
+    fundAbortRef.current = null;
     setFundStatus("idle");
   }, [address, network]);
+
+  useEffect(() => {
+    return () => {
+      fundRequestIdRef.current += 1;
+      fundAbortRef.current?.abort();
+      fundAbortRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (status !== "unavailable" && guideOpen) {
       setGuideOpen(false);
     }
   }, [status, guideOpen]);
+
+  // The link renders after hydration, so it needs the visitor's UTMs once mounted.
+  useEffect(() => {
+    if (status === "connected" && continueHref) decorateAppLinks();
+  }, [status, continueHref]);
 
   const isWrongNetwork = status === "connected" && Boolean(network && network !== "TESTNET");
   const isTestnet = status === "connected" && Boolean(address) && network === "TESTNET";
@@ -69,13 +132,23 @@ export default function ConnectWalletButton({
   }
 
   async function handleFundClick() {
-    if (!address || fundStatus === "sending") return;
+    if (!address || network !== "TESTNET" || fundStatus === "sending") return;
+    const requestId = ++fundRequestIdRef.current;
+    fundAbortRef.current?.abort();
+    const controller = new AbortController();
+    fundAbortRef.current = controller;
     setFundStatus("sending");
     try {
-      const ok = await fundWithFriendbot(address);
-      setFundStatus(ok ? "funded" : "alreadyFunded");
+      const result = await fundWithFriendbot(address, controller.signal);
+      if (fundRequestIdRef.current !== requestId) return;
+      setFundStatus(result);
     } catch {
-      setFundStatus("idle");
+      if (fundRequestIdRef.current !== requestId) return;
+      setFundStatus("error");
+    } finally {
+      if (fundAbortRef.current === controller) {
+        fundAbortRef.current = null;
+      }
     }
   }
 
@@ -92,6 +165,8 @@ export default function ConnectWalletButton({
       parts.push(copy.funded);
     } else if (fundStatus === "alreadyFunded") {
       parts.push(copy.alreadyFunded);
+    } else if (fundStatus === "error") {
+      parts.push(copy.fundError);
     }
     statusMessage = parts.join(" ");
   } else if (status === "unavailable") {
@@ -123,8 +198,20 @@ export default function ConnectWalletButton({
         </span>
       </button>
 
+      {status === "connected" && continueHref && (
+        <a
+          href={continueHref}
+          className="wallet-continue"
+          data-app-link
+          data-track="cta_click"
+          data-track-location="wallet_continue"
+        >
+          {appCopy.continueInApp} <ArrowRight size={14} aria-hidden="true" />
+        </a>
+      )}
+
       {isWrongNetwork && (
-        <span className="wallet-network-warning" role="alert">
+        <span className="wallet-network-warning">
           {copy.wrongNetwork}
         </span>
       )}
@@ -139,9 +226,19 @@ export default function ConnectWalletButton({
           >
             {fundStatus === "sending" ? copy.funding : copy.fund}
           </button>
-          {(fundStatus === "funded" || fundStatus === "alreadyFunded") && (
-            <span className="wallet-fund-message">
-              {fundStatus === "funded" ? copy.funded : copy.alreadyFunded}
+          {(fundStatus === "funded" || fundStatus === "alreadyFunded" || fundStatus === "error") && (
+            <span
+              className={
+                fundStatus === "error"
+                  ? "wallet-fund-message wallet-fund-message--error"
+                  : "wallet-fund-message"
+              }
+            >
+              {fundStatus === "funded"
+                ? copy.funded
+                : fundStatus === "alreadyFunded"
+                  ? copy.alreadyFunded
+                  : copy.fundError}
             </span>
           )}
         </div>

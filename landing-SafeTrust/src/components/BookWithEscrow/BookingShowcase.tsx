@@ -123,8 +123,8 @@ export default function BookingShowcase({ copy = en.showcase }: { copy?: Showcas
 
   const listing = LISTINGS.find((l) => l.id === selectedId) ?? LISTINGS[0];
   const rent = listing.nightly * nights;
-  const deposit = listing.nightly * 2;
-  const total = rent + deposit;
+  const fees = Math.round(rent * 0.12 * 100) / 100;
+  const total = rent + fees;
 
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -334,8 +334,8 @@ export default function BookingShowcase({ copy = en.showcase }: { copy?: Showcas
             <dd>{usd(rent)}</dd>
           </div>
           <div>
-            <dt>{copy.deposit}</dt>
-            <dd>{usd(deposit)}</dd>
+            <dt>{copy.taxesAndFees}</dt>
+            <dd>{usd(fees)}</dd>
           </div>
           <div>
             <dt>{copy.protection}</dt>
@@ -388,7 +388,7 @@ export default function BookingShowcase({ copy = en.showcase }: { copy?: Showcas
                     <p>{s.title}</p>
                     <span>
                       {i === 2 && stage === 3
-                        ? fill(copy.released, { rent: usd(rent), deposit: usd(deposit) })
+                        ? fill(copy.released, { rent: usd(rent), deposit: usd(fees) })
                         : s.sub}
                     </span>
                   </div>
@@ -397,6 +397,7 @@ export default function BookingShowcase({ copy = en.showcase }: { copy?: Showcas
             })}
           </ol>
         </div>
+        <p className="bwe-example-note">{copy.exampleNote}</p>
         </div>
         </GlassSurface>
       </aside>

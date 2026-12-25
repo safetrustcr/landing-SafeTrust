@@ -1,12 +1,15 @@
 ---
 import { languages, getLang, useTranslations } from "../i18n";
+import { appHref, hasApp } from "../lib/appLinks";
+import WaitlistForm from "./WaitlistForm.astro";
 
 const t = useTranslations(Astro.currentLocale);
 const l = t.footer.links;
+const waitlistEnabled = Boolean(import.meta.env.PUBLIC_WAITLIST_ENDPOINT);
 
 // Only real destinations: sections on this page or public external pages.
 // External links open in a new tab.
-type FooterLink = { label: string; href: string; trackLocation?: string };
+type FooterLink = { label: string; href: string; app?: boolean; trackLocation?: string };
 
 const productLinks: FooterLink[] = [
   { label: l.howItWorks, href: "#how-it-works" },
@@ -17,10 +20,16 @@ const productLinks: FooterLink[] = [
   { label: l.faq, href: "#faq" },
 ];
 
+const FRONTEND_REPO = "https://github.com/safetrustcr/frontend-SafeTrust";
+const webAppHref = appHref("guest", "footer");
+
 const openSourceLinks: FooterLink[] = [
   { label: l.github, href: "https://github.com/safetrustcr", trackLocation: "footer_github" },
   { label: l.contracts, href: "https://github.com/safetrustcr/dApp-SafeTrust" },
-  { label: l.webApp, href: "https://github.com/safetrustcr/frontend-SafeTrust" },
+  webAppHref
+    ? { label: l.webApp, href: webAppHref, app: true }
+    : { label: l.webApp, href: FRONTEND_REPO },
+  ...(hasApp ? [{ label: l.sourceCode, href: FRONTEND_REPO }] : []),
   { label: l.backend, href: "https://github.com/safetrustcr/backend-SafeTrust" },
   { label: l.issue, href: "https://github.com/safetrustcr/landing-SafeTrust/issues" },
 ];
@@ -61,8 +70,9 @@ const columns = [
 
     <div class="footer-grid">
       <div class="footer-newsletter">
-        <h3 class="footer-col-title">{t.footer.stayUpdated}</h3>
-        <p class="footer-newsletter-desc">{t.footer.followDesc}</p>
+        <h3 class="footer-col-title">{waitlistEnabled ? t.waitlist.title : t.footer.stayUpdated}</h3>
+        <p class="footer-newsletter-desc">{waitlistEnabled ? t.waitlist.description : t.footer.followDesc}</p>
+        {waitlistEnabled && <WaitlistForm location="footer" />}
         <div class="footer-follow">
           <a
             class="footer-follow-btn"
@@ -98,8 +108,9 @@ const columns = [
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-track={link.trackLocation ? "cta_click" : undefined}
-                    data-track-location={link.trackLocation}
+                    data-app-link={link.app ? true : undefined}
+                    data-track={link.app || link.trackLocation ? "cta_click" : undefined}
+                    data-track-location={link.app ? (link.trackLocation ?? "footer_web_app") : link.trackLocation}
                   >
                     {link.label}
                   </a>

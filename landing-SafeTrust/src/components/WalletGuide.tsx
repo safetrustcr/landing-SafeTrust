@@ -26,6 +26,20 @@ export default function WalletGuide({ open, onClose, copy }: WalletGuideProps) {
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  // Keep Escape inside the dialog so ancestor listeners (e.g. mobile navbar) do not
+  // close the menu and make the opener button inert before native focus restoration.
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+      }
+    };
+    dialog.addEventListener("keydown", handleKeyDown);
+    return () => dialog.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   return (
     <dialog
       ref={ref}
@@ -56,7 +70,7 @@ export default function WalletGuide({ open, onClose, copy }: WalletGuideProps) {
             <li>
               <strong>{copy.step1Title}</strong> {copy.step1Body}{" "}
               <a
-                href="https://www.freighter.app/"
+                href="https://varialwallet.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="wallet-guide__link"

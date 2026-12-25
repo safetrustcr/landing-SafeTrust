@@ -1,23 +1,55 @@
 ---
 import { useTranslations } from "../../i18n";
+import { appHref } from "../../lib/appLinks";
 
 const t = useTranslations(Astro.currentLocale);
+const guest = appHref("guest", "hero_guest");
+const host = appHref("host", "hero_host");
 ---
 
 <div class="cta-buttons">
-  <a
-    href="#book-with-escrow"
-    class="btn-primary"
-    data-track="cta_click"
-    data-track-location="hero_try_booking"
-  >{t.hero.tryBooking}</a>
-  <a
-    href="#how-it-works"
-    class="btn-secondary"
-    data-track="cta_click"
-    data-track-location="hero_how_it_works"
-  >{t.hero.howItWorks}</a>
+  {guest ? (
+    <a
+      href={guest}
+      class="btn-primary"
+      data-app-link
+      data-track="cta_click"
+      data-track-location="hero_create_account"
+    >
+      {t.app.createAccount}
+    </a>
+  ) : (
+    <a
+      href="#book-with-escrow"
+      class="btn-primary"
+      data-track="cta_click"
+      data-track-location="hero_try_booking"
+    >
+      {t.hero.tryBooking}
+    </a>
+  )}
+  {host ? (
+    <a
+      href={host}
+      class="btn-secondary"
+      data-app-link
+      data-track="cta_click"
+      data-track-location="hero_list_property"
+    >
+      {t.app.listProperty}
+    </a>
+  ) : (
+    <a
+      href="#how-it-works"
+      class="btn-secondary"
+      data-track="cta_click"
+      data-track-location="hero_how_it_works"
+    >
+      {t.hero.howItWorks}
+    </a>
+  )}
 </div>
+{guest && <p class="cta-note">{t.app.testnetNote}</p>}
 
 <style>
   .cta-buttons {
@@ -26,6 +58,13 @@ const t = useTranslations(Astro.currentLocale);
     justify-content: center;
     gap: 0.875rem;
     margin-top: 1.75rem;
+  }
+
+  .cta-note {
+    margin: 0.85rem 0 0;
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    text-align: center;
   }
 
   .btn-primary,
