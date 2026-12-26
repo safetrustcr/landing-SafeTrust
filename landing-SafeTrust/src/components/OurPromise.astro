@@ -31,7 +31,7 @@ const continueHref = appHref("wallet", "wallet_continue") ?? undefined;
 
       <p class="our-promise__description">{t.promise.description}</p>
 
-      <ConnectWalletCTA client:visible copy={t.wallet} appCopy={t.app} continueHref={continueHref} />
+      <ConnectWalletCTA client:visible copy={t.wallet} guideCopy={t.walletGuide} appCopy={t.app} continueHref={continueHref} />
     </div>
 
     <div class="our-promise__card glass-card">

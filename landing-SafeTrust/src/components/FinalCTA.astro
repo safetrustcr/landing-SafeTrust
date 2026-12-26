@@ -67,6 +67,7 @@ const waitlistEnabled = Boolean(import.meta.env.PUBLIC_WAITLIST_ENDPOINT);
           errorClassName="final-cta__error"
           icon="none"
           copy={t.wallet}
+          guideCopy={t.walletGuide}
           appCopy={t.app}
           continueHref={continueHref}
         />
@@ -75,6 +76,8 @@ const waitlistEnabled = Boolean(import.meta.env.PUBLIC_WAITLIST_ENDPOINT);
           href="https://github.com/safetrustcr"
           target="_blank"
           rel="noopener noreferrer"
+          data-track="cta_click"
+          data-track-location="final_cta_code"
         >
           {t.finalCta.readCode}
           <span aria-hidden="true">→</span>

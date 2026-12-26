@@ -5,10 +5,12 @@ import en from "../i18n/en";
 
 export default function ConnectWalletCTA({
   copy = en.wallet,
+  guideCopy = en.walletGuide,
   appCopy = appStrings.en,
   continueHref,
 }: {
   copy?: typeof en.wallet;
+  guideCopy?: typeof en.walletGuide;
   appCopy?: AppCopy;
   continueHref?: string;
 }) {
@@ -21,6 +23,7 @@ export default function ConnectWalletCTA({
         errorClassName="connect-wallet-cta__error"
         icon="lock"
         copy={copy}
+        guideCopy={guideCopy}
         appCopy={appCopy}
         continueHref={continueHref}
       />

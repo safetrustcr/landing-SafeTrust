@@ -17,6 +17,7 @@
     "@astrojs/sitemap": "3.6.0",
     "@iconify-json/lucide": "^1.2.111",
     "@stellar/freighter-api": "^6.0.1",
+    "@vercel/analytics": "^2.0.1",
     "astro": "^5.7.0",
     "astro-icon": "^1.1.5",
     "lucide-react": "^1.17.0",

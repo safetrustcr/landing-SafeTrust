@@ -39,6 +39,28 @@ const en = {
     statusConnected: "Wallet connected:",
     statusUnavailable: "Freighter is unavailable. Install Freighter to connect.",
     learnMore: "Learn More",
+    wrongNetwork: "Switch Freighter to Testnet to try SafeTrust. Settings → Network → Testnet.",
+    fund: "Get test XLM",
+    funding: "Sending…",
+    funded: "Test XLM sent to your wallet.",
+    alreadyFunded: "This wallet already has test XLM.",
+    fundError: "Could not send test XLM right now. Please try again.",
+  },
+
+  walletGuide: {
+    title: "Set up a test wallet in 3 steps",
+    intro: "SafeTrust runs on Stellar testnet, so everything here uses free test money.",
+    step1Title: "Install Varial (formerly Freighter).",
+    step1Body: "It's a free Stellar wallet for your browser.",
+    step1Link: "Get Varial",
+    step2Title: "Switch to Testnet.",
+    step2Body: "In Varial, open Settings → Network and choose Testnet.",
+    step3Title: "Come back and connect.",
+    step3Body: "Press Connect Wallet, then use Get test XLM to fund your wallet.",
+    testnetNote: "No real money moves on testnet.",
+    mobile: "Varial's (formerly Freighter) browser extension works on a computer (Chrome, Firefox, Brave or Edge). Open this page there to connect.",
+    close: "Close",
+    newTab: "(opens in a new tab)",
   },
 
   hero: {
@@ -429,6 +451,7 @@ const en = {
       scf: "Stellar Community Fund",
     },
     rights: "All rights reserved.",
+    analyticsNote: "We use privacy-friendly analytics to improve this page.",
   },
 };
 

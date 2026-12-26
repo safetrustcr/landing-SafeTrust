@@ -9,7 +9,7 @@ const waitlistEnabled = Boolean(import.meta.env.PUBLIC_WAITLIST_ENDPOINT);
 
 // Only real destinations: sections on this page or public external pages.
 // External links open in a new tab.
-type FooterLink = { label: string; href: string; app?: boolean };
+type FooterLink = { label: string; href: string; app?: boolean; trackLocation?: string };
 
 const productLinks: FooterLink[] = [
   { label: l.howItWorks, href: "#how-it-works" },
@@ -24,7 +24,7 @@ const FRONTEND_REPO = "https://github.com/safetrustcr/frontend-SafeTrust";
 const webAppHref = appHref("guest", "footer");
 
 const openSourceLinks: FooterLink[] = [
-  { label: l.github, href: "https://github.com/safetrustcr" },
+  { label: l.github, href: "https://github.com/safetrustcr", trackLocation: "footer_github" },
   { label: l.contracts, href: "https://github.com/safetrustcr/dApp-SafeTrust" },
   webAppHref
     ? { label: l.webApp, href: webAppHref, app: true }
@@ -35,7 +35,7 @@ const openSourceLinks: FooterLink[] = [
 ];
 
 const communityLinks: FooterLink[] = [
-  { label: l.x, href: "https://x.com/SafeTrustCR" },
+  { label: l.x, href: "https://x.com/SafeTrustCR", trackLocation: "footer_x" },
   { label: l.contact, href: "mailto:safetrustcr@gmail.com" },
 ];
 
@@ -79,6 +79,8 @@ const columns = [
             href="https://x.com/SafeTrustCR"
             target="_blank"
             rel="noopener noreferrer"
+            data-track="cta_click"
+            data-track-location="footer_x"
           >
             {t.footer.followX}
           </a>
@@ -87,6 +89,8 @@ const columns = [
             href="https://github.com/safetrustcr/landing-SafeTrust"
             target="_blank"
             rel="noopener noreferrer"
+            data-track="cta_click"
+            data-track-location="footer_github"
           >
             {t.footer.starGithub}
           </a>
@@ -104,11 +108,9 @@ const columns = [
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    {...(link.app && {
-                      "data-app-link": true,
-                      "data-track": "cta_click",
-                      "data-track-location": "footer_web_app",
-                    })}
+                    data-app-link={link.app ? true : undefined}
+                    data-track={link.app || link.trackLocation ? "cta_click" : undefined}
+                    data-track-location={link.app ? (link.trackLocation ?? "footer_web_app") : link.trackLocation}
                   >
                     {link.label}
                   </a>
@@ -124,6 +126,7 @@ const columns = [
 
     <div class="footer-bottom">
       <p>&copy; 2026 SafeTrust. {t.footer.rights}</p>
+      <p class="footer-analytics-note">{t.footer.analyticsNote}</p>
     </div>
   </div>
 </footer>
@@ -314,6 +317,10 @@ const columns = [
   }
 
   .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
     border-top: 1px solid var(--border-subtle);
     padding-top: 1.5rem;
     transition: border-color 0.2s ease;

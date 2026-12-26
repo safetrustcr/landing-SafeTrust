@@ -36,6 +36,9 @@ npm install
 | `GITHUB_TOKEN` | `Contributors.astro` | Contributors are fetched from the GitHub API at build time. A token avoids the unauthenticated rate limit (60 req/h). Without it the section still renders, it just may come back empty. |
 | `PUBLIC_APP_URL` | App CTAs (`src/lib/appLinks.ts`) | Base URL of the frontend-SafeTrust app. When empty, the landing hides every app link. |
 | `PUBLIC_WAITLIST_ENDPOINT` | `WaitlistForm.astro` | Optional form POST endpoint (for example Formspree). Leave unset to keep the existing footer and final CTA. The endpoint should accept `multipart/form-data`, return 2xx JSON responses for `Accept: application/json`, and receive `email`, `role`, `lang`, `source`, and `utm`. |
+| `PUBLIC_META_PIXEL_ID` | `Analytics.astro` | Optional Meta Pixel ID. Leave empty or unset to disable Meta Pixel tracking. |
+
+Enable **Web Analytics** in the Vercel project settings for page views. Custom events depend on the Vercel plan; check the plan before relying on them in Vercel's dashboard.
 
 Successful signups dispatch a `waitlist_submit` browser event and push the event
 and its `role` and `location` properties to `window.dataLayer` when a tag manager
@@ -44,6 +47,7 @@ provides one.
 ```bash
 # landing-SafeTrust/.env
 GITHUB_TOKEN=ghp_xxx
+PUBLIC_META_PIXEL_ID=
 PUBLIC_WAITLIST_ENDPOINT=https://formspree.io/f/xxxxxxx
 ```
 
