@@ -25,6 +25,13 @@ const es: typeof en = {
     switchTo: "View in English",
   },
 
+  // Shown on / to visitors whose browser prefers Spanish
+  langSuggest: {
+    question: "¿Prefieres español?",
+    link: "Ver en español",
+    dismiss: "Cerrar",
+  },
+
   theme: {
     toggle: "Cambiar tema",
     light: "Claro",
