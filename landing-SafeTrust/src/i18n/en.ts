@@ -23,6 +23,13 @@ const en = {
     switchTo: "Ver en español",
   },
 
+  // Shown on /es/ to visitors whose browser prefers English
+  langSuggest: {
+    question: "Prefer English?",
+    link: "View in English",
+    dismiss: "Dismiss",
+  },
+
   theme: {
     toggle: "Toggle theme",
     light: "Light",

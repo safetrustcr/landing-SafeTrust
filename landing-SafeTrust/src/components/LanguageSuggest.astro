@@ -1,0 +1,125 @@
+---
+// One-line "view this page in your language" bar for first-time visitors.
+// It only suggests: nothing redirects by browser language. The link uses the
+// same ?lang= marker as LanguageToggle, so Landing.astro saves the choice.
+import { languages, getLang, useTranslations } from "../i18n";
+
+const current = getLang(Astro.currentLocale);
+const other = current === "en" ? "es" : "en";
+// The bar speaks the *other* language, the one the visitor's browser prefers.
+const copy = useTranslations(other).langSuggest;
+---
+
+<aside class="lang-suggest" data-lang-suggest data-target={other} lang={other} hidden>
+  <span>{copy.question}</span>
+  <a
+    href={`${languages[other].path}?lang=${other}`}
+    class="lang-suggest__link"
+    hreflang={other}
+    data-track="language_switch"
+    data-track-location="suggest_banner">{copy.link}</a>
+  <button type="button" class="lang-suggest__dismiss" data-dismiss aria-label={copy.dismiss}>
+    <span aria-hidden="true">×</span>
+  </button>
+</aside>
+
+{/* Inline on purpose: a deferred script would reveal the bar after first
+    paint and push the page down. */}
+<script is:inline>
+  (() => {
+    const banner = document.querySelector("[data-lang-suggest]");
+    if (!banner) return;
+
+    // True once the visitor picked a language or closed the bar.
+    // Blocked or read-only storage counts as decided, since we couldn't
+    // remember a "no".
+    const decided = () => {
+      try {
+        if (localStorage.getItem("lang") || localStorage.getItem("langSuggestDismissed")) return true;
+        localStorage.setItem("langSuggestTest", "1");
+        localStorage.removeItem("langSuggestTest");
+        return false;
+      } catch {
+        return true;
+      }
+    };
+
+    const preferred = (navigator.languages?.[0] ?? navigator.language ?? "").toLowerCase();
+    const isCrawler = /bot|crawl|spider/i.test(navigator.userAgent);
+    if (isCrawler || preferred.split("-")[0] !== banner.dataset.target || decided()) return;
+
+    banner.hidden = false;
+
+    banner.querySelector("[data-dismiss]").addEventListener("click", () => {
+      banner.hidden = true;
+      try {
+        localStorage.setItem("langSuggestDismissed", "1");
+      } catch {
+        /* storage blocked or full */
+      }
+    });
+
+    // The Back button can restore this page as it was before a choice was made.
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted && decided()) banner.hidden = true;
+    });
+  })();
+</script>
+
+<style>
+  /* In the page flow above the sticky navbar, so it never covers it */
+  .lang-suggest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.25rem 0 0.75rem;
+    border-bottom: 1px solid var(--border-control);
+    background: var(--glass-bg);
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  /* display: flex would otherwise win over the hidden attribute */
+  .lang-suggest[hidden] {
+    display: none;
+  }
+
+  .lang-suggest__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--brand-primary);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
+  .lang-suggest__dismiss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground);
+    font: inherit;
+    font-size: 1.375rem;
+    cursor: pointer;
+  }
+
+  .lang-suggest__dismiss:hover {
+    color: var(--foreground-strong);
+  }
+
+  .lang-suggest__link:focus-visible,
+  .lang-suggest__dismiss:focus-visible {
+    outline: 2px solid var(--orange-vivid);
+    outline-offset: -3px;
+    border-radius: 6px;
+  }
+</style>

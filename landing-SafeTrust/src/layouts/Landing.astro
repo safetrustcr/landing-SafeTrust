@@ -1,4 +1,5 @@
 ---
+import LanguageSuggest from "../components/LanguageSuggest.astro";
 import HeroSection from "../components/Hero/HeroSection.astro";
 import OurPromise from "../components/OurPromise.astro";
 import DiscoverSafeTrust from "../components/Features/DiscoverSafeTrust.astro";
@@ -90,6 +91,7 @@ const altLocale = lang === "es" ? "en_US" : "es_CR";
     </script>
   </head>
   <body>
+    <LanguageSuggest />
     <HeroSection />
     <OurPromise />
     <BookWithEscrow />
