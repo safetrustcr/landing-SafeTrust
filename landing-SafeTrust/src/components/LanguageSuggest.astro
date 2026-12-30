@@ -31,10 +31,14 @@ const copy = useTranslations(other).langSuggest;
     if (!banner) return;
 
     // True once the visitor picked a language or closed the bar.
-    // Blocked storage counts as decided, since we couldn't remember a "no".
+    // Blocked or read-only storage counts as decided, since we couldn't
+    // remember a "no".
     const decided = () => {
       try {
-        return Boolean(localStorage.getItem("lang") || localStorage.getItem("langSuggestDismissed"));
+        if (localStorage.getItem("lang") || localStorage.getItem("langSuggestDismissed")) return true;
+        localStorage.setItem("langSuggestTest", "1");
+        localStorage.removeItem("langSuggestTest");
+        return false;
       } catch {
         return true;
       }
